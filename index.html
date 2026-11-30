@@ -6,182 +6,415 @@
 <title>BSCMLS Market Summary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #ffffff; --text: #212529; --muted: #6c757d; --border: #dee2e6;
-    --band: #f1f1f1; --link: #0d6efd; --btn: #dc3545; --up: #1db980; --down: #c00020;
+  :root{
+    --navy:#1B2C4A; --navy2:#2C4A70; --navy3:#3A5A80; --gold:#E2AE4C; --gold2:#C9963F;
+    --slate:#4A6E96; --steel:#9DB4CC; --pale:#EEF2F7; --line:#DCE3EC; --ink:#1F2E4D;
+    --muted:#5F6E84; --cream:#F7F3EA; --up:#2E8B57; --down:#C0392B; --white:#fff;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  body { padding: 12px; }
-  h1 { text-align: center; font-family: "Lexend", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1.6rem; margin: 4px 0 4px; font-weight: 600; }
-  .updated { text-align: center; color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
-  .bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
-  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-  .tab { border: 1px solid transparent; border-bottom: none; background: none; color: var(--link); padding: 9px 16px; font-size: 1rem; cursor: pointer; border-radius: 4px 4px 0 0; margin-bottom: -1px; }
-  .tab[aria-selected="true"] { color: var(--muted); background: var(--bg); border-color: var(--border); }
-  .pdfbtn { background: var(--btn); color: #fff; border: 0; border-radius: 4px; padding: 8px 18px; font-size: .95rem; cursor: pointer; margin-bottom: 6px; }
-  .pdfbtn:disabled { opacity: .6; cursor: wait; }
-  .wrap { overflow-x: auto; border: 1px solid var(--border); }
-  table { width: 100%; border-collapse: collapse; min-width: 640px; table-layout: fixed; }
-  th, td { padding: 14px 12px; text-align: left; border-left: 1px solid var(--border); }
-  th:first-child, td:first-child { border-left: 0; }
-  th { font-weight: 700; border-bottom: 2px solid var(--border); white-space: nowrap; }
-  td:first-child { color: #000000; }
-  tbody tr:nth-child(odd) { background: var(--band); }
-  td.cur { font-weight: 700; white-space: nowrap; }
-  .ind { float: right; margin-left: 14px; font-size: .8rem; }
-  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
-  .legend { background: var(--band); text-align: center; padding: 12px; font-size: .92rem; border-top: 1px solid var(--border); }
-  .legend span { margin: 0 10px; white-space: nowrap; }
-  .src { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 8px; }
-  /* phones / narrow frames: fit all columns without sideways scrolling (rules scoped to .wrap so the PDF sheet is unaffected) */
-  @media (max-width: 700px) {
-    body { padding: 6px; }
-    h1 { font-size: 1.25rem; }
-    .updated { font-size: .78rem; margin-bottom: 8px; }
-    .tab { padding: 7px 9px; font-size: .85rem; }
-    .pdfbtn { padding: 7px 14px; font-size: .85rem; }
-    .wrap table { min-width: 0; font-size: .8rem; }
-    .wrap col:nth-child(1) { width: 28% !important; }
-    .wrap col:nth-child(n+2) { width: 24% !important; }
-    .wrap th, .wrap td { padding: 9px 5px; }
-    .wrap th { white-space: normal; }
-    .wrap td.cur { white-space: normal; }
-    .wrap .ind { float: none; margin-left: 3px; font-size: .65rem; }
-    .legend { font-size: .78rem; padding: 8px; }
-    .legend span { margin: 0 5px; }
-    .src { font-size: .68rem; }
-  }
-  /* off-screen sheet used only to make the PDF */
-  #sheet { position: absolute; left: -10000px; top: 0; width: 1000px; background: #fff; padding: 20px 24px; }
-  #sheet h2 { font-size: 1.15rem; margin: 18px 0 6px; font-weight: 600; }
-  #sheet table { min-width: 0; border: 1px solid var(--border); }
-  #sheet th, #sheet td { padding: 9px 12px; }
-</style>
-</head>
-<body>
-<h1 id="title">BSCMLS Market Summary</h1>
-<p class="updated" id="updated"></p>
-<div class="bar">
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <button class="pdfbtn" id="pdf">&#8681; PDF</button>
-</div>
-<div class="wrap">
-  <table><colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup><thead id="head"></thead><tbody id="rows"></tbody></table>
-  <div class="legend">The change from the previous <b>Month</b>:
-    <span><b class="up">&#9650;</b> Increased</span>
-    <span><b class="down">&#9660;</b> Decreased</span>
-    <span><b class="flat">&#8596;</b> No Change</span>
-  </div>
-</div>
-<div class="src" id="src"></div>
-<div id="sheet"></div>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:transparent;color:var(--ink);
+    font-family:"Lexend",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  button,select{font-family:inherit}
 
+  /* ---------- header ---------- */
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero-inner{max-width:1240px;margin:0 auto;padding:28px 24px 0}
+  .top{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:flex-end;justify-content:space-between}
+  .kicker{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .period{font-size:clamp(26px,4vw,38px);font-weight:700;margin:4px 0 2px}
+  .sub{color:#fff;font-size:14px}
+  .filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;flex:1;max-width:760px}
+  .f label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:5px}
+  .f select{width:100%;padding:9px 30px 9px 11px;border-radius:7px;border:1px solid #c8d3e2;background:#fff;color:var(--ink);font-size:14px;
+    appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .pdf{background:var(--gold);color:var(--navy);border:0;border-radius:7px;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+  .pdf:hover{background:#ecbd62}
+
+  .metricbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:26px}
+  .measuring{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600}
+  .metricname{font-size:clamp(24px,3.4vw,34px);font-weight:700;color:#fff;display:flex;align-items:center;gap:12px;margin-top:2px}
+  .metricname .swatch{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(226,174,76,.25)}
+  .range{color:#fff;font-size:14px;margin-top:4px}
+  .nowval{text-align:right}
+  .nowval .v{font-size:clamp(26px,3.6vw,36px);font-weight:700}
+  .nowval .c{font-size:14px;color:var(--gold)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
+  .pill.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
+
+  .chartwrap{position:relative;height:140px;margin-top:10px}
+  #chart{width:100%;height:100%;display:block}
+  .tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;min-width:190px;
+    box-shadow:0 10px 30px rgba(10,20,40,.35);font-size:13px;opacity:0;transition:opacity .12s;z-index:3}
+  .tip h4{margin:0 0 2px;font-size:13px;color:var(--navy)}
+  .tip .m{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .tip .r{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+  .tip .r.sel{font-weight:700;color:var(--navy)}
+  .tip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+  /* ---------- body ---------- */
+  main{max-width:none;margin:0;padding:24px max(24px,calc((100% - 1192px)/2));background:var(--pale);border-radius:0 0 14px 14px}
+  .narr{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 20px;font-size:15px;line-height:1.6}
+  .narr b{color:var(--navy)}
+  h3.sec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin:28px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 18px 14px;cursor:pointer;
+    transition:box-shadow .15s,transform .15s;text-align:left;width:100%;color:inherit;font:inherit}
+  .card:hover{box-shadow:0 6px 18px rgba(27,44,74,.12);transform:translateY(-1px)}
+  .card.on{border-color:var(--navy);border-left-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+  .card .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .card .val{font-size:30px;font-weight:700;color:var(--navy);margin:2px 0 10px}
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:12px}
+  .bars .t{color:var(--muted);white-space:nowrap}
+  .bars .track{height:10px;background:var(--pale);border-radius:5px;overflow:hidden}
+  .bars .fill{height:100%;border-radius:5px;background:var(--steel);transition:width .35s}
+  .bars .fill.cur{background:var(--gold)}
+  .bars .n{font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
+
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .type{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+  .type.on{box-shadow:0 0 0 2px var(--gold) inset;border-color:var(--gold)}
+  .type .nm{font-weight:700;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  .type .tm{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:8px}
+  .type .tv{font-size:26px;font-weight:700;color:var(--ink)}
+  .type .ts{font-size:13px;color:var(--muted);margin-top:4px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .sample{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;text-align:center;font-weight:700;padding:6px;margin:0 0 14px;font-size:13px;border-radius:8px}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills{display:none}
+  .foot{color:var(--muted);font-size:12px;margin:26px 0 8px;text-align:center}
+
+  @media (max-width:980px){ .filters{grid-template-columns:repeat(2,1fr);max-width:none} .grid,.types{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:620px){
+    .hero-inner{padding:20px 16px 0} main{padding:16px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .card{padding:12px 12px 10px} .card .val{font-size:22px;margin:0 0 8px} .card .lab{font-size:10.5px}
+    .bars{grid-template-columns:1fr auto;gap:2px 6px;font-size:10.5px} .bars .t{grid-column:1/-1;margin-top:3px} .bars .track{height:8px}
+    .top{display:block} .filters{margin-top:14px} .f select{font-size:13px;padding:8px 24px 8px 9px;background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%}
+    .pdf{width:100%;margin-top:10px}
+    .types{grid-template-columns:1fr} .chartwrap{height:110px} .nowval{text-align:left}
+    .pill{font-size:12px;padding:5px 10px;flex:none} .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .narr{font-size:14px;line-height:1.5;padding:12px 14px} h3.sec{margin:20px 0 10px}
+    .type{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 14px} .type .tm{display:none} .type .tv{font-size:20px;grid-row:1/3;grid-column:2} .type .ts{margin:0} .types{gap:8px}
+  }
+  @media print{
+    .filters,.pdf,.pills{display:none} body{background:#fff} .card,.type,.narr{break-inside:avoid}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="top">
+      <div>
+        <div class="kicker">Market Summary</div>
+        <div class="period" id="periodTitle">October 2026</div>
+        <div class="sub" id="scopeLine">11-county BSCMLS service area</div>
+      </div>
+      <div class="filters">
+        <div class="f"><label for="fTime">Timeframe</label><select id="fTime"></select></div>
+        <div class="f"><label for="fType">Property Type</label><select id="fType"></select></div>
+        <div class="f"><label for="fCounty">County</label><select id="fCounty"></select></div>
+        <div class="f"><label for="fArea">Area</label><select id="fArea"></select></div>
+      </div>
+      <button class="pdf" id="pdf">⤓ PDF</button>
+    </div>
+
+    <div class="metricbar">
+      <div>
+        <div class="measuring">Now measuring · last 36 months</div>
+        <div class="metricname"><span class="swatch"></span><span id="metricName">Median Sale Price</span></div>
+        <div class="range" id="rangeLine"></div>
+      </div>
+      <div class="nowval"><div class="v" id="nowVal"></div><div class="c" id="nowChg"></div></div>
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+  <div class="chartwrap" id="chartwrap">
+    <svg id="chart" preserveAspectRatio="none"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
+</header>
+
+<main>
+  <div class="sample" id="sample" hidden>SAMPLE DATA — NOT REAL NUMBERS</div>
+  <div class="narr" id="narr"></div>
+  <h3 class="sec" id="cardsTitle">At a glance</h3>
+  <div class="grid" id="cards"></div>
+  <h3 class="sec">By property type</h3>
+  <div class="types" id="types"></div>
+  <div class="foot" id="src"></div>
+</main>
+
 <script>
-/* Data is loaded from data.json (refreshed monthly by the GitHub Action). */
-var DATA = null;
-var TABS = [["sfh", "Single Family Homes"], ["condo", "Condo / Townhomes"], ["land", "Vacant Land"]];
-var COMMON = [
-  ["closed", "Closed Sales", "int"],
-  ["price",  "Median Sale Price", "usd"],
-  ["dom",    "Median Days on Market", "int"],
-  ["newl",   "New Listings", "int"],
-  ["ratio",  "Sale to List Price Ratio", "pct"]
+/* BSCMLS Market Summary. Reads rows.json (written monthly by update_rows.py via the GitHub Action).
+   rows.json: periods ["YYYY-MM"...oldest first], counties, areas, types,
+   closed: [period, county, area, type, closePrice, listPrice, DOM, livingArea, lotAcres]
+   listed: [period, county, area, type, count] */
+{
+const MNL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const GROUPS = [["ALL_RES","Residential"],["ALL_LAND","Land"],["ALL_COM","Commercial"]];
+const GROUP_COLOR = {ALL_RES:"#E2AE4C", ALL_LAND:"#7FA36B", ALL_COM:"#9DB4CC"};
+const TYPE_LIST = [
+  ["Residential",[["sfh","Single Family"],["condo","Condominium"],["th","Townhouse"],["mh","Manufactured Home"],["ALL_RES","All Residential"]]],
+  ["Land",[["land_struct","Land w/Structure"],["vacant","Vacant Land"],["ALL_LAND","All Land"]]],
+  ["Commercial",[["c_bldg","Commercial Building"],["c_condo","Commercial Condo"],["c_land","Commercial Land"],["biz_lease","Business w/Assignable Lease"],["biz_bldg","Business & Building"],["ALL_COM","All Commercial"]]]
 ];
-function metricsFor(key) {
-  return COMMON.concat(key === "land"
-    ? [["ppacre", "Average Sale Price per Acre", "usd"]]
-    : [["ppsf", "Average Sale Price per Square Foot", "usd"]]);
-}
-function fmt(v, t) {
-  if (v === null || v === undefined) return "\u2014";
+const TYPE_SETS = { ALL_RES:["sfh","condo","th","mh"], ALL_LAND:["land_struct","vacant"], ALL_COM:["c_bldg","c_condo","c_land","biz_lease","biz_bldg"] };
+const PER_ACRE = { land_struct:1, vacant:1, c_land:1, ALL_LAND:1 };
+const METRICS = [
+  {k:"closed", name:"Closed Sales", t:"int", goodUp:true},
+  {k:"price",  name:"Median Sale Price", t:"usd", goodUp:true},
+  {k:"dom",    name:"Median Days on Market", t:"int", goodUp:false},
+  {k:"newl",   name:"New Listings", t:"int", goodUp:true},
+  {k:"ratio",  name:"Avg % of Final List Price Received", short:"Avg % of List Price", t:"pct", goodUp:true},
+  {k:"per",    name:"", t:"usd", goodUp:true}
+];
+const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D = null, N = 0;
+const state = { time:"", type:"ALL_RES", county:-1, area:-1, metric:"price" };
+
+const typeName = k => { for (const g of TYPE_LIST) for (const t of g[1]) if (t[0]===k) return t[1]; return k; };
+const groupOf = k => TYPE_SETS[k] ? k : GROUPS.find(g => TYPE_SETS[g[0]].includes(k))[0];
+const mName = (m, typeKey) => m.k==="per" ? (PER_ACRE[typeKey||state.type] ? "Median Sold $ / Acre" : "Median Sold $ / Sq Ft") : m.name;
+const mShort = (m, typeKey) => m.k==="per" ? (PER_ACRE[typeKey||state.type] ? "$ / Acre" : "$ / Sq Ft") : (m.short || m.name);
+const plabel = i => { const [y,m] = D.periods[i].split("-"); return MNL[+m-1] + " " + y; };
+const pparts = i => { const [y,m] = D.periods[i].split("-"); return {y:+y, m:+m-1}; };
+const prettyDate = iso => { const p = iso.split("-"); return MNL[+p[1]-1] + " " + (+p[2]) + ", " + p[0]; };
+
+function fmt(v, t){
+  if (v === null || v === undefined || Number.isNaN(v)) return "—";
   if (t === "usd") return "$" + Math.round(v).toLocaleString("en-US");
-  if (t === "pct") return Math.round(v) + "%";
+  if (t === "pct") return v.toFixed(1) + "%";
   return Math.round(v).toLocaleString("en-US");
 }
-function ind(cur, prev, t) {
-  if (cur == null || prev == null) return "";
-  var a = Math.round(cur), b = Math.round(prev);
-  if (a > b) return '<span class="ind up">&#9650;</span>';
-  if (a < b) return '<span class="ind down">&#9660;</span>';
-  return '<span class="ind flat">&#8596;</span>';
+function fmtShort(v, t){
+  if (v === null || v === undefined) return "—";
+  if (t === "usd" && v >= 1e6) return "$" + (v/1e6).toFixed(2) + "M";
+  if (t === "usd" && v >= 1e4) return "$" + Math.round(v/1000) + "K";
+  return fmt(v, t);
 }
-function headHTML() {
-  return "<tr><th></th>" + DATA.periods.map(function (p) { return "<th>" + p + "</th>"; }).join("") + "</tr>";
+function median(a){ if (!a.length) return null; a = a.slice().sort((x,y)=>x-y); const m = a.length>>1; return a.length%2 ? a[m] : (a[m-1]+a[m])/2; }
+
+/* rows for one property type + the current county/area, bucketed by period */
+const cache = {};
+function bucket(typeKey){
+  const key = typeKey+"|"+state.county+"|"+state.area; if (cache[key]) return cache[key];
+  const ts = {}; (TYPE_SETS[typeKey]||[typeKey]).forEach(x => { const i = D.types.indexOf(x); if (i>=0) ts[i]=1; });
+  const ok = r => ts[r[3]] && (state.county<0 || r[1]===state.county) && (state.area<0 || r[2]===state.area);
+  const rows = Array.from({length:N}, ()=>[]), nl = new Array(N).fill(0);
+  D.closed.forEach(r => { if (ok(r)) rows[r[0]].push(r); });
+  D.listed.forEach(r => { if (ok(r)) nl[r[0]] += r[4]; });
+  return cache[key] = {rows, nl, acre: !!PER_ACRE[typeKey]};
 }
-function bodyHTML(key) {
-  var d = DATA[key], html = "";
-  metricsFor(key).forEach(function (m) {
-    var v = d[m[0]] || [null, null, null], t = m[2];
-    html += "<tr><td>" + m[1] + '</td><td class="cur">' + fmt(v[0], t) + ind(v[0], v[1], t) +
-            "</td><td>" + fmt(v[1], t) + "</td><td>" + fmt(v[2], t) + "</td></tr>";
+/* pooled stats over a set of months (true medians across all sales in the period) */
+function agg(b, idxs){
+  if (idxs.some(i => i<0 || i>=N)) return null;
+  const prices=[], doms=[], ratios=[], pers=[]; let closed=0, newl=0;
+  idxs.forEach(i => {
+    newl += b.nl[i]; closed += b.rows[i].length;
+    b.rows[i].forEach(r => {
+      if (r[4]) prices.push(r[4]);
+      if (r[6] != null && r[6] >= 0) doms.push(r[6]);
+      if (r[4] && r[5]) ratios.push(r[4]/r[5]*100);
+      const a = b.acre ? r[8] : r[7]; if (r[4] && a > 0) pers.push(r[4]/a);
+    });
   });
-  return html;
-}
-function prettyDate(iso) {
-  if (!iso) return "";
-  var p = iso.split("-"), names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  return names[+p[1] - 1] + " " + (+p[2]) + ", " + p[0];
-}
-var COLS = '<colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>';
-var current = "sfh";
-function render() {
-  document.getElementById("title").textContent = "BSCMLS Market Summary";
-  document.getElementById("updated").textContent = DATA.updated ? "Data updated " + prettyDate(DATA.updated) : "";
-  document.getElementById("tabs").innerHTML = TABS.map(function (t) {
-    return '<button class="tab" role="tab" data-k="' + t[0] + '" aria-selected="' + (t[0] === current) + '">' + t[1] + "</button>";
-  }).join("");
-  document.querySelectorAll(".tab").forEach(function (b) {
-    b.addEventListener("click", function () { current = b.dataset.k; render(); });
-  });
-  document.getElementById("head").innerHTML = headHTML();
-  document.getElementById("rows").innerHTML = bodyHTML(current);
-  document.getElementById("src").textContent = DATA.asOf;
+  return { closed, newl, price:median(prices), dom:median(doms),
+           ratio: ratios.length ? ratios.reduce((x,y)=>x+y,0)/ratios.length : null, per:median(pers) };
 }
 
-/* PDF: builds a one-page sheet with all tables stacked, then snapshots it. */
-function buildSheet() {
-  var h = '<h1 style="margin:0 0 4px">BSCMLS Market Summary</h1>';
-  h += '<p class="updated">' + (DATA.updated ? "Data updated " + prettyDate(DATA.updated) : "") + "</p>";
-  TABS.forEach(function (t) {
-    h += "<h2>" + t[1] + "</h2><table>" + COLS + "<thead>" + headHTML() + "</thead><tbody>" + bodyHTML(t[0]) + "</tbody></table>";
-  });
-  h += '<div class="legend" style="margin-top:12px;border:1px solid var(--border)">The change from the previous <b>Month</b>: ' +
-       '<span><b class="up">&#9650;</b> Increased</span><span><b class="down">&#9660;</b> Decreased</span>' +
-       '<span><b class="flat">&#8596;</b> No Change</span></div>';
-  h += '<div class="src">' + DATA.asOf + "</div>";
-  document.getElementById("sheet").innerHTML = h;
-  return document.getElementById("sheet");
+/* ---------- filters ---------- */
+function fillSelects(){
+  let h = '<optgroup label="Month">';
+  for (let i=N-1; i>=12; i--) h += `<option value="M:${i}">${plabel(i)}</option>`;
+  h += '</optgroup><optgroup label="Quarter">';
+  for (let i=N-1; i>=14; i--){ const {y,m} = pparts(i); if (m%3===2) h += `<option value="Q:${i}">Q${(m+1)/3} ${y}</option>`; }
+  h += '</optgroup><optgroup label="Year">';
+  for (let i=N-1; i>=23; i--){ const {y,m} = pparts(i); if (m===11) h += `<option value="Y:${i}">${y}</option>`; }
+  if (N >= 24) h += `<option value="T:${N-1}">Last 12 months</option>`;
+  $("fTime").innerHTML = h + "</optgroup>"; state.time = "M:"+(N-1);
+  $("fType").innerHTML = TYPE_LIST.map(g => `<optgroup label="${g[0]}">` + g[1].map(t => `<option value="${t[0]}"${t[0]===state.type?" selected":""}>${t[1]}</option>`).join("") + "</optgroup>").join("");
+  $("fCounty").innerHTML = `<option value="-1">All 11 Counties</option>` +
+    D.counties.map((c,i)=>[c,i]).sort().map(([c,i]) => `<option value="${i}">${esc(c)}</option>`).join("");
+  fillAreas();
+  const map = {fTime:"time", fType:"type", fCounty:"county", fArea:"area"};
+  Object.keys(map).forEach(id => $(id).addEventListener("change", e => {
+    const v = e.target.value; state[map[id]] = (id==="fCounty"||id==="fArea") ? +v : v;
+    if (id==="fCounty"){ state.area = -1; fillAreas(); }
+    render();
+  }));
 }
-document.getElementById("pdf").addEventListener("click", function () {
-  var btn = this, label = btn.innerHTML;
-  btn.disabled = true; btn.textContent = "Creating PDF\u2026";
-  var sheet = buildSheet();
-  var fontReady = (document.fonts && document.fonts.load) ? document.fonts.load("600 24px Lexend").catch(function () {}) : null;
-  Promise.resolve(fontReady).then(function () {
-    return html2canvas(sheet, { scale: 2, backgroundColor: "#ffffff" });
-  }).then(function (canvas) {
-    var pdf = new window.jspdf.jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
-    var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 28;
-    var s = Math.min((pw - 2 * m) / canvas.width, (ph - 2 * m) / canvas.height);
-    var w = canvas.width * s, hgt = canvas.height * s;
-    pdf.addImage(canvas.toDataURL("image/png"), "PNG", (pw - w) / 2, m, w, hgt);
-    pdf.save("BSCMLS-Market-Summary-" + (DATA.updated || "latest") + ".pdf");
-  }).catch(function () {
-    alert("Sorry, the PDF could not be created.");
-  }).then(function () {
-    document.getElementById("sheet").innerHTML = "";
-    btn.disabled = false; btn.innerHTML = label;
-  });
+function fillAreas(){
+  const used = {}; D.closed.forEach(r => { if (state.county<0 || r[1]===state.county) used[r[2]] = 1; });
+  const list = D.areas.map((a,i)=>[a,i]).filter(([a,i]) => used[i]).sort();
+  $("fArea").innerHTML = `<option value="-1">All Areas</option>` + list.map(([a,i]) => `<option value="${i}">${esc(a)}</option>`).join("");
+  $("fArea").disabled = list.length < 2 && state.county >= 0;
+}
+
+/* ---------- periods ---------- */
+function periods(){
+  const [kind, e] = state.time.split(":"), end = +e, span = kind==="M" ? 1 : kind==="Q" ? 3 : 12;
+  const rng = x => Array.from({length:span}, (_,j) => x-span+1+j);
+  const lab = x => { const {y,m} = pparts(x);
+    if (kind==="M") return MNL[m]+" "+y; if (kind==="Q") return "Q"+(m+1)/3+" "+y; if (kind==="Y") return ""+y;
+    const s = pparts(x-11); return MNL[s.m]+" "+s.y+" – "+MNL[m]+" "+y; };
+  const sh = x => { const {y,m} = pparts(x);
+    if (kind==="M") return MNL[m]+" "+y; if (kind==="Q") return "Q"+(m+1)/3+" "+y; if (kind==="Y") return ""+y; return "12 months to "+MNL[m]+" "+y; };
+  return { kind, span, end, cur:rng(end), prev:rng(end-span), ly:rng(end-12),
+    label:lab(end), sCur:sh(end), sPrev:sh(end-span), sLy:sh(end-12),
+    full: kind==="T" ? "the 12 months ending "+lab(end).split(" – ")[1] : lab(end),
+    prevWord: kind==="M" ? "the previous month" : kind==="Q" ? "the previous quarter" : "the prior year",
+    sameIsPrev: span===12 };
+}
+const pctChg = (a,b) => (a==null || b==null || !b) ? null : (a-b)/b*100;
+function chg(a, b, m, html){
+  const d = pctChg(a,b); if (d === null) return "";
+  if (Math.abs(d) < 0.5) return html ? '<span>— flat</span>' : "flat";
+  const up = d > 0, good = m.goodUp ? up : !up, txt = (up?"▲ ":"▼ ") + Math.abs(d).toFixed(0) + "%";
+  return html ? `<span class="${good?"up":"down"}">${txt}</span>` : txt;
+}
+function scopeText(){
+  const c = state.county>=0 ? D.counties[state.county]+" County" : "", a = state.area>=0 ? D.areas[state.area] : "";
+  if (c && a) return a + ", " + c; if (c) return c; if (a) return a; return "the 11-county BSCMLS service area";
+}
+
+/* ---------- render ---------- */
+function render(){
+  const P = periods(), M = METRICS.find(x => x.k===state.metric), b = bucket(state.type);
+  const cur = agg(b,P.cur), prev = agg(b,P.prev), ly = agg(b,P.ly);
+  const scope = scopeText(), tname = typeName(state.type);
+
+  $("periodTitle").textContent = P.kind==="T" ? "Last 12 Months" : P.label;
+  $("scopeLine").textContent = tname + " · " + scope.replace(/^the /, "");
+  $("metricName").textContent = mName(M);
+  $("nowVal").textContent = fmt(cur[M.k], M.t);
+  const parts = [P.label];
+  if (!P.sameIsPrev && chg(cur[M.k],prev[M.k],M)) parts.push(chg(cur[M.k],prev[M.k],M) + " vs " + P.prevWord.replace("the ",""));
+  if (ly && chg(cur[M.k],ly[M.k],M)) parts.push(chg(cur[M.k],ly[M.k],M) + " YoY");
+  $("nowChg").textContent = parts.join(" · ");
+  $("pills").innerHTML = METRICS.map(x => `<button class="pill ${x.k===state.metric?"on":""}" data-k="${x.k}">${mShort(x)}</button>`).join("");
+  $("pills").querySelectorAll(".pill").forEach(el => el.onclick = () => { state.metric = el.dataset.k; render(); });
+
+  drawChart(P, M);
+
+  // narrative
+  const vs = (k, cmp, lab) => { const d = pctChg(cur[k], cmp && cmp[k]); if (d===null) return "";
+    return Math.abs(d) < 0.5 ? "essentially flat from "+lab : (d>0?"up ":"down ") + Math.abs(d).toFixed(0) + "% from " + lab; };
+  const join = (...xs) => xs.filter(Boolean).join(" and ");
+  const n = cur.closed, grpWord = TYPE_SETS[state.type] ? GROUPS.find(g=>g[0]===state.type)[1].toLowerCase() : tname.toLowerCase();
+  let t = `In <b>${esc(P.full)}</b>, there ${n===1?"was <b>1</b> closed sale":"were <b>"+fmt(n,"int")+"</b> closed sales"} of ${esc(grpWord)} properties in ${esc(scope)}`;
+  const v1 = join(P.sameIsPrev ? "" : vs("closed",prev,P.prevWord), vs("closed",ly,"a year earlier"));
+  t += (v1 && n ? ", " + v1 : "") + ".";
+  if (cur.price != null){ const v = vs("price",ly,"a year earlier"); t += ` The median sale price was <b>${fmt(cur.price,"usd")}</b>${v?", "+v:""}.`; }
+  if (cur.dom != null) t += ` Sold properties spent a median of <b>${fmt(cur.dom,"int")}</b> days on the market.`;
+  t += ` <b>${fmt(cur.newl,"int")}</b> new ${cur.newl===1?"listing was":"listings were"} added`;
+  t += cur.ratio != null ? `, and sellers received an average of <b>${fmt(cur.ratio,"pct")}</b> of their final list price.` : ".";
+  if (n < 10) t += `<div class="note">With fewer than 10 closed sales, these figures can swing widely from period to period.</div>`;
+  $("narr").innerHTML = t;
+
+  // metric cards with then-vs-now bars
+  $("cardsTitle").textContent = "At a glance · " + P.label;
+  const rows = (P.sameIsPrev ? [[P.sLy,ly,0],[P.sCur,cur,1]] : [[P.sLy,ly,0],[P.sPrev,prev,0],[P.sCur,cur,1]]).filter(r => r[1]);
+  $("cards").innerHTML = METRICS.map(x => {
+    const max = Math.max(...rows.map(r => r[1][x.k] || 0)) || 1;
+    return `<button class="card ${x.k===state.metric?"on":""}" data-k="${x.k}" aria-label="Show ${mName(x)} on the chart">
+      <div class="lab">${mName(x)}</div><div class="val">${fmt(cur[x.k], x.t)}</div>
+      <div class="bars">${rows.map(r => `<span class="t">${r[0]}</span><span class="track"><span class="fill ${r[2]?"cur":""}" style="display:block;width:${r[1][x.k]==null?0:Math.max(4, r[1][x.k]/max*100)}%"></span></span><span class="n">${fmtShort(r[1][x.k], x.t)}</span>`).join("")}</div>
+    </button>`; }).join("");
+  $("cards").querySelectorAll(".card").forEach(c => c.onclick = () => { state.metric = c.dataset.k; render(); window.scrollTo({top:0, behavior:"smooth"}); });
+
+  // by property type (measured metric for each group)
+  const selGrp = groupOf(state.type);
+  $("types").innerHTML = GROUPS.map(([g,name]) => {
+    const gb = bucket(g), c = agg(gb,P.cur), l = agg(gb,P.ly);
+    return `<button class="type ${g===selGrp?"on":""}" data-t="${g}">
+      <div class="nm">${name}</div><div class="tm">${mName(M,g)}</div>
+      <div class="tv">${fmt(c[M.k], M.t)}</div>
+      <div class="ts">${fmt(c.closed,"int")} sales${l ? " · " + (chg(c[M.k], l[M.k], M, true) || "—") + " YoY" : ""}</div></button>`; }).join("");
+  $("types").querySelectorAll(".type").forEach(el => el.onclick = () => { state.type = el.dataset.t; $("fType").value = state.type; render(); });
+}
+
+/* ---------- 36-month chart ---------- */
+function drawChart(P, M){
+  const svg = $("chart"), wrap = $("chartwrap"), W = wrap.clientWidth, H = wrap.clientHeight;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const b = bucket(state.type), series = Array.from({length:N}, (_,i) => agg(b,[i])[M.k]);
+  const known = series.filter(v => v != null);
+  if (!known.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" fill="#fff" text-anchor="middle" font-size="14">No sales for this selection</text>`; $("rangeLine").textContent = ""; return; }
+  const lo = Math.min(...known), hi = Math.max(...known), pad = (hi-lo)*.08 || Math.max(1, hi*.05);
+  const y = v => 16 + (1 - (v-(lo-pad)) / ((hi+pad)-(lo-pad))) * (H-40);
+  const x = j => N>1 ? 6 + j/(N-1)*(W-12) : W/2;
+  // fill gaps (months with no sales) by carrying the last value so the ridge stays continuous
+  let last = known[0]; const filled = series.map(v => v==null ? last : (last = v));
+  const pts = filled.map((v,j) => [x(j), y(v)]);
+  const line = pts.map((p,j) => (j?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  const back = pts.map((p,j) => (j?"L":"M")+p[0].toFixed(1)+","+(p[1]+16+6*Math.sin(j*.9)).toFixed(1)).join(" ");
+  const bs = P.cur[0], band = P.span>1 ? `<rect x="${x(bs)-W/(N*2)}" y="0" width="${x(P.end)-x(bs)+W/N}" height="${H}" fill="rgba(226,174,76,.28)"/><text x="${x(bs)-W/(N*2)+8}" y="16" fill="#fff" font-size="12" font-weight="600">${P.label}</text>`
+     : `<line x1="${x(P.end)}" x2="${x(P.end)}" y1="0" y2="${H}" stroke="rgba(226,174,76,.7)" stroke-width="2"/>`;
+  svg.innerHTML = `<path d="${back} L${W},${H} L0,${H} Z" fill="#33537a" opacity=".85"/>`
+   + `<path d="${line} L${W},${H} L0,${H} Z" fill="#2C4A70" opacity=".9"/>`
+   + `<path d="${back} L${W},${H} L0,${H} Z" fill="#3A5A80" opacity=".75"/>`
+   + band
+   + `<path d="${line}" fill="none" stroke="#E2AE4C" stroke-width="3"/>`
+   + `<line id="hl" x1="0" x2="0" y1="0" y2="${H}" stroke="rgba(255,255,255,.6)" stroke-dasharray="3 4" opacity="0"/>`
+   + `<circle id="hd" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3" opacity="0"/>`
+   + `<circle cx="${pts[P.end][0]}" cy="${pts[P.end][1]}" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3"/>`;
+  const lab = TYPE_SETS[state.type] ? GROUPS.find(g=>g[0]===state.type)[1] : typeName(state.type);
+  $("rangeLine").textContent = `${lab} · ${plabel(0)} – ${plabel(N-1)} · high ${fmt(hi,M.t)}, low ${fmt(lo,M.t)}`;
+
+  const tip = $("tip"), selGrp = groupOf(state.type);
+  const unit = g => M.k==="per" ? (PER_ACRE[g] ? " /acre" : " /sq ft") : "";
+  const move = ev => {
+    const r = wrap.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    const j = Math.max(0, Math.min(N-1, Math.round((cx-6)/(W-12)*(N-1))));
+    const vals = GROUPS.map(([g,name]) => { const v = agg(bucket(g),[j])[M.k];
+      return `<div class="r ${g===selGrp?"sel":""}"><span><span class="dot" style="background:${GROUP_COLOR[g]}"></span>${name}</span><span>${fmt(v,M.t)}${v==null?"":unit(g)}</span></div>`; }).join("");
+    const sub = TYPE_SETS[state.type] ? "" : `<div class="r sel" style="border-top:1px solid #DCE3EC;margin-top:4px;padding-top:6px"><span>${typeName(state.type)}</span><span>${fmt(series[j],M.t)}</span></div>`;
+    tip.innerHTML = `<h4>${plabel(j)}</h4><div class="m">${M.k==="per" ? "Median Sold Price per Sq Ft / Acre" : M.name}</div>${vals}${sub}`;
+    const px = pts[j][0], py = pts[j][1];
+    $("hl").setAttribute("x1",px); $("hl").setAttribute("x2",px); $("hl").setAttribute("opacity",1);
+    $("hd").setAttribute("cx",px); $("hd").setAttribute("cy",py); $("hd").setAttribute("opacity",1);
+    const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(8, px-tw/2), W-tw-8) + "px";
+    tip.style.top = Math.max(6, py - tip.offsetHeight - 16) + "px"; tip.style.opacity = 1;
+  };
+  const leave = () => { tip.style.opacity = 0; $("hl") && $("hl").setAttribute("opacity",0); $("hd") && $("hd").setAttribute("opacity",0); };
+  wrap.onmousemove = move; wrap.ontouchstart = move; wrap.ontouchmove = move; wrap.onmouseleave = leave; wrap.ontouchend = () => setTimeout(leave, 1800);
+}
+
+/* ---------- PDF: snapshot of the current selection at desktop width ---------- */
+$("pdf").addEventListener("click", function(){
+  const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
+  html2canvas(document.body, { scale: 2, windowWidth: 1240, width: 1240, backgroundColor: "#EEF2F7",
+    onclone: doc => { doc.body.classList.add("pdfmode"); doc.body.style.width = "1240px"; } })
+  .then(canvas => {
+    const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait" });
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 24;
+    const s = Math.min((pw-2*m)/canvas.width, (ph-2*m)/canvas.height), w = canvas.width*s, h = canvas.height*s;
+    pdf.addImage(canvas.toDataURL("image/png"), "PNG", (pw-w)/2, m, w, h);
+    pdf.save("BSCMLS-Market-Summary-" + D.periods[N-1] + ".pdf");
+  }).catch(() => { btn.textContent = "PDF failed"; })
+  .then(() => setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 600));
 });
 
-fetch("data.json?v=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-  DATA = d; render();
-}).catch(function () { document.getElementById("src").textContent = "Data unavailable."; });
+let rz = null;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => D && render(), 150); });
+
+fetch("rows.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  D = d; N = d.periods.length;
+  $("sample").hidden = !d.sample;
+  $("src").textContent = "Source: Big Sky Country MLS · Data updated " + prettyDate(d.updated)
+    + " · Closed sales by close date; new listings by listing contract date.";
+  fillSelects(); render();
+}).catch(() => { $("narr").textContent = "Market data is temporarily unavailable."; });
+}
 </script>
 </body>
 </html>
