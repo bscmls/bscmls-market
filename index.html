@@ -410,9 +410,9 @@ $("pdf").addEventListener("click", function(){
   .then(canvas => {
     const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait", compress:true });
     const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-    pdf.setFillColor(238,242,247); pdf.rect(0,0,pw,ph,"F");
-    const s = Math.min(pw/canvas.width, ph/canvas.height), w = canvas.width*s, h = canvas.height*s;
-    pdf.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", (pw-w)/2, 0, w, h);
+    const m = 36; // 0.5" margin on every side so no printer clips the edges
+    const s = Math.min((pw-2*m)/canvas.width, (ph-2*m)/canvas.height), w = canvas.width*s, h = canvas.height*s;
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", (pw-w)/2, m, w, h);
     pdf.save("BSCMLS-Market-Summary-" + D.periods[N-1] + ".pdf");
   }).catch(() => { btn.textContent = "PDF failed"; })
   .then(() => setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 600));
