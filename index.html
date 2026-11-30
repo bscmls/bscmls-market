@@ -64,7 +64,7 @@
   .card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:16px 18px 14px;cursor:pointer;
     transition:box-shadow .15s,transform .15s;text-align:left;width:100%;color:inherit;font:inherit}
   .card:hover{box-shadow:0 6px 18px rgba(27,44,74,.12);transform:translateY(-1px)}
-  .card.on{border-color:var(--navy);border-left-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+  .card.on{border:2px solid var(--navy);border-left:6px solid var(--navy);padding:15px 17px 13px 18px}
   .card .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
   .card .val{font-size:30px;font-weight:700;color:var(--navy);margin:2px 0 10px}
   .bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:12px}
@@ -76,7 +76,7 @@
 
   .types{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .type{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
-  .type.on{box-shadow:0 0 0 2px var(--gold) inset;border-color:var(--gold)}
+  .type.on{border:2px solid var(--gold);padding:15px 17px}
   .type .nm{font-weight:700;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
   .type .tm{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:8px}
   .type .tv{font-size:26px;font-weight:700;color:var(--ink)}
@@ -84,7 +84,9 @@
   .up{color:var(--up)} .down{color:var(--down)}
   .sample{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;text-align:center;font-weight:700;padding:6px;margin:0 0 14px;font-size:13px;border-radius:8px}
   .note{font-size:13px;color:var(--muted);margin-top:8px}
-  .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills{display:none}
+  .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills,.pdfmode .tip{display:none}
+  .pdfmode .chartwrap{height:330px} .pdfmode .grid{grid-template-columns:repeat(2,1fr)} .pdfmode .card .val{font-size:34px} .pdfmode .narr{font-size:17px}
+  .pdfmode main{padding-bottom:40px;border-radius:0}
   .foot{color:var(--muted);font-size:12px;margin:26px 0 8px;text-align:center}
 
   @media (max-width:980px){ .filters{grid-template-columns:repeat(2,1fr);max-width:none} .grid,.types{grid-template-columns:repeat(2,1fr)} }
@@ -343,12 +345,10 @@ function render(){
 }
 
 /* ---------- 36-month chart ---------- */
-function drawChart(P, M){
-  const svg = $("chart"), wrap = $("chartwrap"), W = wrap.clientWidth, H = wrap.clientHeight;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+function chartMarkup(P, M, W, H){
   const b = bucket(state.type), series = Array.from({length:N}, (_,i) => agg(b,[i])[M.k]);
   const known = series.filter(v => v != null);
-  if (!known.length){ svg.innerHTML = `<text x="${W/2}" y="${H/2}" fill="#fff" text-anchor="middle" font-size="14">No sales for this selection</text>`; $("rangeLine").textContent = ""; return; }
+  if (!known.length) return { html:`<text x="${W/2}" y="${H/2}" fill="#fff" text-anchor="middle" font-size="14">No sales for this selection</text>`, empty:true };
   const lo = Math.min(...known), hi = Math.max(...known), pad = (hi-lo)*.08 || Math.max(1, hi*.05);
   const y = v => 16 + (1 - (v-(lo-pad)) / ((hi+pad)-(lo-pad))) * (H-40);
   const x = j => N>1 ? 6 + j/(N-1)*(W-12) : W/2;
@@ -359,7 +359,7 @@ function drawChart(P, M){
   const back = pts.map((p,j) => (j?"L":"M")+p[0].toFixed(1)+","+(p[1]+16+6*Math.sin(j*.9)).toFixed(1)).join(" ");
   const bs = P.cur[0], band = P.span>1 ? `<rect x="${x(bs)-W/(N*2)}" y="0" width="${x(P.end)-x(bs)+W/N}" height="${H}" fill="rgba(226,174,76,.28)"/><text x="${x(bs)-W/(N*2)+8}" y="16" fill="#fff" font-size="12" font-weight="600">${P.label}</text>`
      : `<line x1="${x(P.end)}" x2="${x(P.end)}" y1="0" y2="${H}" stroke="rgba(226,174,76,.7)" stroke-width="2"/>`;
-  svg.innerHTML = `<path d="${back} L${W},${H} L0,${H} Z" fill="#33537a" opacity=".85"/>`
+  const svgHtml = `<path d="${back} L${W},${H} L0,${H} Z" fill="#33537a" opacity=".85"/>`
    + `<path d="${line} L${W},${H} L0,${H} Z" fill="#2C4A70" opacity=".9"/>`
    + `<path d="${back} L${W},${H} L0,${H} Z" fill="#3A5A80" opacity=".75"/>`
    + band
@@ -367,6 +367,14 @@ function drawChart(P, M){
    + `<line id="hl" x1="0" x2="0" y1="0" y2="${H}" stroke="rgba(255,255,255,.6)" stroke-dasharray="3 4" opacity="0"/>`
    + `<circle id="hd" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3" opacity="0"/>`
    + `<circle cx="${pts[P.end][0]}" cy="${pts[P.end][1]}" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3"/>`;
+  return { html:svgHtml, pts, series, lo, hi };
+}
+function drawChart(P, M){
+  const svg = $("chart"), wrap = $("chartwrap"), W = wrap.clientWidth, H = wrap.clientHeight;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const c = chartMarkup(P, M, W, H); svg.innerHTML = c.html;
+  if (c.empty){ $("rangeLine").textContent = ""; wrap.onmousemove = wrap.ontouchstart = wrap.ontouchmove = null; return; }
+  const {pts, series, lo, hi} = c;
   const lab = TYPE_SETS[state.type] ? GROUPS.find(g=>g[0]===state.type)[1] : typeName(state.type);
   $("rangeLine").textContent = `${lab} · ${plabel(0)} – ${plabel(N-1)} · high ${fmt(hi,M.t)}, low ${fmt(lo,M.t)}`;
 
@@ -392,13 +400,19 @@ function drawChart(P, M){
 /* ---------- PDF: snapshot of the current selection at desktop width ---------- */
 $("pdf").addEventListener("click", function(){
   const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
-  html2canvas(document.body, { scale: 2, windowWidth: 1240, width: 1240, backgroundColor: "#EEF2F7",
-    onclone: doc => { doc.body.classList.add("pdfmode"); doc.body.style.width = "1240px"; } })
+  const P = periods(), M = METRICS.find(x => x.k===state.metric), PW = 1100, PH = 330;
+  const chart = chartMarkup(P, M, PW, PH).html;
+  html2canvas(document.body, { scale: 2, windowWidth: PW, width: PW, backgroundColor: "#EEF2F7",
+    onclone: doc => { doc.body.classList.add("pdfmode"); doc.body.style.width = PW+"px";
+      const svg = doc.getElementById("chart"), img = doc.createElement("img");
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}">${chart}</svg>`);
+      img.style.cssText = "display:block;width:100%;height:100%"; svg.replaceWith(img); } })
   .then(canvas => {
-    const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait" });
-    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 24;
-    const s = Math.min((pw-2*m)/canvas.width, (ph-2*m)/canvas.height), w = canvas.width*s, h = canvas.height*s;
-    pdf.addImage(canvas.toDataURL("image/png"), "PNG", (pw-w)/2, m, w, h);
+    const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait", compress:true });
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    pdf.setFillColor(238,242,247); pdf.rect(0,0,pw,ph,"F");
+    const s = Math.min(pw/canvas.width, ph/canvas.height), w = canvas.width*s, h = canvas.height*s;
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", (pw-w)/2, 0, w, h);
     pdf.save("BSCMLS-Market-Summary-" + D.periods[N-1] + ".pdf");
   }).catch(() => { btn.textContent = "PDF failed"; })
   .then(() => setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 600));
