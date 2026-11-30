@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: python update_market.py
+      - run: python update_rows.py
         env:
           TRESTLE_CLIENT_ID: ${{ secrets.TRESTLE_CLIENT_ID }}
           TRESTLE_CLIENT_SECRET: ${{ secrets.TRESTLE_CLIENT_SECRET }}
@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "market-bot"
           git config user.email "market-bot@users.noreply.github.com"
-          git add data.json
+          git add rows.json
           git diff --staged --quiet || (git commit -m "Update market data" && git push)
