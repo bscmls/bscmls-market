@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BSCMLS Market Overview</title>
+<title>BSCMLS Market Summary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@
 </style>
 </head>
 <body>
-<h1 id="title">BSCMLS Market Overview</h1>
+<h1 id="title">BSCMLS Market Summary</h1>
 <p class="updated" id="updated"></p>
 <div class="bar">
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -130,7 +130,7 @@ function prettyDate(iso) {
 var COLS = '<colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>';
 var current = "sfh";
 function render() {
-  document.getElementById("title").textContent = "BSCMLS Market Overview";
+  document.getElementById("title").textContent = "BSCMLS Market Summary";
   document.getElementById("updated").textContent = DATA.updated ? "Data updated " + prettyDate(DATA.updated) : "";
   document.getElementById("tabs").innerHTML = TABS.map(function (t) {
     return '<button class="tab" role="tab" data-k="' + t[0] + '" aria-selected="' + (t[0] === current) + '">' + t[1] + "</button>";
@@ -145,7 +145,7 @@ function render() {
 
 /* PDF: builds a one-page sheet with all tables stacked, then snapshots it. */
 function buildSheet() {
-  var h = '<h1 style="margin:0 0 4px">BSCMLS Market Overview</h1>';
+  var h = '<h1 style="margin:0 0 4px">BSCMLS Market Summary</h1>';
   h += '<p class="updated">' + (DATA.updated ? "Data updated " + prettyDate(DATA.updated) : "") + "</p>";
   TABS.forEach(function (t) {
     h += "<h2>" + t[1] + "</h2><table>" + COLS + "<thead>" + headHTML() + "</thead><tbody>" + bodyHTML(t[0]) + "</tbody></table>";
@@ -170,7 +170,7 @@ document.getElementById("pdf").addEventListener("click", function () {
     var s = Math.min((pw - 2 * m) / canvas.width, (ph - 2 * m) / canvas.height);
     var w = canvas.width * s, hgt = canvas.height * s;
     pdf.addImage(canvas.toDataURL("image/png"), "PNG", (pw - w) / 2, m, w, hgt);
-    pdf.save("BSCMLS-Market-Overview-" + (DATA.updated || "latest") + ".pdf");
+    pdf.save("BSCMLS-Market-Summary-" + (DATA.updated || "latest") + ".pdf");
   }).catch(function () {
     alert("Sorry, the PDF could not be created.");
   }).then(function () {
