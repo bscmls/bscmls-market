@@ -85,7 +85,7 @@
   .sample{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;text-align:center;font-weight:700;padding:6px;margin:0 0 14px;font-size:13px;border-radius:8px}
   .note{font-size:13px;color:var(--muted);margin-top:8px}
   .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills,.pdfmode .tip{display:none}
-  .pdfmode .chartwrap{height:330px} .pdfmode .grid{grid-template-columns:repeat(2,1fr)} .pdfmode .card .val{font-size:34px} .pdfmode .narr{font-size:17px}
+  .pdfmode .chartwrap{height:196px} .pdfmode .grid{grid-template-columns:repeat(2,1fr)} .pdfmode .card .val{font-size:34px} .pdfmode .narr{font-size:17px}
   .pdfmode main{padding-bottom:40px;border-radius:0}
   .foot{color:var(--muted);font-size:12px;margin:26px 0 8px;text-align:center}
 
@@ -400,7 +400,7 @@ function drawChart(P, M){
 /* ---------- PDF: snapshot of the current selection at desktop width ---------- */
 $("pdf").addEventListener("click", function(){
   const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
-  const P = periods(), M = METRICS.find(x => x.k===state.metric), PW = 1100, PH = 330;
+  const P = periods(), M = METRICS.find(x => x.k===state.metric), PW = 1100, PH = 196;
   const chart = chartMarkup(P, M, PW, PH).html;
   html2canvas(document.body, { scale: 2, windowWidth: PW, width: PW, backgroundColor: "#EEF2F7",
     onclone: doc => { doc.body.classList.add("pdfmode"); doc.body.style.width = PW+"px";
@@ -412,7 +412,7 @@ $("pdf").addEventListener("click", function(){
     const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
     const m = 36; // 0.5" margin on every side so no printer clips the edges
     const s = Math.min((pw-2*m)/canvas.width, (ph-2*m)/canvas.height), w = canvas.width*s, h = canvas.height*s;
-    pdf.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", (pw-w)/2, m, w, h);
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.85), "JPEG", (pw-w)/2, (ph-h)/2, w, h);
     pdf.save("BSCMLS-Market-Summary-" + D.periods[N-1] + ".pdf");
   }).catch(() => { btn.textContent = "PDF failed"; })
   .then(() => setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 600));
