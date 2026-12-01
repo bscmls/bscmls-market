@@ -70,7 +70,7 @@
   .sh{all:unset;cursor:pointer;white-space:nowrap} .sh:hover{color:var(--navy)} .sh:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .sh.on{color:var(--navy)} .sh i{font-style:normal;font-size:10px;margin-left:4px}
   .printareas .sh i{display:none} .printareas .sh.on i{display:inline}
-  .printareas{position:absolute;left:-10000px;top:0;width:1100px;background:#EEF2F7;padding:0 0 8px}
+  .printareas{position:absolute;left:-10000px;top:0;width:1100px;background:#EEF2F7;padding:0 17px 12px}
   .printareas .areas{max-height:none;overflow:visible;border-radius:0}
   .printareas .ahead{position:static}
   .pdf{background:var(--gold);color:var(--navy);border:0;border-radius:7px;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
@@ -660,13 +660,13 @@ $("pdf").addEventListener("click", async function(){
     // page 1 fills the full width between the 0.5" margins (shrinks only if it would run off the page)
     const s1 = Math.min(aw/page1.width, ah/page1.height), h1 = page1.height*s1;
     pdf.addImage(page1.toDataURL("image/jpeg", 0.85), "JPEG", m + (aw - page1.width*s1)/2, m, page1.width*s1, h1);
-    let room = ah - h1 - 10, y = m + h1 + 10;   // space left on page 1 for the start of the area list
+    let room = ah - h1, y = m + h1;   // space left on page 1; the area list continues straight on
 
     if (!$("areaSec").hidden){
       // copy of the area list (every row, no scroll box) laid out at a print-friendly width
       const AW = 820;
       printEl = document.createElement("div"); printEl.className = "printareas"; printEl.style.width = AW + "px";
-      printEl.innerHTML = `<div class="phead" style="padding:4px 0 0"><h3 class="sec" style="margin:0 0 10px">${esc($("areaTitle").textContent)}</h3></div><div class="areas">${$("areas").innerHTML}</div>`;
+      printEl.innerHTML = `<div class="phead" style="padding:10px 0 0"><h3 class="sec" style="margin:0 0 10px;padding-left:4px">${esc($("areaTitle").textContent)}</h3></div><div class="areas">${$("areas").innerHTML}</div>`;
       printEl.querySelector(".phead").appendChild(printEl.querySelector(".ahead"));
       document.body.appendChild(printEl);
       let headH = 0, rows = [];
