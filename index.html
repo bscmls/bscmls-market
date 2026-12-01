@@ -135,7 +135,7 @@
   .up{color:var(--up)} .down{color:var(--down)}
   .sample{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;text-align:center;font-weight:700;padding:6px;margin:0 0 14px;font-size:13px;border-radius:8px}
   .note{font-size:13px;color:var(--muted);margin-top:8px}
-  .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills,.pdfmode .tip{display:none}
+  .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills,.pdfmode .tip,.pdfmode .measuring{display:none}
   .pdfmode .chartwrap{height:170px} .pdfmode h3.sec{margin:18px 0 10px} .pdfmode .narr{padding:12px 18px} .pdfmode .grid{grid-template-columns:repeat(3,1fr)} .pdfmode .card .val{font-size:34px} .pdfmode .narr{font-size:17px}
   .pdfmode main{padding-bottom:14px;border-radius:0} .pdfmode .foot{margin:14px 0 0}
   .foot{color:var(--muted);font-size:12px;margin:26px 0 8px;text-align:center}
@@ -580,7 +580,7 @@ function render(){
 }
 
 /* ---------- 36-month chart ---------- */
-function chartMarkup(P, M, W, H){
+function chartMarkup(P, M, W, H, htmlLabels){
   const b = bucket(state.types), series = Array.from({length:N}, (_,i) => agg(b,[i])[M.k]);
   const known = series.filter(v => v != null);
   if (!known.length) return { html:`<text x="${W/2}" y="${H/2}" fill="#fff" text-anchor="middle" font-size="14">No sales for this selection</text>`, empty:true };
@@ -594,6 +594,8 @@ function chartMarkup(P, M, W, H){
   const back = pts.map((p,j) => (j?"L":"M")+p[0].toFixed(1)+","+(p[1]+16+6*Math.sin(j*.9)).toFixed(1)).join(" ");
   const bs = P.cur[0], band = P.span>1 ? `<rect x="${x(bs)-W/(N*2)}" y="0" width="${x(P.end)-x(bs)+W/N}" height="${H}" fill="rgba(226,174,76,.28)"/><text x="${x(bs)-W/(N*2)+8}" y="16" fill="#fff" font-size="12" font-weight="600">${P.label}</text>`
      : `<line x1="${x(P.end)}" x2="${x(P.end)}" y1="0" y2="${H}" stroke="rgba(226,174,76,.7)" stroke-width="2"/>`;
+  const marks = [["High", series.indexOf(hi), hi], ["Low", series.indexOf(lo), lo]].map(([t, j, v]) =>
+    ({ x:pts[j][0], y:pts[j][1], right:pts[j][0] < W*0.7, text: t + " " + fmt(v, M.t) }));
   const svgHtml = `<path d="${back} L${W},${H} L0,${H} Z" fill="#33537a" opacity=".85"/>`
    + `<path d="${line} L${W},${H} L0,${H} Z" fill="#2C4A70" opacity=".9"/>`
    + `<path d="${back} L${W},${H} L0,${H} Z" fill="#3A5A80" opacity=".75"/>`
@@ -602,12 +604,9 @@ function chartMarkup(P, M, W, H){
    + `<line id="hl" x1="0" x2="0" y1="0" y2="${H}" stroke="rgba(255,255,255,.6)" stroke-dasharray="3 4" opacity="0"/>`
    + `<circle id="hd" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3" opacity="0"/>`
    + `<circle cx="${pts[P.end][0]}" cy="${pts[P.end][1]}" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3"/>`
-   + [["High", series.indexOf(hi)], ["Low", series.indexOf(lo)]].map(([t, j]) => {
-       const [px, py] = pts[j], right = px < W*0.7, fs = W < 520 ? 11 : 12;
-       return `<circle cx="${px}" cy="${py}" r="4" fill="#fff"/>`
-         + `<text x="${px + (right ? 9 : -9)}" y="${py + 4}" text-anchor="${right ? "start" : "end"}" fill="#fff" font-size="${fs}" font-weight="600" paint-order="stroke" stroke="#1B2C4A" stroke-width="3">${t} ${fmt(t === "High" ? hi : lo, M.t)}</text>`;
-     }).join("");
-  return { html:svgHtml, pts, series, lo, hi };
+   + marks.map(l => `<circle cx="${l.x}" cy="${l.y}" r="4" fill="#fff"/>`
+       + (htmlLabels ? "" : `<text x="${l.x + (l.right ? 9 : -9)}" y="${l.y + 5}" text-anchor="${l.right ? "start" : "end"}" fill="#fff" font-size="${W < 520 ? 12 : 14}" font-weight="600" paint-order="stroke" stroke="#1B2C4A" stroke-width="3">${l.text}</text>`)).join("");
+  return { html:svgHtml, pts, series, lo, hi, marks };
 }
 function drawChart(P, M){
   const svg = $("chart"), wrap = $("chartwrap"), W = wrap.clientWidth, H = wrap.clientHeight;
@@ -641,7 +640,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC3CAYAAAAM22Qm
 $("pdf").addEventListener("click", async function(){
   const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
   const P = periods(), M = METRICS.find(x => x.k===state.metric), PW = 1180, PH = 170;
-  const chart = chartMarkup(P, M, PW, PH).html;
+  const chartC = chartMarkup(P, M, PW, PH, true), chart = chartC.html;
   let printEl = null;
   try {
     const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait", compress:true });
@@ -655,6 +654,11 @@ $("pdf").addEventListener("click", async function(){
         const svg = doc.getElementById("chart"), img = doc.createElement("img");
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}">${chart}</svg>`);
         img.style.cssText = "display:block;width:100%;height:100%"; svg.replaceWith(img);
+        // high/low labels as real text on top of the chart picture, so they print in the page font
+        (chartC.marks || []).forEach(l => { const t = doc.createElement("div"); t.textContent = l.text;
+          t.style.cssText = `position:absolute;top:${l.y - 11}px;${l.right ? "left:" + (l.x + 10) : "right:" + (PW - l.x + 10)}px;`
+            + "font:600 17px Lexend,sans-serif;color:#fff;white-space:nowrap;text-shadow:0 0 3px #1B2C4A,0 0 3px #1B2C4A";
+          img.parentNode.appendChild(t); });
         const logo = doc.createElement("img"); logo.src = LOGO;  // logo appears on the PDF only
         logo.style.cssText = "height:84px;width:auto;align-self:flex-start;margin-left:auto"; doc.querySelector(".top").appendChild(logo); } });
     // page 1 fills the full width between the 0.5" margins (shrinks only if it would run off the page)
