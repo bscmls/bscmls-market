@@ -222,9 +222,10 @@
 
 <script>
 /* BSCMLS Market Summary. Reads rows.json (written monthly by update_rows.py via the GitHub Action).
-   rows.json: periods ["YYYY-MM"...oldest first], counties, areas (Major), minors (Minor), types,
-   closed: [period, county, major, type, closePrice, listPrice, DOM, livingArea, lotAcres, minor]
-   listed: [period, county, major, type, count, minor] */
+   rows.json: periods ["YYYY-MM"...oldest first], counties, areas (MLS Major Areas), types,
+   closed: [period, county, area, type, closePrice, listPrice, DOM, livingArea, lotAcres]
+   listed: [period, county, area, type, count]
+   Public report = Major Areas only; Minor Areas stay inside the MLS. ("minors" below holds Major Area indexes.) */
 {
 const MNL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const GROUPS = [["ALL_RES","Residential"],["ALL_LAND","Land"],["ALL_COM","Commercial"]];
@@ -270,8 +271,8 @@ function typesLabel(types){
 }
 const mName = (m, types) => m.k==="per" ? (acreMode(types||state.types) ? "Median Sold $ / Acre" : "Median Sold $ / Sq Ft") : m.name;
 const mShort = (m, types) => m.k==="per" ? (acreMode(types||state.types) ? "$ / Acre" : "$ / Sq Ft") : (m.short || m.name);
-const minorName = i => { const s = D.minors[i] || ""; const k = s.indexOf(" - "); return k > 0 ? s.slice(k+3) : s; };
-const minorCode = i => { const s = D.minors[i] || ""; const k = s.indexOf(" - "); return k > 0 ? s.slice(0,k) : ""; };
+const minorName = i => D.areas[i] || "";
+const minorCode = i => "";
 const plabel = i => { const [y,m] = D.periods[i].split("-"); return MNL[+m-1] + " " + y; };
 const pparts = i => { const [y,m] = D.periods[i].split("-"); return {y:+y, m:+m-1}; };
 const prettyDate = iso => { const p = iso.split("-"); return MNL[+p[1]-1] + " " + (+p[2]) + ", " + p[0]; };
@@ -299,8 +300,8 @@ function bucket(types, minors){
   const ts = {}; types.forEach(x => { const i = D.types.indexOf(x); if (i>=0) ts[i]=1; });
   const acre = acreMode(types), cs = state.counties;
   const rows = Array.from({length:N}, ()=>[]), nl = new Array(N).fill(0);
-  D.closed.forEach(r => { if (ts[r[3]] && cs.has(r[1]) && (!minors || minors.has(r[9]))) rows[r[0]].push(r); });
-  D.listed.forEach(r => { if (ts[r[3]] && cs.has(r[1]) && (!minors || minors.has(r[5]))) nl[r[0]] += r[4]; });
+  D.closed.forEach(r => { if (ts[r[3]] && cs.has(r[1]) && (!minors || minors.has(r[2]))) rows[r[0]].push(r); });
+  D.listed.forEach(r => { if (ts[r[3]] && cs.has(r[1]) && (!minors || minors.has(r[2]))) nl[r[0]] += r[4]; });
   return cache[key] = {rows, nl, acre};
 }
 /* pooled stats over a set of months (true medians across all sales in the period) */
@@ -321,18 +322,14 @@ function agg(b, idxs){
            ratio: ratios.length ? ratios.reduce((x,y)=>x+y,0)/ratios.length : null, per:median(pers) };
 }
 
-/* Area options: minor areas with sales in the chosen counties, grouped under their main Major Area */
+/* Area options: MLS Major Areas with sales in the chosen counties */
 function areaOptions(){
-  const cnt = {}, maj = {};
-  D.closed.forEach(r => { if (!state.counties.has(r[1])) return;
-    cnt[r[9]] = (cnt[r[9]]||0) + 1; (maj[r[9]] = maj[r[9]] || {})[r[2]] = (maj[r[9]][r[2]]||0) + 1; });
-  const groups = {};
-  Object.keys(cnt).map(Number).filter(m => cnt[m] >= MIN_AREA_SALES && D.minors[m] && D.minors[m] !== "Unassigned").forEach(m => {
-    const top = Object.entries(maj[m]).sort((a,b) => b[1]-a[1])[0][0], name = D.areas[top] || "Other";
-    (groups[name] = groups[name] || []).push(m);
-  });
-  return Object.keys(groups).sort((a,b) => (a.startsWith("Other")) - (b.startsWith("Other")) || a.localeCompare(b))
-    .map(g => ({ label:g, items: groups[g].sort((a,b) => minorName(a).localeCompare(minorName(b))).map(m => ({ v:m, label:minorName(m), code:minorCode(m) })) }));
+  const cnt = {};
+  D.closed.forEach(r => { if (state.counties.has(r[1])) cnt[r[2]] = (cnt[r[2]]||0) + 1; });
+  const items = Object.keys(cnt).map(Number).filter(a => cnt[a] >= MIN_AREA_SALES && D.areas[a] && D.areas[a] !== "Unassigned")
+    .map(a => ({ v:a, label:D.areas[a] }))
+    .sort((a,b) => (a.label.startsWith("Other")) - (b.label.startsWith("Other")) || a.label.localeCompare(b.label));
+  return [{ label:"", items }];
 }
 
 /* ---------- checkbox dropdowns (Property Type, County, Area) ---------- */
@@ -441,7 +438,7 @@ function setupFilters(){
     get: () => state.counties, set: s => { state.counties = s; state.minors = null; },
     label: () => { const n = state.counties.size; if (n === D.counties.length) return "All 11 Counties"; if (!n) return "No county";
       const names = [...state.counties].map(i => D.counties[i]).sort(); return n <= 2 ? names.join(", ") : n + " counties"; } });
-  makeMulti($("fArea"), { grouped:true, allIsNull:true, allText:"Select all areas", emptyText:"Choose a county first",
+  makeMulti($("fArea"), { allIsNull:true, allText:"Select all areas", emptyText:"Choose a county first",
     groups: areaOptions, get: () => state.minors, set: s => { state.minors = s; },
     label: () => { if (!state.counties.size) return "—"; if (state.minors === null) return "All Areas"; const n = state.minors.size;
       if (!n) return "No area"; return n === 1 ? minorName([...state.minors][0]) : n + " areas"; } });
@@ -578,7 +575,7 @@ function render(){
     $("areaTitle").textContent = mName(M) + " by area · " + P.label;
     $("areas").innerHTML = `<div class="arow ahead"><span>${sh("area","Area")}</span><span class="ab"></span><span class="av">${sh("metric", esc(mShort(M)))}</span><span class="as">${sh("sales","Sales")}</span></div>`
       + list.map(a => `<button class="arow" data-v="${a.v}" title="Show only ${esc(a.label)}">
-        <span><span class="an">${esc(a.label)}</span><br><span class="am">${esc(a.major)}${a.code ? " · " + esc(a.code) : ""} · ${fmt(a.c.closed,"int")} ${a.c.closed===1?"sale":"sales"}</span></span>
+        <span><span class="an">${esc(a.label)}</span><br><span class="am">${fmt(a.c.closed,"int")} ${a.c.closed===1?"sale":"sales"}</span></span>
         <span class="ab badges">${P.sameIsPrev ? "" : badge(M, a.c[M.k], a.pv, P.tag)}${badge(M, a.c[M.k], a.l, "YoY")}</span>
         <span class="av">${fmt(a.c[M.k], M.t)}</span><span class="as">${fmt(a.c.closed,"int")}</span></button>`).join("");
     $("areas").querySelectorAll(".sh").forEach(el => { const go = () => { const k = el.dataset.k, S = state.areaSort;
@@ -597,9 +594,7 @@ function renderCriteria(P, M){
   const countyTxt = !cs.length ? "None selected" : (cs.length === D.counties.length ? "All 11 counties: " : "") + cs.join(", ");
   let areaTxt = "All areas in the selected counties";
   if (state.minors !== null){
-    areaTxt = !state.minors.size ? "None selected" : areaOptions().map(g => {
-      const on = g.items.filter(i => state.minors.has(i.v)); if (!on.length) return "";
-      return on.length === g.items.length ? `All of ${g.label}` : `${g.label}: ${on.map(i => i.label + (i.code ? " (" + i.code + ")" : "")).join(", ")}`; }).filter(Boolean).join("; ");
+    areaTxt = !state.minors.size ? "None selected" : [...state.minors].map(minorName).sort().join(", ");
   }
   const rows = [["Timeframe", P.kind === "T" ? "Last 12 months (" + P.label + ")" : P.full.replace(/^the /, "")],
     ["Property types", typeTxt], ["Counties", countyTxt], ["Areas", areaTxt], ["Metric charted", mName(M)],
