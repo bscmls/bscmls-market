@@ -1,0 +1,1643 @@
+{
+ "generated": "2026-12-01",
+ "missing_fields": [],
+ "row_counts": {
+  "closed_24mo": 8879,
+  "active_pending": 3711
+ },
+ "states": [
+  [
+   "MT",
+   12570
+  ],
+  [
+   "WY",
+   14
+  ],
+  [
+   "ID",
+   3
+  ],
+  [
+   "AZ",
+   2
+  ],
+  [
+   "NV",
+   1
+  ]
+ ],
+ "counties": [
+  [
+   "MT",
+   "Gallatin",
+   6344
+  ],
+  [
+   "MT",
+   "Silver Bow",
+   1402
+  ],
+  [
+   "MT",
+   "Madison",
+   1113
+  ],
+  [
+   "MT",
+   "Park",
+   753
+  ],
+  [
+   "MT",
+   "Broadwater",
+   454
+  ],
+  [
+   "MT",
+   "Beaverhead",
+   410
+  ],
+  [
+   "MT",
+   "Deer Lodge",
+   324
+  ],
+  [
+   "MT",
+   "Jefferson",
+   284
+  ],
+  [
+   "MT",
+   "Lewis and Clark",
+   212
+  ],
+  [
+   "MT",
+   "Yellowstone",
+   161
+  ],
+  [
+   "MT",
+   "Sweet Grass",
+   132
+  ],
+  [
+   "MT",
+   "Powell",
+   124
+  ],
+  [
+   "MT",
+   "Missoula",
+   116
+  ],
+  [
+   "MT",
+   "Cascade",
+   114
+  ],
+  [
+   "MT",
+   "Granite",
+   76
+  ],
+  [
+   "MT",
+   "Carbon",
+   73
+  ],
+  [
+   "MT",
+   "Meagher",
+   70
+  ],
+  [
+   "MT",
+   "Flathead",
+   47
+  ],
+  [
+   "MT",
+   "Stillwater",
+   45
+  ],
+  [
+   "MT",
+   "Chouteau",
+   39
+  ],
+  [
+   "MT",
+   "Teton",
+   26
+  ],
+  [
+   "MT",
+   "Glacier",
+   21
+  ],
+  [
+   "MT",
+   "Lake",
+   21
+  ],
+  [
+   "MT",
+   "Fergus",
+   18
+  ],
+  [
+   "MT",
+   "Wheatland",
+   17
+  ],
+  [
+   "MT",
+   "Sanders",
+   17
+  ],
+  [
+   "MT",
+   "Ravalli",
+   16
+  ],
+  [
+   "MT",
+   "Musselshell",
+   15
+  ],
+  [
+   "MT",
+   "Pondera",
+   14
+  ],
+  [
+   "WY",
+   "Outside Montana",
+   14
+  ],
+  [
+   "MT",
+   "Lincoln",
+   14
+  ],
+  [
+   "MT",
+   "Petroleum",
+   12
+  ],
+  [
+   "MT",
+   "Toole",
+   12
+  ],
+  [
+   "MT",
+   "Custer",
+   11
+  ],
+  [
+   "MT",
+   "Mineral",
+   7
+  ],
+  [
+   "MT",
+   "Hill",
+   7
+  ],
+  [
+   "MT",
+   "Rosebud",
+   7
+  ],
+  [
+   "MT",
+   "Liberty",
+   7
+  ],
+  [
+   "MT",
+   "Big Horn",
+   6
+  ],
+  [
+   "MT",
+   "Treasure",
+   5
+  ],
+  [
+   "MT",
+   "Golden Valley",
+   4
+  ],
+  [
+   "MT",
+   "Daniels",
+   4
+  ],
+  [
+   "ID",
+   "Outside Montana",
+   3
+  ],
+  [
+   "MT",
+   "Outside Montana",
+   3
+  ],
+  [
+   "MT",
+   "Garfield",
+   3
+  ],
+  [
+   "MT",
+   "Blaine",
+   2
+  ],
+  [
+   "MT",
+   "Judith Basin",
+   2
+  ],
+  [
+   "MT",
+   "Richland",
+   1
+  ],
+  [
+   "AZ",
+   "Outside Montana",
+   1
+  ],
+  [
+   "MT",
+   "Powder River",
+   1
+  ],
+  [
+   "MT",
+   "Prairie",
+   1
+  ],
+  [
+   "MT",
+   "Phillips",
+   1
+  ],
+  [
+   "NV",
+   "Outside Montana",
+   1
+  ],
+  [
+   "MT",
+   "Valley",
+   1
+  ],
+  [
+   "AZ",
+   "Maricopa",
+   1
+  ],
+  [
+   "MT",
+   "Dawson",
+   1
+  ]
+ ],
+ "major_areas_by_county": {
+  "Beaverhead": [
+   [
+    "Madison/Beaverhead/Jefferson",
+    408
+   ],
+   [
+    "Butte and Surrounding Areas",
+    1
+   ],
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Big Horn": [
+   [
+    "Other Counties/State",
+    6
+   ]
+  ],
+  "Blaine": [
+   [
+    "Other Counties/State",
+    2
+   ]
+  ],
+  "Broadwater": [
+   [
+    "Broadwater County",
+    302
+   ],
+   [
+    "Greater Three Forks",
+    146
+   ],
+   [
+    "Other Counties/State",
+    6
+   ]
+  ],
+  "Carbon": [
+   [
+    "Other Counties/State",
+    73
+   ]
+  ],
+  "Cascade": [
+   [
+    "Other Counties/State",
+    114
+   ]
+  ],
+  "Chouteau": [
+   [
+    "Other Counties/State",
+    39
+   ]
+  ],
+  "Custer": [
+   [
+    "Other Counties/State",
+    11
+   ]
+  ],
+  "Daniels": [
+   [
+    "Other Counties/State",
+    4
+   ]
+  ],
+  "Dawson": [
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Deer Lodge": [
+   [
+    "Butte and Surrounding Areas",
+    302
+   ],
+   [
+    "Other Counties/State",
+    22
+   ]
+  ],
+  "Fergus": [
+   [
+    "Other Counties/State",
+    18
+   ]
+  ],
+  "Flathead": [
+   [
+    "Other Counties/State",
+    47
+   ]
+  ],
+  "Gallatin": [
+   [
+    "Bozeman City Limits",
+    2406
+   ],
+   [
+    "Greater Bozeman Area",
+    1528
+   ],
+   [
+    "Belgrade",
+    1332
+   ],
+   [
+    "Greater Big Sky",
+    531
+   ],
+   [
+    "Greater Manhattan",
+    248
+   ],
+   [
+    "Greater Three Forks",
+    166
+   ],
+   [
+    "West Yellowstone",
+    110
+   ],
+   [
+    "Other Gallatin County Areas",
+    20
+   ],
+   [
+    "Broadwater County",
+    1
+   ],
+   [
+    "Other Counties/State",
+    1
+   ],
+   [
+    "Park County",
+    1
+   ]
+  ],
+  "Garfield": [
+   [
+    "Other Counties/State",
+    2
+   ],
+   [
+    "Greater Manhattan",
+    1
+   ]
+  ],
+  "Glacier": [
+   [
+    "Other Counties/State",
+    21
+   ]
+  ],
+  "Golden Valley": [
+   [
+    "Other Counties/State",
+    4
+   ]
+  ],
+  "Granite": [
+   [
+    "Butte and Surrounding Areas",
+    38
+   ],
+   [
+    "Other Counties/State",
+    38
+   ]
+  ],
+  "Hill": [
+   [
+    "Other Counties/State",
+    7
+   ]
+  ],
+  "Jefferson": [
+   [
+    "Madison/Beaverhead/Jefferson",
+    177
+   ],
+   [
+    "Other Counties/State",
+    73
+   ],
+   [
+    "Butte and Surrounding Areas",
+    23
+   ],
+   [
+    "Greater Three Forks",
+    11
+   ]
+  ],
+  "Judith Basin": [
+   [
+    "Other Counties/State",
+    2
+   ]
+  ],
+  "Lake": [
+   [
+    "Other Counties/State",
+    21
+   ]
+  ],
+  "Lewis and Clark": [
+   [
+    "Other Counties/State",
+    212
+   ]
+  ],
+  "Liberty": [
+   [
+    "Other Counties/State",
+    7
+   ]
+  ],
+  "Lincoln": [
+   [
+    "Other Counties/State",
+    14
+   ]
+  ],
+  "Madison": [
+   [
+    "Madison/Beaverhead/Jefferson",
+    802
+   ],
+   [
+    "Greater Big Sky",
+    310
+   ],
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Meagher": [
+   [
+    "Meagher County",
+    66
+   ],
+   [
+    "Other Counties/State",
+    3
+   ],
+   [
+    "Park County",
+    1
+   ]
+  ],
+  "Mineral": [
+   [
+    "Other Counties/State",
+    7
+   ]
+  ],
+  "Missoula": [
+   [
+    "Other Counties/State",
+    116
+   ]
+  ],
+  "Musselshell": [
+   [
+    "Other Counties/State",
+    15
+   ]
+  ],
+  "Outside Montana": [
+   [
+    "Other Counties/State",
+    3
+   ]
+  ],
+  "Park": [
+   [
+    "Park County",
+    751
+   ],
+   [
+    "Other Counties/State",
+    1
+   ],
+   [
+    "Sweet Grass County",
+    1
+   ]
+  ],
+  "Petroleum": [
+   [
+    "Other Counties/State",
+    12
+   ]
+  ],
+  "Phillips": [
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Pondera": [
+   [
+    "Other Counties/State",
+    14
+   ]
+  ],
+  "Powder River": [
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Powell": [
+   [
+    "Butte and Surrounding Areas",
+    81
+   ],
+   [
+    "Other Counties/State",
+    43
+   ]
+  ],
+  "Prairie": [
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Ravalli": [
+   [
+    "Other Counties/State",
+    16
+   ]
+  ],
+  "Richland": [
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Rosebud": [
+   [
+    "Other Counties/State",
+    7
+   ]
+  ],
+  "Sanders": [
+   [
+    "Other Counties/State",
+    17
+   ]
+  ],
+  "Silver Bow": [
+   [
+    "Butte and Surrounding Areas",
+    1389
+   ],
+   [
+    "Other Counties/State",
+    11
+   ],
+   [
+    "Madison/Beaverhead/Jefferson",
+    2
+   ]
+  ],
+  "Stillwater": [
+   [
+    "Other Counties/State",
+    45
+   ]
+  ],
+  "Sweet Grass": [
+   [
+    "Sweet Grass County",
+    130
+   ],
+   [
+    "Other Counties/State",
+    2
+   ]
+  ],
+  "Teton": [
+   [
+    "Other Counties/State",
+    26
+   ]
+  ],
+  "Toole": [
+   [
+    "Other Counties/State",
+    12
+   ]
+  ],
+  "Treasure": [
+   [
+    "Other Counties/State",
+    5
+   ]
+  ],
+  "Valley": [
+   [
+    "Other Counties/State",
+    1
+   ]
+  ],
+  "Wheatland": [
+   [
+    "Other Counties/State",
+    17
+   ]
+  ],
+  "Yellowstone": [
+   [
+    "Other Counties/State",
+    161
+   ]
+  ]
+ },
+ "minor_areas_by_major": {
+  "Beaverhead | Butte and Surrounding Areas": [
+   [
+    "10BHV - Big Hole Valley",
+    1
+   ]
+  ],
+  "Beaverhead | Madison/Beaverhead/Jefferson": [
+   [
+    "7B - Beaverhead County",
+    407
+   ],
+   [
+    "7M - Madison County",
+    1
+   ]
+  ],
+  "Beaverhead | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Big Horn | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    6
+   ]
+  ],
+  "Blaine | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    2
+   ]
+  ],
+  "Broadwater | Broadwater County": [
+   [
+    "9A - Broadwater County",
+    302
+   ]
+  ],
+  "Broadwater | Greater Three Forks": [
+   [
+    "9TB - Three Forks/Broadwater Co.",
+    143
+   ],
+   [
+    "4TN - Three Forks North/Northeast",
+    2
+   ],
+   [
+    "4TC - Three Forks City",
+    1
+   ]
+  ],
+  "Broadwater | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    6
+   ]
+  ],
+  "Carbon | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    73
+   ]
+  ],
+  "Cascade | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    114
+   ]
+  ],
+  "Chouteau | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    39
+   ]
+  ],
+  "Custer | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    11
+   ]
+  ],
+  "Daniels | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    4
+   ]
+  ],
+  "Dawson | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Deer Lodge | Butte and Surrounding Areas": [
+   [
+    "10A - Anaconda",
+    275
+   ],
+   [
+    "10GL - Georgetown Lake",
+    24
+   ],
+   [
+    "10BHV - Big Hole Valley",
+    1
+   ],
+   [
+    "10RA - W of Rocker to Anaconda",
+    1
+   ],
+   [
+    "10DL - Deer Lodge",
+    1
+   ]
+  ],
+  "Deer Lodge | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    22
+   ]
+  ],
+  "Fergus | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    18
+   ]
+  ],
+  "Flathead | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    47
+   ]
+  ],
+  "Gallatin | Belgrade": [
+   [
+    "3B - Belgrade City Limits",
+    803
+   ],
+   [
+    "3S - Belgrade Area S of I90",
+    298
+   ],
+   [
+    "3N - Belgrade Area N of I90",
+    185
+   ],
+   [
+    "2N - Boz Area N of I90/City",
+    35
+   ],
+   [
+    "4MN - Manhattan Area N of I90",
+    11
+   ]
+  ],
+  "Gallatin | Bozeman City Limits": [
+   [
+    "1NW - Boz N of Main/W of 19th",
+    1160
+   ],
+   [
+    "1NE - Boz N of Main/E of 19th",
+    492
+   ],
+   [
+    "1SM - Boz Main to Kagy",
+    426
+   ],
+   [
+    "1SK - Boz S of Kagy",
+    328
+   ]
+  ],
+  "Gallatin | Broadwater County": [
+   [
+    "9A - Broadwater County",
+    1
+   ]
+  ],
+  "Gallatin | Greater Big Sky": [
+   [
+    "5BMV - Big Sky Meadow Village",
+    286
+   ],
+   [
+    "5SPM - Spanish Peaks Mtn. Club",
+    122
+   ],
+   [
+    "5CS - Gallatin Canyon South",
+    94
+   ],
+   [
+    "5CN - Gallatin Canyon North",
+    19
+   ],
+   [
+    "5BMT - Big Sky Mountain",
+    10
+   ]
+  ],
+  "Gallatin | Greater Bozeman Area": [
+   [
+    "2FC - Boz Area Four Corners",
+    405
+   ],
+   [
+    "2SW - Boz S of City W of 19th",
+    328
+   ],
+   [
+    "2NW - Boz Area NW of City",
+    243
+   ],
+   [
+    "2SE - Boz S of City E of 19th",
+    158
+   ],
+   [
+    "2N - Boz Area N of I90/City",
+    156
+   ],
+   [
+    "2G - Boz Area Gal Gtwy",
+    86
+   ],
+   [
+    "2B - Boz Area Bridger Cyn",
+    81
+   ],
+   [
+    "2T - Boz Area Trail Crk",
+    48
+   ],
+   [
+    "3S - Belgrade Area S of I90",
+    21
+   ],
+   [
+    "5CN - Gallatin Canyon North",
+    2
+   ]
+  ],
+  "Gallatin | Greater Manhattan": [
+   [
+    "4MC - Manhattan City",
+    118
+   ],
+   [
+    "4MN - Manhattan Area N of I90",
+    75
+   ],
+   [
+    "4MA - Manhattan Amsterdam",
+    39
+   ],
+   [
+    "4MS - Manhattan Area S of I90",
+    16
+   ]
+  ],
+  "Gallatin | Greater Three Forks": [
+   [
+    "4TP - Three Forks - Ponderosa Pines",
+    78
+   ],
+   [
+    "4TC - Three Forks City",
+    66
+   ],
+   [
+    "4TSW - Three Forks South/Willow Creek",
+    15
+   ],
+   [
+    "4TN - Three Forks North/Northeast",
+    4
+   ],
+   [
+    "9TB - Three Forks/Broadwater Co.",
+    1
+   ],
+   [
+    "7TJ - Three Forks/Jefferson Co.",
+    1
+   ],
+   [
+    "4TL - Logan City",
+    1
+   ]
+  ],
+  "Gallatin | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Gallatin | Other Gallatin County Areas": [
+   [
+    "4O - Gallatin County Other",
+    20
+   ]
+  ],
+  "Gallatin | Park County": [
+   [
+    "6E - Liv Area - E of City S of I90",
+    1
+   ]
+  ],
+  "Gallatin | West Yellowstone": [
+   [
+    "5W - West Yellowstone City",
+    110
+   ]
+  ],
+  "Garfield | Greater Manhattan": [
+   [
+    "4MA - Manhattan Amsterdam",
+    1
+   ]
+  ],
+  "Garfield | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    2
+   ]
+  ],
+  "Glacier | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    21
+   ]
+  ],
+  "Golden Valley | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    4
+   ]
+  ],
+  "Granite | Butte and Surrounding Areas": [
+   [
+    "10GL - Georgetown Lake",
+    19
+   ],
+   [
+    "10P - Philipsburg",
+    15
+   ],
+   [
+    "10A - Anaconda",
+    4
+   ]
+  ],
+  "Granite | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    38
+   ]
+  ],
+  "Hill | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    7
+   ]
+  ],
+  "Jefferson | Butte and Surrounding Areas": [
+   [
+    "10WRC - Whitehall/Rader Creek",
+    15
+   ],
+   [
+    "10NEB - NE of Butte",
+    6
+   ],
+   [
+    "10OB - Other Butte/Silver Bow Areas",
+    2
+   ]
+  ],
+  "Jefferson | Greater Three Forks": [
+   [
+    "7TJ - Three Forks/Jefferson Co.",
+    9
+   ],
+   [
+    "4TSW - Three Forks South/Willow Creek",
+    2
+   ]
+  ],
+  "Jefferson | Madison/Beaverhead/Jefferson": [
+   [
+    "7J - Jefferson County",
+    174
+   ],
+   [
+    "7TJ - Three Forks/Jefferson Co.",
+    3
+   ]
+  ],
+  "Jefferson | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    73
+   ]
+  ],
+  "Judith Basin | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    2
+   ]
+  ],
+  "Lake | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    21
+   ]
+  ],
+  "Lewis and Clark | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    212
+   ]
+  ],
+  "Liberty | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    7
+   ]
+  ],
+  "Lincoln | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    14
+   ]
+  ],
+  "Madison | Greater Big Sky": [
+   [
+    "5BMT - Big Sky Mountain",
+    164
+   ],
+   [
+    "5MLB - Moonlight Basin",
+    124
+   ],
+   [
+    "5SPM - Spanish Peaks Mtn. Club",
+    22
+   ]
+  ],
+  "Madison | Madison/Beaverhead/Jefferson": [
+   [
+    "7MM - Madison - Madison Vly",
+    483
+   ],
+   [
+    "7MR - Madison - Ruby Valley",
+    165
+   ],
+   [
+    "7M - Madison County",
+    153
+   ],
+   [
+    "7J - Jefferson County",
+    1
+   ]
+  ],
+  "Madison | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Meagher | Meagher County": [
+   [
+    "11A - Meagher County",
+    66
+   ]
+  ],
+  "Meagher | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    3
+   ]
+  ],
+  "Meagher | Park County": [
+   [
+    "6SV - Liv Area - Shields Valley",
+    1
+   ]
+  ],
+  "Mineral | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    7
+   ]
+  ],
+  "Missoula | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    116
+   ]
+  ],
+  "Musselshell | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    15
+   ]
+  ],
+  "Outside Montana | Other Counties/State": [
+   [
+    "12O - Outside Montana",
+    3
+   ]
+  ],
+  "Park | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Park | Park County": [
+   [
+    "6C - Livingston City Limits",
+    380
+   ],
+   [
+    "6SV - Liv Area - Shields Valley",
+    78
+   ],
+   [
+    "6PVE - Liv Area - Paradise Valley E of 89S",
+    75
+   ],
+   [
+    "6PVW - Liv Area - Paradise Valley W of 89S",
+    62
+   ],
+   [
+    "6SW - Liv Area - W of City S of I90",
+    45
+   ],
+   [
+    "6G - Gardiner/Cooke City",
+    38
+   ],
+   [
+    "6NW - Liv Area - W of City N of I90",
+    33
+   ],
+   [
+    "6N - Liv Area - N of City W of Sweet Grass",
+    29
+   ],
+   [
+    "6E - Liv Area - E of City S of I90",
+    10
+   ],
+   [
+    "2T - Boz Area Trail Crk",
+    1
+   ]
+  ],
+  "Park | Sweet Grass County": [
+   [
+    "8B - Sweet Grass/Big Timber",
+    1
+   ]
+  ],
+  "Petroleum | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    12
+   ]
+  ],
+  "Phillips | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Pondera | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    14
+   ]
+  ],
+  "Powder River | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Powell | Butte and Surrounding Areas": [
+   [
+    "10DL - Deer Lodge",
+    81
+   ]
+  ],
+  "Powell | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    43
+   ]
+  ],
+  "Prairie | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Ravalli | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    16
+   ]
+  ],
+  "Richland | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Rosebud | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    7
+   ]
+  ],
+  "Sanders | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    17
+   ]
+  ],
+  "Silver Bow | Butte and Surrounding Areas": [
+   [
+    "10BE - Butte - E of Harrison to 4 Mi V",
+    438
+   ],
+   [
+    "10BW - Butte - W of Harrison to 4 Mi V",
+    299
+   ],
+   [
+    "10BWM - Butte - West of Montana",
+    252
+   ],
+   [
+    "10BNE - Butte - N of Front, E of Montana",
+    220
+   ],
+   [
+    "10BS4 - Butte - S of 4 Mi V",
+    66
+   ],
+   [
+    "10OB - Other Butte/Silver Bow Areas",
+    39
+   ],
+   [
+    "10RA - W of Rocker to Anaconda",
+    28
+   ],
+   [
+    "10W - Walkerville",
+    22
+   ],
+   [
+    "10BS9 - Butte - S of 9 Mi V",
+    13
+   ],
+   [
+    "10NEB - NE of Butte",
+    4
+   ],
+   [
+    "10WRC - Whitehall/Rader Creek",
+    3
+   ],
+   [
+    "10BHV - Big Hole Valley",
+    3
+   ],
+   [
+    "10A - Anaconda",
+    2
+   ]
+  ],
+  "Silver Bow | Madison/Beaverhead/Jefferson": [
+   [
+    "7J - Jefferson County",
+    2
+   ]
+  ],
+  "Silver Bow | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    11
+   ]
+  ],
+  "Stillwater | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    45
+   ]
+  ],
+  "Sweet Grass | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    2
+   ]
+  ],
+  "Sweet Grass | Sweet Grass County": [
+   [
+    "8B - Sweet Grass/Big Timber",
+    92
+   ],
+   [
+    "8S - Sweet Grass County",
+    38
+   ]
+  ],
+  "Teton | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    25
+   ],
+   [
+    "12O - Outside Montana",
+    1
+   ]
+  ],
+  "Toole | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    12
+   ]
+  ],
+  "Treasure | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    5
+   ]
+  ],
+  "Valley | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    1
+   ]
+  ],
+  "Wheatland | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    17
+   ]
+  ],
+  "Yellowstone | Other Counties/State": [
+   [
+    "12M - Other Montana Counties",
+    161
+   ]
+  ]
+ },
+ "minor_area_fill_pct": 100.0,
+ "property_types": [
+  [
+   "Residential | SingleFamilyResidence",
+   6101
+  ],
+  [
+   "Land | UnimprovedLand",
+   2372
+  ],
+  [
+   "Residential | Condominium",
+   1401
+  ],
+  [
+   "Residential | Townhouse",
+   423
+  ],
+  [
+   "CommercialSale | Building",
+   340
+  ],
+  [
+   "CommercialLease | Office",
+   269
+  ],
+  [
+   "Residential | ManufacturedHome",
+   238
+  ],
+  [
+   "Land | Commercial",
+   212
+  ],
+  [
+   "CommercialSale | Condominium",
+   207
+  ],
+  [
+   "Land | BuildingLand",
+   203
+  ],
+  [
+   "CommercialLease | Warehouse",
+   157
+  ],
+  [
+   "Farm | SingleFamilyResidence",
+   99
+  ],
+  [
+   "ResidentialIncome | Duplex",
+   98
+  ],
+  [
+   "CommercialSale | BuildingBusiness",
+   89
+  ],
+  [
+   "ResidentialIncome | MultiFamily",
+   70
+  ],
+  [
+   "CommercialLease | Retail",
+   64
+  ],
+  [
+   "Land | ManufacturedOnLand",
+   63
+  ],
+  [
+   "ResidentialIncome | Quadruplex",
+   44
+  ],
+  [
+   "Farm | UnimprovedLand",
+   27
+  ],
+  [
+   "ResidentialIncome | Triplex",
+   23
+  ],
+  [
+   "CommercialSale | Business",
+   22
+  ],
+  [
+   "CommercialSale | None",
+   19
+  ],
+  [
+   "ResidentialIncome | None",
+   16
+  ],
+  [
+   "CommercialLease | Other",
+   14
+  ],
+  [
+   "CommercialLease | UnimprovedLand",
+   8
+  ],
+  [
+   "CommercialLease | Business",
+   7
+  ],
+  [
+   "ResidentialIncome | Cabin",
+   3
+  ],
+  [
+   "CommercialLease | Land",
+   1
+  ]
+ ],
+ "field_fill_pct_closed": {
+  "StandardStatus": 100.0,
+  "PropertyType": 100.0,
+  "PropertySubType": 99.9,
+  "StateOrProvince": 100.0,
+  "CountyOrParish": 100.0,
+  "MLSAreaMajor": 100.0,
+  "MLSAreaMinor": 100.0,
+  "SubdivisionName": 94.0,
+  "ClosePrice": 100.0,
+  "ListPrice": 99.9,
+  "OriginalListPrice": 99.9,
+  "DaysOnMarket": 97.4,
+  "CumulativeDaysOnMarket": 98.2,
+  "LivingArea": 80.5,
+  "BuildingAreaTotal": 80.5,
+  "LotSizeAcres": 83.6,
+  "CloseDate": 100.0,
+  "ListingContractDate": 100.0
+ }
+}
