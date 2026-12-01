@@ -66,9 +66,10 @@
   .pdfmode #areaSec{display:none}
   .areahead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:28px 0 12px}
   .areahead h3.sec{margin:0}
-  .sorter{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-  .sorter button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-  .sorter button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .sorthint{font-size:13px;color:var(--muted)}
+  .sh{all:unset;cursor:pointer;white-space:nowrap} .sh:hover{color:var(--navy)} .sh:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .sh.on{color:var(--navy)} .sh i{font-style:normal;font-size:10px;margin-left:4px}
+  .printareas .sh i{display:none} .printareas .sh.on i{display:inline}
   .printareas{position:absolute;left:-10000px;top:0;width:1100px;background:#EEF2F7;padding:0 0 8px}
   .printareas .areas{max-height:none;overflow:visible;border-radius:0}
   .printareas .ahead{position:static}
@@ -135,8 +136,8 @@
   .sample{background:#fff3cd;color:#664d03;border:1px solid #ffecb5;text-align:center;font-weight:700;padding:6px;margin:0 0 14px;font-size:13px;border-radius:8px}
   .note{font-size:13px;color:var(--muted);margin-top:8px}
   .pdfmode .filters,.pdfmode .pdf,.pdfmode .pills,.pdfmode .tip{display:none}
-  .pdfmode .chartwrap{height:196px} .pdfmode .grid{grid-template-columns:repeat(2,1fr)} .pdfmode .card .val{font-size:34px} .pdfmode .narr{font-size:17px}
-  .pdfmode main{padding-bottom:40px;border-radius:0}
+  .pdfmode .chartwrap{height:170px} .pdfmode h3.sec{margin:18px 0 10px} .pdfmode .narr{padding:12px 18px} .pdfmode .grid{grid-template-columns:repeat(3,1fr)} .pdfmode .card .val{font-size:34px} .pdfmode .narr{font-size:17px}
+  .pdfmode main{padding-bottom:14px;border-radius:0} .pdfmode .foot{margin:14px 0 0}
   .foot{color:var(--muted);font-size:12px;margin:26px 0 8px;text-align:center}
 
   @media (max-width:980px){ .filters{grid-template-columns:repeat(2,1fr);max-width:none} .grid,.types{grid-template-columns:repeat(2,1fr)} }
@@ -204,8 +205,7 @@
   <h3 class="sec" id="cardsTitle">At a glance</h3>
   <div class="grid" id="cards"></div>
   <div id="areaSec" hidden>
-    <div class="areahead"><h3 class="sec" id="areaTitle">By area</h3>
-      <div class="sorter" role="group" aria-label="Sort areas"><span>Sort:</span><button type="button" data-s="sales">Most sales</button><button type="button" data-s="az">A–Z</button></div></div>
+    <div class="areahead"><h3 class="sec" id="areaTitle">By area</h3><span class="sorthint">Click a column heading to sort</span></div>
     <div class="areas" id="areas"></div>
   </div>
   <div class="foot" id="src"></div>
@@ -240,7 +240,7 @@ const MIN_AREA_SALES = 3;   // areas with fewer sales than this (36 months, chos
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let D = null, N = 0;
-const state = { time:"", types:new Set(TYPE_SETS.ALL_RES), counties:new Set(), minors:null, metric:"price", areaSort:"sales" };
+const state = { time:"", types:new Set(TYPE_SETS.ALL_RES), counties:new Set(), minors:null, metric:"price", areaSort:{k:"sales", dir:-1} };
 
 const typeName = k => { for (const g of TYPE_LIST) for (const t of g[1]) if (t[0]===k) return t[1]; return k; };
 const sameSet = (a, b) => a.size === b.length && b.every(x => a.has(x));
@@ -557,14 +557,22 @@ function render(){
   if (!$("areaSec").hidden){
     const list = opts.map(i => { const ab = bucket(state.types, new Set([i.v]));
       return {...i, c:agg(ab,P.cur), pv:agg(ab,P.prev), l:agg(ab,P.ly)}; })
-      .sort(state.areaSort === "az" ? (a,b) => a.label.localeCompare(b.label) : (a,b) => b.c.closed - a.c.closed || a.label.localeCompare(b.label));
-    document.querySelectorAll(".sorter button").forEach(x => { x.classList.toggle("on", x.dataset.s === state.areaSort); x.onclick = () => { state.areaSort = x.dataset.s; render(); }; });
+      .sort((a,b) => { const S = state.areaSort, byName = a.label.localeCompare(b.label);
+        if (S.k === "area") return S.dir * byName;
+        const va = S.k === "sales" ? a.c.closed : a.c[M.k], vb = S.k === "sales" ? b.c.closed : b.c[M.k];
+        if (va == null && vb == null) return byName; if (va == null) return 1; if (vb == null) return -1;
+        return S.dir * (va - vb) || byName; });
+    const sh = (k, text) => { const on = state.areaSort.k === k;
+      return `<span class="sh${on?" on":""}" role="button" tabindex="0" data-k="${k}">${text}<i>${on ? (state.areaSort.dir > 0 ? "▲" : "▼") : "↕"}</i></span>`; };
     $("areaTitle").textContent = "By area · " + mName(M) + " · " + P.label;
-    $("areas").innerHTML = `<div class="arow ahead"><span>Area</span><span class="ab"></span><span class="av">${esc(mShort(M))}</span><span class="as">Sales</span></div>`
+    $("areas").innerHTML = `<div class="arow ahead"><span>${sh("area","Area")}</span><span class="ab"></span><span class="av">${sh("metric", esc(mShort(M)))}</span><span class="as">${sh("sales","Sales")}</span></div>`
       + list.map(a => `<button class="arow" data-v="${a.v}" title="Show only ${esc(a.label)}">
         <span><span class="an">${esc(a.label)}</span><br><span class="am">${esc(a.major)}${a.code ? " · " + esc(a.code) : ""} · ${fmt(a.c.closed,"int")} ${a.c.closed===1?"sale":"sales"}</span></span>
         <span class="ab badges">${P.sameIsPrev ? "" : badge(M, a.c[M.k], a.pv, P.tag)}${badge(M, a.c[M.k], a.l, "YoY")}</span>
         <span class="av">${fmt(a.c[M.k], M.t)}</span><span class="as">${fmt(a.c.closed,"int")}</span></button>`).join("");
+    $("areas").querySelectorAll(".sh").forEach(el => { const go = () => { const k = el.dataset.k, S = state.areaSort;
+        state.areaSort = S.k === k ? {k, dir:-S.dir} : {k, dir: k === "area" ? 1 : -1}; render(); };
+      el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }; });
     $("areas").querySelectorAll("button.arow").forEach(el => el.onclick = () => { state.minors = new Set([+el.dataset.v]); render(); window.scrollTo({top:0, behavior:"smooth"}); });
   }
 }
@@ -630,7 +638,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC3CAYAAAAM22Qm
    with the section title and column header repeated at the top of every page. 0.5" margins all round. ---------- */
 $("pdf").addEventListener("click", async function(){
   const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
-  const P = periods(), M = METRICS.find(x => x.k===state.metric), PW = 1100, PH = 196;
+  const P = periods(), M = METRICS.find(x => x.k===state.metric), PW = 1180, PH = 170;
   const chart = chartMarkup(P, M, PW, PH).html;
   let printEl = null;
   try {
@@ -647,35 +655,40 @@ $("pdf").addEventListener("click", async function(){
         img.style.cssText = "display:block;width:100%;height:100%"; svg.replaceWith(img);
         const logo = doc.createElement("img"); logo.src = LOGO;  // logo appears on the PDF only
         logo.style.cssText = "height:84px;width:auto;align-self:flex-start;margin-left:auto"; doc.querySelector(".top").appendChild(logo); } });
-    place(page1);
+    // page 1 fills the full width between the 0.5" margins (shrinks only if it would run off the page)
+    const s1 = Math.min(aw/page1.width, ah/page1.height), h1 = page1.height*s1;
+    pdf.addImage(page1.toDataURL("image/jpeg", 0.85), "JPEG", m + (aw - page1.width*s1)/2, m, page1.width*s1, h1);
+    let room = ah - h1 - 10, y = m + h1 + 10;   // space left on page 1 for the start of the area list
 
     if (!$("areaSec").hidden){
-      // full-width copy of the area list (every row, no scroll box) laid out at desktop width
-      printEl = document.createElement("div"); printEl.className = "printareas";
+      // copy of the area list (every row, no scroll box) laid out at a print-friendly width
+      const AW = 820;
+      printEl = document.createElement("div"); printEl.className = "printareas"; printEl.style.width = AW + "px";
       printEl.innerHTML = `<div class="phead" style="padding:4px 0 0"><h3 class="sec" style="margin:0 0 10px">${esc($("areaTitle").textContent)}</h3></div><div class="areas">${$("areas").innerHTML}</div>`;
       printEl.querySelector(".phead").appendChild(printEl.querySelector(".ahead"));
       document.body.appendChild(printEl);
-      let headH = 0, rowsTop = [], total = 0;
-      const AW = 820;   // narrower than page 1 so the list prints at a readable size
-      printEl.style.width = AW + "px";
+      let headH = 0, rows = [];
       const cv = await html2canvas(printEl, { scale: 2, windowWidth: AW, width: AW, backgroundColor: "#EEF2F7",
         onclone: doc => { const el = doc.querySelector(".printareas"), r0 = el.getBoundingClientRect().top;
           headH = el.querySelector(".phead").getBoundingClientRect().bottom - r0;
-          rowsTop = [...el.querySelectorAll("button.arow")].map(b => [b.getBoundingClientRect().top - r0, b.getBoundingClientRect().bottom - r0]);
-          total = el.getBoundingClientRect().height; } });
-      const k = cv.width / AW;                       // canvas pixels per layout pixel
-      const pageCss = ah / (aw / AW);                // how many layout pixels fit on one page at full width
+          rows = [...el.querySelectorAll("button.arow")].map(b => { const r = b.getBoundingClientRect(); return [r.top - r0, r.bottom - r0]; }); } });
+      const k = cv.width / AW, sc = aw / AW;          // canvas px per layout px; PDF points per layout px
+      const slice = (i, avail) => {                   // rows i..j-1 that fit under the header in `avail` points
+        let j = i; while (j < rows.length && (headH + rows[j][1] - rows[i][0]) * sc <= avail) j++;
+        return j; };
+      const draw = (i, j, top) => {
+        const start = rows[i][0], end = rows[j-1][1], hh = Math.round(headH*k), bh = Math.round((end-start)*k);
+        const c = document.createElement("canvas"); c.width = cv.width; c.height = hh + bh;
+        const g = c.getContext("2d"); g.fillStyle = "#EEF2F7"; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(cv, 0, 0, cv.width, hh, 0, 0, cv.width, hh);
+        g.drawImage(cv, 0, Math.round(start*k), cv.width, bh, 0, hh, cv.width, bh);
+        pdf.addImage(c.toDataURL("image/jpeg", 0.85), "JPEG", m, top, aw, (headH + end - start) * sc); };
       let i = 0;
-      while (i < rowsTop.length){
-        let j = i; const start = rowsTop[i][0];
-        while (j < rowsTop.length && headH + (rowsTop[j][1] - start) <= pageCss) j++;
-        if (j === i) j = i + 1;
-        const end = rowsTop[j-1][1], h = headH + (end - start);
-        const page = document.createElement("canvas"); page.width = cv.width; page.height = Math.round(h * k);
-        const g = page.getContext("2d"); g.fillStyle = "#EEF2F7"; g.fillRect(0, 0, page.width, page.height);
-        g.drawImage(cv, 0, 0, cv.width, Math.round(headH*k), 0, 0, cv.width, Math.round(headH*k));
-        g.drawImage(cv, 0, Math.round(start*k), cv.width, Math.round((end-start)*k), 0, Math.round(headH*k), cv.width, Math.round((end-start)*k));
-        pdf.addPage(); place(page); i = j;
+      const first = slice(0, room);
+      if (first > 0){ draw(0, first, y); i = first; }
+      while (i < rows.length){
+        pdf.addPage(); let j = slice(i, ah); if (j === i) j = i + 1;
+        draw(i, j, m); i = j;
       }
     }
     pdf.save("BSCMLS-Market-Summary-" + D.periods[N-1] + ".pdf");
