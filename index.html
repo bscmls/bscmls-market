@@ -547,7 +547,7 @@ function render(){
   $("types").innerHTML = GROUPS.map(([g,name]) => {
     const ts = new Set(TYPE_SETS[g]), gb = bucket(ts), c = agg(gb,P.cur), pv = agg(gb,P.prev), l = agg(gb,P.ly);
     return `<button class="type ${g===selGrp?"on":""}" data-t="${g}">
-      <div class="nm">${name}</div><div class="tm">${mName(M,ts)}</div>
+      <div class="nm">All ${name}</div><div class="tm">${mName(M,ts)}</div>
       <div class="tv">${fmt(c[M.k], M.t)}</div>
       <div class="tb badges">${P.sameIsPrev ? "" : badge(M, c[M.k], pv, P.tag)}${badge(M, c[M.k], l, "YoY")}</div>
       <div class="ts">${fmt(c.closed,"int")} ${c.closed===1?"sale":"sales"}</div></button>`; }).join("");
