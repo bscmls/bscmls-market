@@ -201,7 +201,7 @@
   <div class="legend" id="legend"></div>
   <div class="sample" id="sample" hidden>SAMPLE DATA — NOT REAL NUMBERS</div>
   <div class="narr" id="narr"></div>
-  <h3 class="sec">By property type</h3>
+  <h3 class="sec" id="typeTitle">By property type</h3>
   <div class="types" id="types"></div>
   <h3 class="sec" id="cardsTitle">At a glance</h3>
   <div class="grid" id="cards"></div>
@@ -543,6 +543,7 @@ function render(){
 
   // by property type (measured metric for each group, same counties/areas)
   const selGrp = groupOfSet(state.types);
+  $("typeTitle").textContent = mName(M) + " by property type · " + P.label;
   $("types").innerHTML = GROUPS.map(([g,name]) => {
     const ts = new Set(TYPE_SETS[g]), gb = bucket(ts), c = agg(gb,P.cur), pv = agg(gb,P.prev), l = agg(gb,P.ly);
     return `<button class="type ${g===selGrp?"on":""}" data-t="${g}">
@@ -566,7 +567,7 @@ function render(){
         return S.dir * (va - vb) || byName; });
     const sh = (k, text) => { const on = state.areaSort.k === k;
       return `<span class="sh${on?" on":""}" role="button" tabindex="0" data-k="${k}">${text}<i>${on ? (state.areaSort.dir > 0 ? "▲" : "▼") : "↕"}</i></span>`; };
-    $("areaTitle").textContent = "By area · " + mName(M) + " · " + P.label;
+    $("areaTitle").textContent = mName(M) + " by area · " + P.label;
     $("areas").innerHTML = `<div class="arow ahead"><span>${sh("area","Area")}</span><span class="ab"></span><span class="av">${sh("metric", esc(mShort(M)))}</span><span class="as">${sh("sales","Sales")}</span></div>`
       + list.map(a => `<button class="arow" data-v="${a.v}" title="Show only ${esc(a.label)}">
         <span><span class="an">${esc(a.label)}</span><br><span class="am">${esc(a.major)}${a.code ? " · " + esc(a.code) : ""} · ${fmt(a.c.closed,"int")} ${a.c.closed===1?"sale":"sales"}</span></span>
