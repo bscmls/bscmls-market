@@ -52,6 +52,7 @@
   .nowval{text-align:right}
   .nowval .v{font-size:clamp(26px,3.6vw,36px);font-weight:700}
   .nowval .c{font-size:14px;color:var(--gold)}
+  .nowval .nl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .pill{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
   .pill.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
@@ -148,11 +149,11 @@
 
     <div class="metricbar">
       <div>
-        <div class="measuring">Now measuring · last 36 months</div>
+        <div class="measuring">Charted below · pick a metric</div>
         <div class="metricname"><span class="swatch"></span><span id="metricName">Median Sale Price</span></div>
         <div class="range" id="rangeLine"></div>
       </div>
-      <div class="nowval"><div class="v" id="nowVal"></div><div class="c" id="nowChg"></div></div>
+      <div class="nowval"><div class="nl" id="nowLbl"></div><div class="v" id="nowVal"></div><div class="c" id="nowChg"></div></div>
     </div>
     <div class="pills" id="pills"></div>
   </div>
@@ -363,10 +364,11 @@ function render(){
   $("scopeLine").textContent = tname + " · " + scope.replace(/^the /, "");
   $("metricName").textContent = mName(M);
   $("nowVal").textContent = fmt(cur[M.k], M.t);
-  const parts = [P.label];
+  $("nowLbl").textContent = P.kind==="T" ? "Last 12 months" : P.label;
+  const parts = [];
   if (!P.sameIsPrev && prev && chg(cur[M.k],prev[M.k],M)) parts.push(chg(cur[M.k],prev[M.k],M) + " " + P.tag);
   if (ly && chg(cur[M.k],ly[M.k],M)) parts.push(chg(cur[M.k],ly[M.k],M) + " YoY");
-  $("nowChg").textContent = parts.join(" · ");
+  $("nowChg").textContent = parts.join(" · ") || " ";
   $("pills").innerHTML = METRICS.map(x => `<button class="pill ${x.k===state.metric?"on":""}" data-k="${x.k}">${mShort(x)}</button>`).join("");
   $("pills").querySelectorAll(".pill").forEach(el => el.onclick = () => { state.metric = el.dataset.k; render(); });
 
@@ -440,7 +442,12 @@ function chartMarkup(P, M, W, H){
    + `<path d="${line}" fill="none" stroke="#E2AE4C" stroke-width="3"/>`
    + `<line id="hl" x1="0" x2="0" y1="0" y2="${H}" stroke="rgba(255,255,255,.6)" stroke-dasharray="3 4" opacity="0"/>`
    + `<circle id="hd" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3" opacity="0"/>`
-   + `<circle cx="${pts[P.end][0]}" cy="${pts[P.end][1]}" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3"/>`;
+   + `<circle cx="${pts[P.end][0]}" cy="${pts[P.end][1]}" r="7" fill="#E2AE4C" stroke="#1B2C4A" stroke-width="3"/>`
+   + [["High", series.indexOf(hi), -1], ["Low", series.indexOf(lo), 1]].map(([t, j, dir]) => {
+       const [px, py] = pts[j], right = px < W*0.7, fs = W < 520 ? 11 : 12;
+       return `<circle cx="${px}" cy="${py}" r="4" fill="#fff"/>`
+         + `<text x="${px + (right ? 9 : -9)}" y="${py + (dir < 0 ? 4 : 4)}" text-anchor="${right ? "start" : "end"}" fill="#fff" font-size="${fs}" font-weight="600" paint-order="stroke" stroke="#1B2C4A" stroke-width="3">${t} ${fmt(dir < 0 ? hi : lo, M.t)}</text>`;
+     }).join("");
   return { html:svgHtml, pts, series, lo, hi };
 }
 function drawChart(P, M){
@@ -450,7 +457,7 @@ function drawChart(P, M){
   if (c.empty){ $("rangeLine").textContent = ""; wrap.onmousemove = wrap.ontouchstart = wrap.ontouchmove = null; return; }
   const {pts, series, lo, hi} = c;
   const lab = TYPE_SETS[state.type] ? GROUPS.find(g=>g[0]===state.type)[1] : typeName(state.type);
-  $("rangeLine").textContent = `${lab} · ${plabel(0)} – ${plabel(N-1)} · high ${fmt(hi,M.t)}, low ${fmt(lo,M.t)}`;
+  $("rangeLine").textContent = `${lab} · 3-year trend, ${plabel(0)} – ${plabel(N-1)}`;
 
   const tip = $("tip"), selGrp = groupOf(state.type);
   const unit = g => M.k==="per" ? (PER_ACRE[g] ? " /acre" : " /sq ft") : "";
