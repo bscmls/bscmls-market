@@ -528,7 +528,7 @@ function render(){
   $("narr").innerHTML = t;
 
   // metric cards with then-vs-now bars
-  $("cardsTitle").textContent = "At a glance · " + P.label;
+  $("cardsTitle").textContent = "At a glance · " + tname + " · " + scope.replace(/^the /, "") + " · " + P.label;
   const unitWord = P.kind==="M" ? "month" : P.kind==="Q" ? "quarter" : "year";
   $("legend").innerHTML = (P.sameIsPrev ? "" : `<span><b>${P.tag}</b> = ${unitWord} over ${unitWord}, change from the previous ${unitWord}</span><i> · </i>`)
     + `<span><b>YoY</b> = year over year, change from the same ${P.kind==="M"?"month":P.kind==="Q"?"quarter":"period"} last year</span>`;
