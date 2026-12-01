@@ -163,6 +163,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
+<div id="report">
 <header class="hero">
   <div class="hero-inner">
     <div class="top">
@@ -210,6 +211,7 @@
   </div>
   <div class="foot" id="src"></div>
 </main>
+</div>
 
 <script>
 /* BSCMLS Market Summary. Reads rows.json (written monthly by update_rows.py via the GitHub Action).
@@ -647,7 +649,7 @@ $("pdf").addEventListener("click", async function(){
     const place = cv => { const s = Math.min(aw/cv.width, ah/cv.height);
       pdf.addImage(cv.toDataURL("image/jpeg", 0.85), "JPEG", m + (aw - cv.width*s)/2, m, cv.width*s, cv.height*s); };
 
-    const page1 = await html2canvas(document.body, { scale: 2, windowWidth: PW, width: PW, backgroundColor: "#EEF2F7",
+    const page1 = await html2canvas($("report"), { scale: 2, windowWidth: PW, width: PW, backgroundColor: "#EEF2F7",
       onclone: doc => { doc.body.classList.add("pdfmode"); doc.body.style.width = PW+"px";
         const pa = doc.querySelector(".printareas"); if (pa) pa.remove();
         const svg = doc.getElementById("chart"), img = doc.createElement("img");
