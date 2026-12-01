@@ -254,11 +254,11 @@ function agg(b, idxs){
 /* ---------- filters ---------- */
 function fillSelects(){
   let h = '<optgroup label="Month">';
-  for (let i=N-1; i>=12; i--) h += `<option value="M:${i}">${plabel(i)}</option>`;
+  for (let i=N-1; i>=0; i--) h += `<option value="M:${i}">${plabel(i)}</option>`;
   h += '</optgroup><optgroup label="Quarter">';
-  for (let i=N-1; i>=14; i--){ const {y,m} = pparts(i); if (m%3===2) h += `<option value="Q:${i}">Q${(m+1)/3} ${y}</option>`; }
+  for (let i=N-1; i>=2; i--){ const {y,m} = pparts(i); if (m%3===2) h += `<option value="Q:${i}">Q${(m+1)/3} ${y}</option>`; }
   h += '</optgroup><optgroup label="Year">';
-  for (let i=N-1; i>=23; i--){ const {y,m} = pparts(i); if (m===11) h += `<option value="Y:${i}">${y}</option>`; }
+  for (let i=N-1; i>=11; i--){ const {y,m} = pparts(i); if (m===11) h += `<option value="Y:${i}">${y}</option>`; }
   if (N >= 24) h += `<option value="T:${N-1}">Last 12 months</option>`;
   $("fTime").innerHTML = h + "</optgroup>"; state.time = "M:"+(N-1);
   $("fType").innerHTML = TYPE_LIST.map(g => `<optgroup label="${g[0]}">` + g[1].map(t => `<option value="${t[0]}"${t[0]===state.type?" selected":""}>${t[1]}</option>`).join("") + "</optgroup>").join("");
@@ -325,10 +325,10 @@ const syncDD = () => DD.forEach(d => d.sync());
 function periods(){
   const [kind, e] = state.time.split(":"), end = +e, span = kind==="M" ? 1 : kind==="Q" ? 3 : 12;
   const rng = x => Array.from({length:span}, (_,j) => x-span+1+j);
-  const lab = x => { const {y,m} = pparts(x);
+  const lab = x => { if (x < 0 || x >= N) return ""; const {y,m} = pparts(x);
     if (kind==="M") return MNL[m]+" "+y; if (kind==="Q") return "Q"+(m+1)/3+" "+y; if (kind==="Y") return ""+y;
     const s = pparts(x-11); return MNL[s.m]+" "+s.y+" – "+MNL[m]+" "+y; };
-  const sh = x => { const {y,m} = pparts(x);
+  const sh = x => { if (x < 0 || x >= N) return ""; const {y,m} = pparts(x);
     if (kind==="M") return MNL[m]+" "+y; if (kind==="Q") return "Q"+(m+1)/3+" "+y; if (kind==="Y") return ""+y; return "12 months to "+MNL[m]+" "+y; };
   return { kind, span, end, cur:rng(end), prev:rng(end-span), ly:rng(end-12),
     label:lab(end), sCur:sh(end), sPrev:sh(end-span), sLy:sh(end-12),
@@ -361,7 +361,7 @@ function render(){
   $("metricName").textContent = mName(M);
   $("nowVal").textContent = fmt(cur[M.k], M.t);
   const parts = [P.label];
-  if (!P.sameIsPrev && chg(cur[M.k],prev[M.k],M)) parts.push(chg(cur[M.k],prev[M.k],M) + " " + P.tag);
+  if (!P.sameIsPrev && prev && chg(cur[M.k],prev[M.k],M)) parts.push(chg(cur[M.k],prev[M.k],M) + " " + P.tag);
   if (ly && chg(cur[M.k],ly[M.k],M)) parts.push(chg(cur[M.k],ly[M.k],M) + " YoY");
   $("nowChg").textContent = parts.join(" · ");
   $("pills").innerHTML = METRICS.map(x => `<button class="pill ${x.k===state.metric?"on":""}" data-k="${x.k}">${mShort(x)}</button>`).join("");
@@ -381,6 +381,7 @@ function render(){
   if (cur.dom != null) t += ` Sold properties spent a median of <b>${fmt(cur.dom,"int")}</b> days on the market.`;
   t += ` <b>${fmt(cur.newl,"int")}</b> new ${cur.newl===1?"listing was":"listings were"} added`;
   t += cur.ratio != null ? `, and sellers received an average of <b>${fmt(cur.ratio,"pct")}</b> of their final list price.` : ".";
+  if (!ly) t += `<div class="note">Comparisons aren't shown because the data starts in ${plabel(0)}.</div>`;
   if (n < 10) t += `<div class="note">With fewer than 10 closed sales, these figures can swing widely from period to period.</div>`;
   $("narr").innerHTML = t;
 
