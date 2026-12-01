@@ -19,7 +19,7 @@
   button,select{font-family:inherit}
 
   /* ---------- header ---------- */
-  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .hero{background:var(--navy);color:#fff;position:relative;z-index:2}
   .hero-inner{max-width:1240px;margin:0 auto;padding:28px 24px 0}
   .top{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:flex-end;justify-content:space-between}
   .kicker{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
@@ -27,9 +27,20 @@
   .sub{color:#fff;font-size:14px}
   .filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;flex:1;max-width:760px}
   .f label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:5px}
-  .f select{width:100%;padding:9px 30px 9px 11px;border-radius:7px;border:1px solid #c8d3e2;background:#fff;color:var(--ink);font-size:14px;
+  .f select,.f .ddbtn{width:100%;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding:9px 30px 9px 11px;border-radius:7px;border:1px solid #c8d3e2;background:#fff;color:var(--ink);font-size:14px;
     appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
     background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .dd{position:relative}
+  .dd select{display:none}
+  .f .ddbtn:disabled{opacity:.55;cursor:default}
+  .f .ddbtn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+  .ddpanel{position:absolute;top:calc(100% + 4px);left:0;min-width:100%;max-height:396px;overflow-y:auto;background:#fff;border-radius:8px;
+    box-shadow:0 12px 32px rgba(10,20,40,.35);z-index:20;padding:4px 0;display:none}
+  .dd.open .ddpanel{display:block}
+  .ddopt{padding:7px 14px;cursor:pointer;white-space:nowrap;color:var(--ink);font-size:14px}
+  .ddopt:hover,.ddopt.hi{background:var(--pale)}
+  .ddopt.sel{background:var(--navy);color:#fff}
+  .ddgrp{padding:8px 14px 3px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .pdf{background:var(--gold);color:var(--navy);border:0;border-radius:7px;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
   .pdf:hover{background:#ecbd62}
 
@@ -102,7 +113,7 @@
     .grid{grid-template-columns:1fr 1fr;gap:10px}
     .card{padding:12px 12px 10px} .card .val{font-size:22px;margin:0 0 8px} .card .lab{font-size:10.5px}
     .bars{grid-template-columns:1fr auto;gap:2px 6px;font-size:10.5px} .bars .t{grid-column:1/-1;margin-top:3px} .bars .track{height:8px}
-    .top{display:block} .filters{margin-top:14px} .f select{font-size:13px;padding:8px 24px 8px 9px;background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%}
+    .top{display:block} .filters{margin-top:14px} .f select,.f .ddbtn{font-size:13px;padding:8px 24px 8px 9px;background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%}
     .pdf{width:100%;margin-top:10px}
     .types{grid-template-columns:1fr} .chartwrap{height:110px} .nowval{text-align:left}
     .pill{font-size:12px;padding:5px 10px;flex:none} .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
@@ -268,6 +279,48 @@ function fillAreas(){
   $("fArea").disabled = list.length < 2 && state.county >= 0;
 }
 
+/* ---------- custom dropdowns: always open downward, capped height, scroll inside.
+   Phones/tablets keep the native picker. ---------- */
+const FINE = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+const DD = [];
+function makeDD(sel){
+  if (!FINE) return;
+  const wrap = document.createElement("div"); wrap.className = "dd";
+  sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "ddbtn";
+  btn.setAttribute("aria-haspopup","listbox"); if (sel.id) btn.setAttribute("aria-labelledby", sel.id);
+  const panel = document.createElement("div"); panel.className = "ddpanel"; panel.setAttribute("role","listbox");
+  wrap.appendChild(btn); wrap.appendChild(panel);
+  let opts = [], hi = -1;
+  const close = () => { wrap.classList.remove("open"); hi = -1; };
+  const choose = v => { if (sel.value !== v){ sel.value = v; sel.dispatchEvent(new Event("change")); } close(); sync(); btn.focus(); };
+  const build = () => {
+    let h = ""; opts = [];
+    Array.from(sel.children).forEach(ch => {
+      const list = ch.tagName === "OPTGROUP" ? (h += `<div class="ddgrp">${esc(ch.label)}</div>`, Array.from(ch.children)) : [ch];
+      list.forEach(o => { opts.push(o.value); h += `<div class="ddopt${o.value===sel.value?" sel":""}" role="option" data-v="${esc(o.value)}">${esc(o.textContent.trim())}</div>`; });
+    });
+    panel.innerHTML = h;
+    panel.querySelectorAll(".ddopt").forEach(el => el.onclick = () => choose(el.dataset.v));
+    const cur = panel.querySelector(".sel"); if (cur) panel.scrollTop = cur.offsetTop - panel.clientHeight/2 + cur.offsetHeight/2;
+  };
+  const sync = () => { const o = sel.selectedOptions[0]; btn.textContent = o ? o.textContent.trim() : ""; btn.disabled = sel.disabled; };
+  const highlight = i => { const els = panel.querySelectorAll(".ddopt"); els.forEach(e => e.classList.remove("hi"));
+    hi = Math.max(0, Math.min(els.length-1, i)); const e = els[hi]; if (e){ e.classList.add("hi"); e.scrollIntoView({block:"nearest"}); } };
+  btn.onclick = () => { const open = !wrap.classList.contains("open"); DD.forEach(d => d.close()); if (open){ build(); wrap.classList.add("open"); } };
+  btn.onkeydown = e => {
+    const open = wrap.classList.contains("open");
+    if (e.key === "Escape") return close();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault();
+      if (!open){ build(); wrap.classList.add("open"); highlight(opts.indexOf(sel.value)); return; }
+      highlight((hi < 0 ? opts.indexOf(sel.value) : hi) + (e.key === "ArrowDown" ? 1 : -1)); }
+    if (e.key === "Enter" && open && hi >= 0){ e.preventDefault(); choose(opts[hi]); }
+  };
+  DD.push({close, sync}); sync();
+}
+document.addEventListener("click", e => { if (!e.target.closest(".dd")) DD.forEach(d => d.close()); });
+const syncDD = () => DD.forEach(d => d.sync());
+
 /* ---------- periods ---------- */
 function periods(){
   const [kind, e] = state.time.split(":"), end = +e, span = kind==="M" ? 1 : kind==="Q" ? 3 : 12;
@@ -298,6 +351,7 @@ function scopeText(){
 
 /* ---------- render ---------- */
 function render(){
+  syncDD();
   const P = periods(), M = METRICS.find(x => x.k===state.metric), b = bucket(state.type);
   const cur = agg(b,P.cur), prev = agg(b,P.prev), ly = agg(b,P.ly);
   const scope = scopeText(), tname = typeName(state.type);
@@ -445,7 +499,7 @@ fetch("rows.json?v=" + Date.now()).then(r => r.json()).then(d => {
   $("sample").hidden = !d.sample;
   $("src").textContent = "Source: Big Sky Country MLS · Data updated " + prettyDate(d.updated)
     + " · Closed sales by close date; new listings by listing contract date.";
-  fillSelects(); render();
+  fillSelects(); ["fTime","fType","fCounty","fArea"].forEach(id => makeDD($(id))); render();
 }).catch(() => { $("narr").textContent = "Market data is temporarily unavailable."; });
 }
 </script>
