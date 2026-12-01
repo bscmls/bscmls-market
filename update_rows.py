@@ -1,4 +1,4 @@
-"""Pulls 36 months of closed sales + new listings for the 11 BSCMLS service-area counties (Montana only)
+"""Pulls 36 months of closed sales + new listings (with Major and Minor Area) for the 11 BSCMLS service-area counties (Montana only)
 from Cotality Trestle and writes rows.json for the Market Overview page."""
 import json, os, sys, datetime as dt
 from collections import Counter
@@ -65,29 +65,36 @@ def main():
     county_flt = "(" + " or ".join(f"CountyOrParish eq '{c}'" for c in COUNTIES) + ")"
     base = f"StateOrProvince eq 'MT' and {county_flt}"
     tok = token()
-    areas, closed, listed = [], [], Counter()
+    areas, minors, closed, listed = [], [], [], Counter()
     def area_idx(a):
         a = a or "Unassigned"
         if a not in areas: areas.append(a)
         return areas.index(a)
+    def minor_idx(a):
+        a = a or "Unassigned"
+        if a not in minors: minors.append(a)
+        return minors.index(a)
     for p, (yy, mm) in enumerate(periods):
         s, e = bounds(yy, mm)
         for r in fetch(tok, f"{base} and StandardStatus eq 'Closed' and CloseDate ge {s} and CloseDate le {e}",
-                       "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ClosePrice,ListPrice,DaysOnMarket,LivingArea,BuildingAreaTotal,LotSizeAcres"):
+                       "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,MLSAreaMinor,ClosePrice,ListPrice,DaysOnMarket,LivingArea,BuildingAreaTotal,LotSizeAcres"):
             t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
             if not t or r.get("CountyOrParish") not in COUNTIES: continue
             closed.append([p, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")), TYPES.index(t),
                            r.get("ClosePrice"), r.get("ListPrice"), r.get("DaysOnMarket"),
-                           r.get("LivingArea") or r.get("BuildingAreaTotal"), r.get("LotSizeAcres")])
+                           r.get("LivingArea") or r.get("BuildingAreaTotal"), r.get("LotSizeAcres"),
+                           minor_idx(r.get("MLSAreaMinor"))])
         for r in fetch(tok, f"{base} and ListingContractDate ge {s} and ListingContractDate le {e}",
-                       "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor"):
+                       "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,MLSAreaMinor"):
             t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
             if not t or r.get("CountyOrParish") not in COUNTIES: continue
-            listed[(p, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")), TYPES.index(t))] += 1
+            listed[(p, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")), TYPES.index(t),
+                    minor_idx(r.get("MLSAreaMinor")))] += 1
     data = {"updated": today.isoformat(),
             "periods": [f"{a}-{b:02d}" for a, b in periods],
-            "counties": COUNTIES, "areas": areas, "types": TYPES, "closed": closed,
-            "listed": [list(k) + [n] for k, n in sorted(listed.items())]}
+            "counties": COUNTIES, "areas": areas, "minors": minors, "types": TYPES, "closed": closed,
+            # listed rows: [period, county, majorArea, type, count, minorArea]
+            "listed": [list(k[:4]) + [n, k[4]] for k, n in sorted(listed.items())]}
     with open("rows.json", "w") as f:
         json.dump(data, f, separators=(",", ":"))
     print(f"Wrote rows.json: {len(closed)} closed rows, {sum(listed.values())} new listings, latest month {periods[-1]}")
