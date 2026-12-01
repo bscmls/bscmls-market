@@ -83,7 +83,7 @@
   .badge.up{background:#e3f3ea;color:var(--up)} .badge.down{background:#f8e4e1;color:var(--down)}
   .glancehead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;margin:28px 0 12px}
   .glancehead h3.sec{margin:0}
-  .legend{font-size:13px;color:var(--muted)} .legend i{font-style:normal;margin:0 6px} .legend b{color:var(--navy)}
+  .legend{font-size:13px;color:var(--muted);text-align:center;margin:-8px 0 14px} .legend i{font-style:normal;margin:0 6px} .legend b{color:var(--navy)}
   .bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:12px}
   .bars .t{color:var(--muted);white-space:nowrap}
   .bars .track{height:10px;background:var(--pale);border-radius:5px;overflow:hidden}
@@ -117,7 +117,7 @@
     .pdf{width:100%;margin-top:10px}
     .types{grid-template-columns:1fr} .chartwrap{height:110px} .nowval{text-align:left}
     .pill{font-size:12px;padding:5px 10px;flex:none} .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-    .narr{font-size:14px;line-height:1.5;padding:12px 14px} h3.sec{margin:20px 0 10px} .glancehead{margin:20px 0 10px} .legend{font-size:12px} .legend span{display:block} .legend i{display:none} .badge{font-size:10px;padding:2px 5px} .card .val{flex-direction:column;align-items:flex-start} .badges{flex-wrap:nowrap;gap:4px}
+    .narr{font-size:14px;line-height:1.5;padding:12px 14px} h3.sec{margin:20px 0 10px} .glancehead{margin:20px 0 10px} .legend{font-size:12px;margin:-4px 0 12px} .legend span{display:block} .legend i{display:none} .badge{font-size:10px;padding:2px 5px} .card .val{flex-direction:column;align-items:flex-start} .badges{flex-wrap:nowrap;gap:4px}
     .type{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:12px 14px} .type .tm{display:none} .type .tv{font-size:20px;grid-row:1;grid-column:2;text-align:right} .type .ts{margin:0;grid-row:2;grid-column:1} .type .tb{grid-row:2;grid-column:2;margin:0;justify-content:flex-end} .types{gap:8px}
   }
   @media print{
@@ -163,9 +163,10 @@
 </header>
 
 <main>
+  <div class="legend" id="legend"></div>
   <div class="sample" id="sample" hidden>SAMPLE DATA — NOT REAL NUMBERS</div>
   <div class="narr" id="narr"></div>
-  <div class="glancehead"><h3 class="sec" id="cardsTitle">At a glance</h3><div class="legend" id="legend"></div></div>
+  <h3 class="sec" id="cardsTitle">At a glance</h3>
   <div class="grid" id="cards"></div>
   <h3 class="sec">By property type</h3>
   <div class="types" id="types"></div>
