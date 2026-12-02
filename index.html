@@ -275,6 +275,7 @@ const minorName = i => D.areas[i] || "";
 const minorCode = i => "";
 const plabel = i => { const [y,m] = D.periods[i].split("-"); return MNL[+m-1] + " " + y; };
 const pparts = i => { const [y,m] = D.periods[i].split("-"); return {y:+y, m:+m-1}; };
+const usDate = iso => { const p = iso.split("-"); return p[1] + "/" + p[2] + "/" + p[0]; };
 const prettyDate = iso => { const p = iso.split("-"); return MNL[+p[1]-1] + " " + (+p[2]) + ", " + p[0]; };
 
 function fmt(v, t){
@@ -598,6 +599,7 @@ function renderCriteria(P, M){
   }
   const rows = [["Timeframe", P.kind === "T" ? "Last 12 months (" + P.label + ")" : P.full.replace(/^the /, "")],
     ["Property types", typeTxt], ["Counties", countyTxt], ["Areas", areaTxt], ["Metric charted", mName(M)],
+    ["Data last updated", usDate(D.updated) + " (stats refresh nightly as late sales are reported)"],
     ["Compared with", P.sameIsPrev ? "Same period one year earlier (YoY)" : P.prevWord.replace(/^the p/, "P") + " (" + P.tag + ") and same " + (P.kind === "M" ? "month" : "quarter") + " one year earlier (YoY)"]];
   $("crit").innerHTML = `<h4>Report criteria</h4><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
 }
@@ -724,6 +726,8 @@ $("pdf").addEventListener("click", async function(){
     // report criteria at the very end: under the last section if it fits, otherwise on a new page
     { const CW = 820, el = document.createElement("div"); el.className = "printcrit"; el.style.width = CW + "px";
       el.innerHTML = `<div class="crit">${$("crit").innerHTML}</div>`; document.body.appendChild(el);
+      { const t = new Date(), pad = n => String(n).padStart(2, "0");
+        el.querySelector("dl").insertAdjacentHTML("beforeend", `<dt>PDF created</dt><dd>${pad(t.getMonth()+1)}/${pad(t.getDate())}/${t.getFullYear()}</dd>`); }
       const cc = await html2canvas(el, { scale: 2, windowWidth: CW, width: CW, backgroundColor: "#EEF2F7" });
       el.remove();
       const ch = cc.height * (aw / cc.width);
@@ -741,7 +745,7 @@ window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() =
 fetch("rows.json?v=" + Date.now()).then(r => r.json()).then(d => {
   D = d; N = d.periods.length;
   $("sample").hidden = !d.sample;
-  $("src").textContent = "Source: Big Sky Country MLS · Data updated " + prettyDate(d.updated)
+  $("src").textContent = "Source: Big Sky Country MLS · Last updated on " + usDate(d.updated)
     + " · Closed sales by close date; new listings by listing contract date.";
   setupFilters(); render();
 }).catch(() => { $("narr").textContent = "Market data is temporarily unavailable."; });

@@ -1,10 +1,12 @@
 """Pulls 36 months of closed sales + new listings (Major Area only; Minor Areas stay inside the MLS) for the 11 BSCMLS service-area counties (Montana only)
 from Cotality Trestle and writes rows.json for the Market Overview page."""
 import json, os, sys, datetime as dt
+from zoneinfo import ZoneInfo
 from collections import Counter
 import requests
 
 BASE = "https://api.cotality.com/trestle"
+PUBLISH_DAY = 6   # day of the month the previous month becomes the latest month on the page
 COUNTIES = ["Beaverhead", "Broadwater", "Deer Lodge", "Gallatin", "Granite", "Jefferson",
             "Madison", "Meagher", "Park", "Silver Bow", "Sweet Grass"]
 TYPES = ["sfh", "condo", "th", "mh", "land_struct", "vacant", "c_bldg", "c_condo", "c_land", "biz_lease", "biz_bldg"]
@@ -57,8 +59,14 @@ def month_list(y, m, n=36):
     return out
 
 def main():
-    today = dt.date.today()
-    y, m = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
+    # Runs daily so late-reported sales are picked up. A finished month becomes the "latest month"
+    # on PUBLISH_DAY (the page says stats are posted on or before the 7th); before that day the
+    # month before it stays on top, while every earlier month keeps refreshing.
+    today = dt.datetime.now(ZoneInfo("America/Denver")).date()
+    back = 1 if today.day >= PUBLISH_DAY else 2
+    y, m = today.year, today.month - back
+    while m < 1:
+        m += 12; y -= 1
     if len(sys.argv) == 3:
         y, m = int(sys.argv[1]), int(sys.argv[2])
     periods = month_list(y, m)
