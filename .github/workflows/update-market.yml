@@ -1,7 +1,8 @@
 name: Update market data
 on:
   schedule:
-    - cron: "0 14 5 * *"
+    # every day at 12:01 am Mountain Standard Time (07:01 UTC; 1:01 am during daylight time)
+    - cron: "1 7 * * *"
   workflow_dispatch:
     inputs:
       year:
