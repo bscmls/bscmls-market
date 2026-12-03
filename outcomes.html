@@ -289,7 +289,7 @@
 
   <h3 class="sec howsec">What these numbers mean</h3>
   <div class="card2 howsec defs">
-    <div class="def"><h4>Sell-through rate</h4><p>The share of listings that sold, out of all the listings that came off the market. If 100 listings ended during the year and 60 of them sold, the sell-through rate is 60%. A higher rate means more sellers are finding buyers.</p></div>
+    <div class="def"><h4>Sell-through rate</h4><p>Every MLS listing ends one of three ways: it closes as a sale, it expires, or it's canceled. The sell-through rate is the share that closed as a sale. If 100 listings closed, expired or were canceled during the year and 60 of them closed as sales, the sell-through rate is 60%. A higher rate means more sellers are finding buyers.</p></div>
     <div class="def"><h4>Expired</h4><p>The listing agreement ran out before the home sold. The seller can relist, often with a new price or a new agent.</p></div>
     <div class="def"><h4>Canceled</h4><p>The seller and listing broker ended the listing early. Some sellers change their plans; others relist right away with a new price, new photos or a new agent.</p></div>
     <div class="def"><h4>Came back on the market</h4><p>An expired or canceled listing for the same property that was listed again within 90 days. Each listing is counted on its own, so a home that was canceled and then sold counts once as canceled and once as sold.</p></div>
@@ -527,7 +527,7 @@ function render(){
 
   // hero
   $("stVal").textContent = pct(t.st);
-  $("stLabel").innerHTML = t.n ? `Of the <b>${fmtN(t.n)}</b> listings that came off the market during ${esc(timeLabel())}, <b>${fmtN(t.s)}</b> sold. The rest expired or were canceled.` : "No listings ended for this selection.";
+  $("stLabel").innerHTML = t.n ? `<b>${fmtN(t.s)}</b> of <b>${fmtN(t.n)}</b> MLS listings closed as sales during ${esc(timeLabel())}. The other ${fmtN(t.e + t.c)} expired or were canceled without selling.` : "No listings ended for this selection.";
   $("ostack").innerHTML = t.n ? [[t.s, "sold"], [t.e, "exp"], [t.c, "can"]].filter(x => x[0]).map(([v, k]) => {
     const w = v / t.n * 100; return `<span class="s-${k}" style="width:${w}%">${w >= 9 ? Math.round(w) + "%" : ""}</span>`; }).join("") : "";
   $("okey").innerHTML = `<span><i style="background:#fff"></i>Sold ${fmtN(t.s)}</span><span><i style="background:var(--exp)"></i>Expired ${fmtN(t.e)}</span><span><i style="background:var(--can)"></i>Canceled ${fmtN(t.c)}</span>`;
@@ -642,7 +642,7 @@ function renderCriteria(){
   const areaTxt = state.minors === null ? "All areas in the selected counties" : !state.minors.size ? "None selected" : [...state.minors].map(minorName).sort().join(", ");
   const [a, b] = periodRange();
   const rows = [["Timeframe", timeLabel().replace(/^the l/, "L") + " (" + plabel(a) + " – " + plabel(b) + ")"], ["Property types", typeTxt], ["Counties", countyTxt], ["Areas", areaTxt],
-    ["Sell-through rate", "Sold listings ÷ all listings that ended (sold, expired or canceled). Sold listings count in the month they closed; expired and canceled listings in the month they came off the market"],
+    ["Sell-through rate", "Listings that closed as sales ÷ all listings that closed, expired or were canceled. Each listing counts once, in the month it closed, expired or was canceled; a relisted property counts again under its new listing"],
     ["Came back", "An expired or canceled listing whose parcel was listed again, as the same property type, within 90 days. Listings that ended in the past 90 days aren't counted yet"],
     ["By area", "Major Areas with " + MIN_AREA + " or more ended listings, sorted by " + ({ a:"area", n:"listings ended", st:"sell-through rate" })[state.sort] + (state.dir > 0 ? " (ascending)" : " (descending)")],
     ["Data last updated", usDate(O.updated) + " (stats refresh nightly as late changes are reported)"]];
