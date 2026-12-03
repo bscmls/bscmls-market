@@ -173,7 +173,7 @@
   .mos{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;margin-top:-6px}
   .mos small{font-size:18px;font-weight:600;color:#fff;margin-left:6px}
   .verdict{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:15px;background:var(--gold);color:var(--navy)}
-  .verdict.bal{background:#fff;color:var(--navy)} .verdict.buy{background:var(--steel);color:var(--navy)}
+  .verdict.bal{background:#E3E7EC;color:var(--navy)} .verdict.buy{background:#7E9CBF;color:#fff}
   .gnote{font-size:13px;color:#fff;margin-top:10px}
   .gnote .badge{font-size:12px}
   .tiles{display:grid;grid-template-columns:1fr;gap:12px}
@@ -189,7 +189,7 @@
   .pchart svg{position:absolute;inset:0;width:100%;height:100%}
   .pchart .tip{color:var(--ink)} .pchart .tip .r{color:var(--ink)} .pchart .tip .r.sel{color:var(--navy)}
   .zones{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
-  .zones i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .zones i{display:inline-block;width:24px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
   .bands{display:grid;gap:0}
   .brow{display:grid;grid-template-columns:minmax(120px,1.1fr) repeat(3,minmax(70px,.6fr)) minmax(150px,1.4fr);gap:8px 16px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
   .brow:last-child{border-bottom:0}
@@ -197,7 +197,7 @@
   .brow .bn{font-weight:700;color:var(--navy)}
   .brow .num{text-align:right;font-weight:600;white-space:nowrap}
   .brow .mbar{display:flex;align-items:center;gap:8px}
-  .mbar .trk{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#f4dfb2 0 33.3%,#e6ecf3 33.3% 50%,#d5e0ec 50% 100%);position:relative}
+  .mbar .trk{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#EFCB7E 0 33.3%,#E3E7EC 33.3% 50%,#7E9CBF 50% 100%);position:relative}
   .mbar .dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 1px var(--navy);transform:translate(-50%,-50%)}
   .mbar .ml{font-size:12px;font-weight:700;white-space:nowrap;min-width:86px}
   .how{font-size:14px;line-height:1.6}
@@ -257,7 +257,7 @@
   </div>
 
   <h3 class="sec" id="bandTitle">By price range</h3>
-  <div class="card2"><div class="bands" id="bands"></div></div>
+  <div class="card2"><div class="bands" id="bands"></div><div class="zones" id="bandZones"></div></div>
 
   <h3 class="sec howsec">How to read Market Pulse</h3>
   <div class="card2 how howsec">
@@ -476,7 +476,7 @@ function drawGauge(v){
   const pt = (a, rr) => [cx + rr * Math.cos(a), cy - rr * Math.sin(a)];
   const arc = (a0, a1, col) => { const [x0,y0] = pt(ang(a0), r), [x1,y1] = pt(ang(a1), r);
     return `<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="${col}" stroke-width="${w}"/>`; };
-  let s = arc(0, SELLER, "#E2AE4C") + arc(SELLER, BUYER, "#EEF2F7") + arc(BUYER, GMAX, "#9DB4CC");
+  let s = arc(0, SELLER, "#EFCB7E") + arc(SELLER, BUYER, "#E3E7EC") + arc(BUYER, GMAX, "#7E9CBF");
   // month marks just inside the arc, market labels outside it
   [0, SELLER, BUYER, GMAX].forEach(t => { const [x,y] = pt(ang(t), r - w/2 - 16);
     s += `<text x="${x}" y="${y + 5}" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">${t}${t === GMAX ? "+" : ""}</text>`; });
@@ -516,7 +516,9 @@ function render(){
   $("trendTitle").textContent = "3-year trend · " + tname + " · " + scope;
   $("pills").innerHTML = METRICS.map(m => `<button class="pill ${m.k===state.metric?"on":""}" data-k="${m.k}">${m.name}</button>`).join("");
   $("pills").querySelectorAll(".pill").forEach(b => b.onclick = () => { state.metric = b.dataset.k; render(); });
-  $("zones").innerHTML = state.metric === "mos" ? `<span><i style="background:#f4dfb2"></i>Seller's market (under ${SELLER} months)</span><span><i style="background:#e6ecf3"></i>Balanced (${SELLER}–${BUYER})</span><span><i style="background:#d5e0ec"></i>Buyer's market (over ${BUYER})</span>` : "";
+  const zoneKey = `<span><i style="background:#EFCB7E"></i>Seller's market (under ${SELLER} months)</span><span><i style="background:#E3E7EC"></i>Balanced (${SELLER}–${BUYER})</span><span><i style="background:#7E9CBF"></i>Buyer's market (over ${BUYER})</span>`;
+  $("zones").innerHTML = state.metric === "mos" ? zoneKey : "";
+  $("bandZones").innerHTML = zoneKey;
   drawChart();
 
   // price bands (active listings by list price at month-end; sales by sale price over the past 12 months)
@@ -549,9 +551,9 @@ function drawChart(){
   const x = j => L + (W - L - Rr) * j / (N - 1), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
   let s = "";
   if (k === "mos"){
-    s += `<rect x="${L}" y="${y(Math.min(SELLER, hi))}" width="${W-L-Rr}" height="${y(0) - y(Math.min(SELLER, hi))}" fill="#f4dfb2" opacity=".55"/>`
-       + `<rect x="${L}" y="${y(Math.min(BUYER, hi))}" width="${W-L-Rr}" height="${y(SELLER) - y(Math.min(BUYER, hi))}" fill="#e6ecf3"/>`
-       + (hi > BUYER ? `<rect x="${L}" y="${y(hi)}" width="${W-L-Rr}" height="${y(BUYER) - y(hi)}" fill="#d5e0ec" opacity=".7"/>` : "");
+    s += `<rect x="${L}" y="${y(Math.min(SELLER, hi))}" width="${W-L-Rr}" height="${y(0) - y(Math.min(SELLER, hi))}" fill="#EFCB7E" opacity=".55"/>`
+       + `<rect x="${L}" y="${y(Math.min(BUYER, hi))}" width="${W-L-Rr}" height="${y(SELLER) - y(Math.min(BUYER, hi))}" fill="#E3E7EC" opacity=".8"/>`
+       + (hi > BUYER ? `<rect x="${L}" y="${y(hi)}" width="${W-L-Rr}" height="${y(BUYER) - y(hi)}" fill="#7E9CBF" opacity=".45"/>` : "");
   }
   for (let t = 0; t <= 4; t++){ const v = lo + (hi - lo) * t / 4, yy = y(v);
     s += `<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="#DCE3EC"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5F6E84">${k === "mos" ? v.toFixed(0) : Math.round(v)}</text>`; }
