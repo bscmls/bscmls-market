@@ -1,0 +1,35 @@
+name: Update market data
+on:
+  schedule:
+    # every day at 12:01 am Mountain Standard Time (07:01 UTC; 1:01 am during daylight time)
+    - cron: "1 7 * * *"
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Latest year to include (leave blank for last month)"
+        required: false
+        default: ""
+      month:
+        description: "Latest month to include, 1-12 (leave blank for last month)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python update_rows.py ${{ github.event.inputs.year }} ${{ github.event.inputs.month }}
+        env:
+          TRESTLE_CLIENT_ID: ${{ secrets.TRESTLE_CLIENT_ID }}
+          TRESTLE_CLIENT_SECRET: ${{ secrets.TRESTLE_CLIENT_SECRET }}
+      - name: Commit if changed
+        run: |
+          git config user.name "market-bot"
+          git config user.email "market-bot@users.noreply.github.com"
+          git add rows.json pulse.json features.json outcomes.json
+          git diff --staged --quiet || (git commit -m "Update market data" && git push)
