@@ -630,6 +630,9 @@ function renderCriteria(){
   $("crit").innerHTML = `<h4>Report criteria</h4><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
 }
 
+const printedLine = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"), h = t.getHours() % 12 || 12;
+  return `Printed on ${pad(t.getMonth()+1)}/${pad(t.getDate())}/${t.getFullYear()} at ${h}:${pad(t.getMinutes())} ${t.getHours() < 12 ? "am" : "pm"}`; };
+const printedHTML = () => `<div style="text-align:center;font-size:12px;color:#5F6E84;margin-top:10px">${printedLine()}</div>`;
 /* ---------- PDF: one page, 0.5" margins, logo top right ---------- */
 $("pdf").addEventListener("click", async function(){
   const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
@@ -641,13 +644,12 @@ $("pdf").addEventListener("click", async function(){
       onclone: doc => { doc.body.classList.add("pdfmode"); doc.body.style.width = PW + "px";
         const logo = doc.createElement("img"); logo.src = LOGO;
         logo.style.cssText = "height:84px;width:auto;align-self:flex-start;margin-left:auto"; doc.querySelector(".top").appendChild(logo);
-        const t = new Date(), pad = n => String(n).padStart(2, "0");
-        doc.querySelector("#crit dl").insertAdjacentHTML("beforeend", `<dt>PDF created</dt><dd>${pad(t.getMonth()+1)}/${pad(t.getDate())}/${t.getFullYear()}</dd>`); } });
+        doc.querySelector("#src").insertAdjacentHTML("afterend", printedHTML()); } });
     const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait", compress:true });
     const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 36, aw = pw - 2*m, ah = ph - 2*m;
     const s = Math.min(aw / cv.width, ah / cv.height);
     pdf.addImage(cv.toDataURL("image/jpeg", 0.85), "JPEG", m + (aw - cv.width*s)/2, m, cv.width*s, cv.height*s);
-    pdf.save("BSCMLS-Market-Pulse-" + R.periods[state.time] + ".pdf");
+    pdf.save("BSCMLS - Market Pulse - " + plabel(state.time) + ".pdf");
   } catch (e) { btn.textContent = "PDF failed"; }
   document.body.style.width = prevW; document.body.classList.remove("pdfmode"); render();
   setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 600);
