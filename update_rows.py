@@ -114,14 +114,45 @@ def main():
             "periods": [f"{a}-{b:02d}" for a, b in periods],
             "counties": COUNTIES, "areas": areas, "types": TYPES, "closed": closed,
             "listed": [list(k) + [n] for k, n in sorted(listed.items())]}
-    with open("rows.json", "w") as f:
-        json.dump(data, f, separators=(",", ":"))
+    # Home Features: what each closed home had (residential types only)
+    lv = {"One": 1, "Two": 2}
+    def water(v):
+        v = v or ""; return 1 if v.startswith("Public") else 2 if v.startswith("Well") else 3 if v.startswith("CommunityCoop") else 4 if v else 0
+    def sewer(v):
+        v = v or ""; return 1 if v == "PublicSewer" else 2 if v == "SepticTank" else 0
+    yn = lambda v: 1 if v is True else 0 if v is False else -1
+    feats = []
+    for r in fetch(tok, f"{base} and StandardStatus eq 'Closed' and PropertyType eq 'Residential' and CloseDate ge {first} and CloseDate le {last}",
+                   "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,CloseDate,ClosePrice,BedroomsTotal,BathroomsTotalInteger,"
+                   "LivingArea,LotSizeAcres,YearBuilt,GarageSpaces,Levels,NewConstructionYN,AssociationYN,Cooling,WaterSource,Sewer"):
+        t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
+        if not t or r.get("CountyOrParish") not in COUNTIES or not r.get("ClosePrice") or not r.get("CloseDate"): continue
+        cd = dt.date.fromisoformat(str(r["CloseDate"])[:10]); p = (cd.year - periods[0][0]) * 12 + cd.month - periods[0][1]
+        if not 0 <= p < len(periods): continue
+        cool = r.get("Cooling") or ""; cool = ",".join(cool) if isinstance(cool, list) else str(cool)
+        lvl = r.get("Levels"); lvl = lvl[0] if isinstance(lvl, list) and lvl else lvl
+        feats.append([p, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")), TYPES.index(t), r["ClosePrice"],
+                      r.get("BedroomsTotal"), r.get("BathroomsTotalInteger"), r.get("LivingArea"), r.get("LotSizeAcres"),
+                      r.get("YearBuilt"), r.get("GarageSpaces"), lv.get(lvl, 3 if lvl else 0), yn(r.get("NewConstructionYN")),
+                      yn(r.get("AssociationYN")), 1 if "CentralAir" in cool else 0,
+                      water(",".join(r["WaterSource"]) if isinstance(r.get("WaterSource"), list) else r.get("WaterSource")),
+                      sewer(",".join(r["Sewer"]) if isinstance(r.get("Sewer"), list) else r.get("Sewer"))])
+    # homes: [period, county, majorArea, type, price, beds, baths, sqft, lotAcres, yearBuilt, garageSpaces,
+    #         levels (1 one, 2 two, 3 multi/other, 0 unknown), newConstruction (1/0/-1), hoa (1/0/-1),
+    #         centralAir (1/0), water (1 public, 2 well, 3 community, 4 other, 0 unknown), sewer (1 public, 2 septic, 0 unknown)]
+    with open("features.json", "w") as f:
+        json.dump({"updated": today.isoformat(), "periods": [f"{a}-{b:02d}" for a, b in periods], "counties": COUNTIES,
+                   "areas": areas, "types": TYPES, "homes": feats}, f, separators=(",", ":"))
+    print(f"Wrote features.json: {len(feats)} homes")
     # listings: [onMarketDay, offMarketDay (-1 = still active), county, majorArea, type, listPrice,
     #            contractDay (-1 = none), closeDay (-1 = none), pendingNow (1/0)]; day 0 = first day of periods[0]
     with open("pulse.json", "w") as f:
         json.dump({"updated": today.isoformat(), "start": first.isoformat(), "periods": data["periods"],
                    "counties": COUNTIES, "areas": areas, "types": TYPES, "listings": inv}, f, separators=(",", ":"))
     print(f"Wrote pulse.json: {len(inv)} listings")
+    # written last so its area list includes every area used by pulse.json and features.json
+    with open("rows.json", "w") as f:
+        json.dump(data, f, separators=(",", ":"))
     print(f"Wrote rows.json: {len(closed)} closed rows, {sum(listed.values())} new listings, latest month {periods[-1]}")
 
 if __name__ == "__main__":
