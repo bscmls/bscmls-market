@@ -318,9 +318,10 @@ function pctl(a, p){ a = a.filter(v => v != null && isFinite(v)).sort((x, y) => 
 const spread = hs => { const col = k => hs.map(h => h[k]).filter(v => v != null && isFinite(v));
   const mm = k => { const a = col(k); return a.length ? [Math.min(...a), Math.max(...a)] : null; };
   const mid = k => { const a = col(k); return a.length ? [pctl(a, 0.1), pctl(a, 0.9)] : null; };
-  return { beds: mm(5), baths: mm(6), sqft: mid(7), lot: mid(8), built: mid(9), garage: mm(10) }; };
+  const lots = hs.map(h => h[8]).filter(v => v > 0);
+  return { beds: mm(5), baths: mm(6), sqft: mid(7), lot: lots.length ? [pctl(lots, 0.1), pctl(lots, 0.9)] : null, built: mid(9), garage: mm(10) }; };
 const typical = hs => ({ n: hs.length, beds: median(hs.map(h => h[5])), baths: median(hs.map(h => h[6])), sqft: median(hs.map(h => h[7])),
-  lot: median(hs.map(h => h[8])), built: median(hs.map(h => h[9])), garage: median(hs.map(h => h[10])),
+  lot: median(hs.map(h => h[8] > 0 ? h[8] : null)), built: median(hs.map(h => h[9])), garage: median(hs.map(h => h[10])),
   isNew: share(hs, h => h[12] === -1 ? null : h[12] === 1) });
 
 /* area options: Major Areas with sales in the chosen counties */
@@ -463,6 +464,15 @@ const fmtBeds = v => v == null ? "—" : (Math.round(v * 2) / 2).toString();
 const fmtSq = v => v == null ? "—" : Math.round(v / 10) * 10 >= 1000 ? (Math.round(v / 10) * 10).toLocaleString("en-US") : Math.round(v).toString();
 const fmtLot = v => v == null ? "—" : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v).toString();
 let ROWS = [];
+/* where the matching homes sold, so a result driven by one market (e.g. Butte) is obvious */
+function whereSold(m){
+  const byArea = state.counties.size === 1 || state.minors !== null;
+  const c = {}; m.forEach(h => { const k = byArea ? F.areas[h[2]] : F.counties[h[1]] + " County"; c[k] = (c[k] || 0) + 1; });
+  const top = Object.entries(c).sort((a, b) => b[1] - a[1]); if (top.length < 2 && !byArea) return ` All sold in ${top[0][0]}.`;
+  if (top.length < 2) return "";
+  const shown = top.slice(0, 3), rest = m.length - shown.reduce((a, x) => a + x[1], 0);
+  return ` Where they sold: ${shown.map(([k, n]) => `${k} (${n})`).join(", ")}${rest ? `, and ${rest} elsewhere` : ""}.`;
+}
 
 /* ---------- budget: the typical home near the chosen price ---------- */
 function renderBudget(){
@@ -478,14 +488,16 @@ function renderBudget(){
     $("typ").innerHTML = `<div class="sentence">Not enough homes sold near ${usd(p)} for this selection. Try another budget or a wider selection.</div>`;
     $("bnote").textContent = ""; return;
   }
-  const kind = (state.types.size === 1 ? typeName([...state.types][0]).toLowerCase().replace("single family", "single-family home") : "home") + (state.beds ? ` with ${state.beds}+ bedrooms` : "");
-  $("typ").innerHTML = `<div class="sentence">Around <b>${usd(p)}</b>, a typical ${esc(kind)} in ${esc(scopeText().replace(/^11-county/, "the 11-county"))} has <b>${fmtBeds(t.beds)} bedrooms</b>, <b>${fmtBeds(t.baths)} bathrooms</b> and <b>${fmtSq(t.sqft)} sq ft</b>${t.lot != null ? `, on <b>${fmtLot(t.lot)} acres</b>` : ""}${t.built ? `, built around <b>${Math.round(t.built)}</b>` : ""}.</div>`
+  const kind = (state.types.size === 1 ? typeName([...state.types][0]).toLowerCase().replace("single family", "single-family home") : "home");
+  const bedPre = state.beds ? `${state.beds}+ bedroom ` : "";
+  const showBeds = !state.beds || Math.round(t.beds) > state.beds;
+  $("typ").innerHTML = `<div class="sentence">Around <b>${usd(p)}</b>, a typical ${bedPre}${esc(kind)} in ${esc(scopeText().replace(/^11-county/, "the 11-county"))} has ${showBeds ? `<b>${fmtBeds(t.beds)} bedrooms</b>, ` : ""}<b>${fmtBeds(t.baths)} bathrooms</b> and <b>${fmtSq(t.sqft)} sq ft</b>${t.lot != null ? `, on <b>${fmtLot(t.lot)} acres</b>` : ""}${t.built ? `, built around <b>${Math.round(t.built)}</b>` : ""}.</div>`
     + tile("Bedrooms", fmtBeds(t.beds), "", rng(sp.beds, v => v)) + tile("Bathrooms", fmtBeds(t.baths), "", rng(sp.baths, v => v))
     + tile("Living area", fmtSq(t.sqft), "sq ft", rng(sp.sqft, fmtSq)) + tile("Lot size", fmtLot(t.lot), t.lot != null ? "acres" : "", rng(sp.lot, fmtLot))
-    + tile("Year built", t.built ? Math.round(t.built) : "—", "", rng(sp.built, v => Math.round(v))) + tile("Garage", t.garage == null ? "—" : fmtBeds(t.garage), t.garage ? "spaces" : "", rng(sp.garage, v => v));
+    + tile("Year built", t.built ? Math.round(t.built) : "—", "", rng(sp.built, v => Math.round(v))) + tile("Garage", t.garage == null ? "—" : t.garage === 0 ? "None" : fmtBeds(t.garage), t.garage ? (t.garage === 1 ? "space" : "spaces") : "", rng(sp.garage, v => v));
   $("bnote").textContent = p >= BMAX ? `Based on ${t.n.toLocaleString()} homes that sold for ${usdK(BMAX * 0.9)} or more during ${timeLabel()}.`
     : `Based on ${t.n.toLocaleString()} homes that sold between ${usdK(p * (1 - w))} and ${usdK(p * (1 + w))} during ${timeLabel()}.`
-      + (t.isNew != null ? ` ${Math.round(t.isNew * 100)}% were new construction.` : "");
+      + (t.isNew != null ? ` ${Math.round(t.isNew * 100)}% were new construction.` : "") + whereSold(m);
   document.querySelectorAll(".brow[data-b]").forEach(el => el.classList.toggle("on", +el.dataset.b === BANDS.findIndex(([lo, hi]) => p >= lo && p < hi)));
   if ($("crit").innerHTML) renderCriteria();
 }
