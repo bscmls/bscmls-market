@@ -169,9 +169,12 @@
   /* ---------- Listing Outcomes ---------- */
   :root{ --sold:#1B2C4A; --exp:#E2AE4C; --can:#9DB4CC; }
   .hero .period{font-size:clamp(24px,3vw,32px)}
-  .ohero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px 0 30px}
+  @media (min-width:981px){ .hero .filters{max-width:700px;grid-template-columns:repeat(4,minmax(130px,1fr))} }
+  .ohero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px 36px;align-items:end;padding:22px 0 30px}
+  .ohero .bigl{margin-bottom:0}
   .big{font-size:clamp(52px,8vw,84px);font-weight:700;line-height:1}
-  .bigl{font-size:17px;font-weight:600;margin:6px 0 16px}
+  .bl{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .bigl{font-size:16px;font-weight:500;line-height:1.45;margin:8px 0 16px;max-width:460px}
   .ostack{display:flex;height:34px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.12)}
   .ostack span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
   .s-sold{background:#fff;color:var(--navy)} .s-exp{background:var(--exp);color:var(--navy)} .s-can{background:var(--can);color:var(--navy)}
@@ -179,7 +182,7 @@
   .okey i{display:inline-block;width:24px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
   .onote{font-size:13px;opacity:.9;margin-top:12px;line-height:1.45}
   .hero .badge{background:rgba(255,255,255,.14);color:#fff} .hero .badge.up{background:#d7efe1;color:#1f6f45} .hero .badge.down{background:#f6dcd8;color:#a3271b}
-  .tiles{display:grid;grid-template-columns:1fr;gap:12px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;grid-column:1/-1;margin-top:10px}
   .tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 18px}
   .tile .tl{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#fff}
   .tile .tv{font-size:30px;font-weight:700;margin:2px 0 6px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
@@ -221,7 +224,7 @@
   .fnote{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
   .pdfmode #crit{display:block} .pdfmode .howsec{display:none} .pdfmode .pchart{height:180px} .pdfmode .ohero{padding:12px 0 18px} .pdfmode .orow{padding:7px 4px}
   .pdfmode .sorthint{display:none}
-  @media (max-width:900px){ .ohero{grid-template-columns:1fr;gap:18px} .tiles{grid-template-columns:repeat(3,minmax(0,1fr))} .unsold{grid-template-columns:1fr} .defs{grid-template-columns:1fr;gap:14px} }
+  @media (max-width:900px){ .ohero{grid-template-columns:1fr;gap:18px} .unsold{grid-template-columns:1fr} .defs{grid-template-columns:1fr;gap:14px} }
   @media (max-width:620px){
     .tiles{grid-template-columns:1fr} .tile .tv{font-size:24px}
     .pchart{height:200px}
@@ -263,8 +266,11 @@
     </div>
     <div class="ohero">
       <div>
+        <div class="bl">Sell-through rate</div>
         <div class="big" id="stVal">—</div>
-        <div class="bigl" id="stLabel">of listings that came off the market sold</div>
+        <div class="bigl" id="stLabel"></div>
+      </div>
+      <div>
         <div class="ostack" id="ostack"></div>
         <div class="okey" id="okey"></div>
         <div class="onote" id="onote"></div>
@@ -521,12 +527,11 @@ function render(){
 
   // hero
   $("stVal").textContent = pct(t.st);
-  $("stLabel").textContent = t.n ? "of listings that came off the market sold" : "No listings ended for this selection";
+  $("stLabel").innerHTML = t.n ? `Of the <b>${fmtN(t.n)}</b> listings that came off the market during ${esc(timeLabel())}, <b>${fmtN(t.s)}</b> sold. The rest expired or were canceled.` : "No listings ended for this selection.";
   $("ostack").innerHTML = t.n ? [[t.s, "sold"], [t.e, "exp"], [t.c, "can"]].filter(x => x[0]).map(([v, k]) => {
     const w = v / t.n * 100; return `<span class="s-${k}" style="width:${w}%">${w >= 9 ? Math.round(w) + "%" : ""}</span>`; }).join("") : "";
   $("okey").innerHTML = `<span><i style="background:#fff"></i>Sold ${fmtN(t.s)}</span><span><i style="background:var(--exp)"></i>Expired ${fmtN(t.e)}</span><span><i style="background:var(--can)"></i>Canceled ${fmtN(t.c)}</span>`;
-  $("onote").innerHTML = `${fmtN(t.n)} listings ended during ${esc(timeLabel())} (${pshort(r[0])} – ${pshort(r[1])}). `
-    + (tp && tp.n ? ptsBadge(t.st, tp.st, tag) : "");
+  $("onote").innerHTML = `${pshort(r[0])} – ${pshort(r[1])} ` + (tp && tp.n ? ptsBadge(t.st, tp.st, tag) : "");
   const tile = (label, val, badge, note) => `<div class="tile"><div class="tl">${label}</div><div class="tv">${val}<span class="badges">${badge}</span></div><div class="ts">${note}</div></div>`;
   $("tiles").innerHTML =
       tile("Expired", pct(t.ep), tp && tp.n ? ptsBadge(t.ep, tp.ep, tag) : "", fmtN(t.e) + " listings ran out before the home sold")
