@@ -1,0 +1,341 @@
+{
+ "generated": "2026-12-03",
+ "since": "2023-12-04",
+ "rows": 22201,
+ "missing_fields": [],
+ "standard_status": [
+  [
+   "Closed",
+   10676
+  ],
+  [
+   "Canceled",
+   4937
+  ],
+  [
+   "Expired",
+   3406
+  ],
+  [
+   "Active",
+   2796
+  ],
+  [
+   "Pending",
+   361
+  ],
+  [
+   "Hold",
+   25
+  ]
+ ],
+ "mls_status": [
+  [
+   "Closed / Closed",
+   10269
+  ],
+  [
+   "Canceled / Canceled",
+   4937
+  ],
+  [
+   "Expired / Expired",
+   3406
+  ],
+  [
+   "Active / Active",
+   2796
+  ],
+  [
+   "Closed / Leased",
+   407
+  ],
+  [
+   "Pending / Contingent",
+   232
+  ],
+  [
+   "Pending / ActiveUnderContract",
+   129
+  ],
+  [
+   "Hold / Hold",
+   25
+  ]
+ ],
+ "by_status": {
+  "Closed": {
+   "rows": 10676,
+   "by_type": [
+    [
+     "Residential",
+     7980
+    ],
+    [
+     "Land",
+     1713
+    ],
+    [
+     "CommercialLease",
+     407
+    ],
+    [
+     "CommercialSale",
+     329
+    ],
+    [
+     "ResidentialIncome",
+     203
+    ],
+    [
+     "Farm",
+     44
+    ]
+   ],
+   "fill_pct": {
+    "ListingKey": 100.0,
+    "StandardStatus": 100.0,
+    "MlsStatus": 100.0,
+    "PropertyType": 100.0,
+    "PropertySubType": 99.9,
+    "CountyOrParish": 100.0,
+    "OnMarketDate": 0.0,
+    "ListingContractDate": 100.0,
+    "OffMarketDate": 100.0,
+    "ExpirationDate": 99.2,
+    "WithdrawnDate": 0.0,
+    "CancellationDate": 0.1,
+    "CloseDate": 100.0,
+    "PurchaseContractDate": 100.0,
+    "StatusChangeTimestamp": 100.0,
+    "OriginalListPrice": 99.9,
+    "ListPrice": 99.9,
+    "PreviousListPrice": 31.8,
+    "PriceChangeTimestamp": 33.6,
+    "ClosePrice": 100.0,
+    "DaysOnMarket": 97.1,
+    "CumulativeDaysOnMarket": 98.0,
+    "ParcelNumber": 100.0,
+    "UnparsedAddress": 100.0,
+    "ModificationTimestamp": 100.0
+   }
+  },
+  "Expired": {
+   "rows": 3406,
+   "by_type": [
+    [
+     "Residential",
+     1504
+    ],
+    [
+     "Land",
+     1271
+    ],
+    [
+     "CommercialSale",
+     297
+    ],
+    [
+     "CommercialLease",
+     148
+    ],
+    [
+     "ResidentialIncome",
+     136
+    ],
+    [
+     "Farm",
+     50
+    ]
+   ],
+   "fill_pct": {
+    "ListingKey": 100.0,
+    "StandardStatus": 100.0,
+    "MlsStatus": 100.0,
+    "PropertyType": 100.0,
+    "PropertySubType": 99.1,
+    "CountyOrParish": 100.0,
+    "OnMarketDate": 0.0,
+    "ListingContractDate": 100.0,
+    "OffMarketDate": 100.0,
+    "ExpirationDate": 100.0,
+    "WithdrawnDate": 0.0,
+    "CancellationDate": 0.4,
+    "CloseDate": 0.0,
+    "PurchaseContractDate": 0.0,
+    "StatusChangeTimestamp": 100.0,
+    "OriginalListPrice": 99.8,
+    "ListPrice": 100.0,
+    "PreviousListPrice": 41.5,
+    "PriceChangeTimestamp": 43.4,
+    "ClosePrice": 0.0,
+    "DaysOnMarket": 100.0,
+    "CumulativeDaysOnMarket": 100.0,
+    "ParcelNumber": 100.0,
+    "UnparsedAddress": 100.0,
+    "ModificationTimestamp": 100.0
+   }
+  },
+  "Withdrawn": {
+   "rows": 0,
+   "by_type": [],
+   "fill_pct": {
+    "ListingKey": 0.0,
+    "StandardStatus": 0.0,
+    "MlsStatus": 0.0,
+    "PropertyType": 0.0,
+    "PropertySubType": 0.0,
+    "CountyOrParish": 0.0,
+    "OnMarketDate": 0.0,
+    "ListingContractDate": 0.0,
+    "OffMarketDate": 0.0,
+    "ExpirationDate": 0.0,
+    "WithdrawnDate": 0.0,
+    "CancellationDate": 0.0,
+    "CloseDate": 0.0,
+    "PurchaseContractDate": 0.0,
+    "StatusChangeTimestamp": 0.0,
+    "OriginalListPrice": 0.0,
+    "ListPrice": 0.0,
+    "PreviousListPrice": 0.0,
+    "PriceChangeTimestamp": 0.0,
+    "ClosePrice": 0.0,
+    "DaysOnMarket": 0.0,
+    "CumulativeDaysOnMarket": 0.0,
+    "ParcelNumber": 0.0,
+    "UnparsedAddress": 0.0,
+    "ModificationTimestamp": 0.0
+   }
+  },
+  "Canceled": {
+   "rows": 4937,
+   "by_type": [
+    [
+     "Residential",
+     3123
+    ],
+    [
+     "Land",
+     903
+    ],
+    [
+     "CommercialSale",
+     346
+    ],
+    [
+     "ResidentialIncome",
+     286
+    ],
+    [
+     "CommercialLease",
+     207
+    ],
+    [
+     "Farm",
+     72
+    ]
+   ],
+   "fill_pct": {
+    "ListingKey": 100.0,
+    "StandardStatus": 100.0,
+    "MlsStatus": 100.0,
+    "PropertyType": 100.0,
+    "PropertySubType": 98.3,
+    "CountyOrParish": 100.0,
+    "OnMarketDate": 0.0,
+    "ListingContractDate": 100.0,
+    "OffMarketDate": 100.0,
+    "ExpirationDate": 100.0,
+    "WithdrawnDate": 0.0,
+    "CancellationDate": 100.0,
+    "CloseDate": 0.0,
+    "PurchaseContractDate": 0.0,
+    "StatusChangeTimestamp": 100.0,
+    "OriginalListPrice": 99.9,
+    "ListPrice": 99.9,
+    "PreviousListPrice": 41.7,
+    "PriceChangeTimestamp": 43.3,
+    "ClosePrice": 0.0,
+    "DaysOnMarket": 99.0,
+    "CumulativeDaysOnMarket": 99.2,
+    "ParcelNumber": 100.0,
+    "UnparsedAddress": 100.0,
+    "ModificationTimestamp": 100.0
+   }
+  }
+ },
+ "price_changes": {
+  "Closed": {
+   "with_both_prices": 10665,
+   "cut_pct": 30.3,
+   "raised_pct": 1.1
+  },
+  "Expired": {
+   "with_both_prices": 3400,
+   "cut_pct": 39.4,
+   "raised_pct": 1.6
+  },
+  "Withdrawn": {
+   "with_both_prices": 0,
+   "cut_pct": 0.0,
+   "raised_pct": 0.0
+  },
+  "Canceled": {
+   "with_both_prices": 4931,
+   "cut_pct": 39.4,
+   "raised_pct": 1.8
+  }
+ },
+ "relists": {
+  "ParcelNumber": {
+   "ended_unsold": 7935,
+   "relisted_within_90d": 3094,
+   "relist_pct": 39.0,
+   "relisted_then_sold": 1379
+  },
+  "UnparsedAddress": {
+   "ended_unsold": 8343,
+   "relisted_within_90d": 2668,
+   "relist_pct": 32.0,
+   "relisted_then_sold": 1132
+  }
+ },
+ "history_resources": {
+  "PropertyHistory": {
+   "status": 404
+  },
+  "HistoryTransactional": {
+   "status": 200,
+   "fields": [
+    "ChangeType",
+    "ChangedByMemberID",
+    "ChangedByMemberKey",
+    "FieldKey",
+    "FieldName",
+    "HistoryTransactionalKey",
+    "InternetEntireListingDisplayYN",
+    "ListAOR",
+    "ListOfficeKey",
+    "ListingPermission",
+    "ModificationTimestamp",
+    "NewValue",
+    "OffMarketDate",
+    "OriginatingSystemHistoryKey",
+    "OriginatingSystemName",
+    "OriginatingSystemSubName",
+    "PreviousValue",
+    "PropertySubType",
+    "PropertySubTypeAdditional",
+    "PropertyType",
+    "ResourceName",
+    "ResourceRecordID",
+    "ResourceRecordKey",
+    "SourceSystemHistoryKey",
+    "SourceSystemID",
+    "SourceSystemName",
+    "StandardStatus",
+    "SyndicateTo"
+   ]
+  }
+ }
+}
