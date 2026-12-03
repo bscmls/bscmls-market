@@ -98,7 +98,7 @@ def main():
     day = lambda d: (dt.date.fromisoformat(str(d)[:10]) - first).days
     inv = []
     for r in fetch(tok, f"{base} and ListingContractDate le {last} and (OffMarketDate ge {first} or OffMarketDate eq null)",
-                   "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ListPrice,ListingContractDate,OffMarketDate,StandardStatus,StatusChangeTimestamp"):
+                   "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ListPrice,ListingContractDate,OffMarketDate,PurchaseContractDate,CloseDate,StandardStatus,StatusChangeTimestamp"):
         t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
         if not t or r.get("CountyOrParish") not in COUNTIES or not r.get("ListingContractDate"): continue
         off = r.get("OffMarketDate")
@@ -106,15 +106,18 @@ def main():
             off = r.get("StatusChangeTimestamp")
         start, end = day(r["ListingContractDate"]), (day(off) if off else -1)
         if end != -1 and end < 0: continue                              # came off before the window
+        pc, cl = r.get("PurchaseContractDate"), r.get("CloseDate")
         inv.append([start, end, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")),
-                    TYPES.index(t), r.get("ListPrice")])
+                    TYPES.index(t), r.get("ListPrice"), day(pc) if pc else -1, day(cl) if cl else -1,
+                    1 if r.get("StandardStatus") == "Pending" else 0])
     data = {"updated": today.isoformat(),
             "periods": [f"{a}-{b:02d}" for a, b in periods],
             "counties": COUNTIES, "areas": areas, "types": TYPES, "closed": closed,
             "listed": [list(k) + [n] for k, n in sorted(listed.items())]}
     with open("rows.json", "w") as f:
         json.dump(data, f, separators=(",", ":"))
-    # listings: [onMarketDay, offMarketDay (-1 = still active), county, majorArea, type, listPrice]; day 0 = first day of periods[0]
+    # listings: [onMarketDay, offMarketDay (-1 = still active), county, majorArea, type, listPrice,
+    #            contractDay (-1 = none), closeDay (-1 = none), pendingNow (1/0)]; day 0 = first day of periods[0]
     with open("pulse.json", "w") as f:
         json.dump({"updated": today.isoformat(), "start": first.isoformat(), "periods": data["periods"],
                    "counties": COUNTIES, "areas": areas, "types": TYPES, "listings": inv}, f, separators=(",", ":"))

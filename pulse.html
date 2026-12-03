@@ -267,6 +267,8 @@
       <li><b>4 to 6 months:</b> balanced market.</li>
       <li><b>Over 6 months:</b> buyer's market. Buyers have more choices and more room to negotiate.</li>
     </ul>
+    <p style="margin:10px 0 0"><b>Pending sales</b> are homes under contract that haven't closed yet. They're an early signal of next month's closings.
+    <b>Absorption rate</b> is the share of available listings that went under contract during the month. A higher rate means buyers are snapping up inventory faster.</p>
   </div>
 
   <div class="crit" id="crit"></div>
@@ -274,9 +276,11 @@
 </main>
 </div>
 <script>
-/* BSCMLS Market Pulse. Reads rows.json (closed sales + new listings) and pulse.json (every listing's
-   on/off-market day) written nightly by update_rows.py. Months of supply = active listings at month-end
-   ÷ average monthly closed sales over the trailing 12 months. */
+/* BSCMLS Market Pulse: supply vs. demand. Reads rows.json (closed sales) and pulse.json (every listing's
+   on/off-market, contract and close days) written nightly by update_rows.py.
+   Months of supply = active listings at month-end ÷ average monthly closed sales over the trailing 12 months.
+   Pending sales = listings under contract (not yet closed) at month-end.
+   Absorption rate = new contracts written during the month ÷ active listings at the start of the month. */
 {
 const MNL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const GROUPS = [["ALL_RES","Residential"],["ALL_LAND","Land"],["ALL_COM","Commercial"]];
@@ -294,8 +298,8 @@ const MIN_AREA_SALES = 3;
 const METRICS = [
   {k:"mos", name:"Months of Supply", t:"mos", goodUp:null},
   {k:"inv", name:"Active Listings", t:"int", goodUp:null},
-  {k:"sales", name:"Closed Sales", t:"int", goodUp:true},
-  {k:"newl", name:"New Listings", t:"int", goodUp:null}
+  {k:"pend", name:"Pending Sales", t:"int", goodUp:null},
+  {k:"abs", name:"Absorption Rate", t:"pct", goodUp:null}
 ];
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -321,6 +325,7 @@ const usDate = iso => { const p = iso.split("-"); return p[1] + "/" + p[2] + "/"
 function fmt(v, t){
   if (v === null || v === undefined || !isFinite(v)) return "—";
   if (t === "mos") return v.toFixed(1);
+  if (t === "pct") return v.toFixed(1) + "%";
   if (t === "usd") return "$" + Math.round(v).toLocaleString("en-US");
   return Math.round(v).toLocaleString("en-US");
 }
@@ -343,10 +348,17 @@ function calc(){
   R.closed.forEach(r => { if (ok(r[1], r[2], r[3])) { sales[r[0]]++; closedRows[r[0]].push(r); } });
   R.listed.forEach(r => { if (ok(r[1], r[2], r[3])) newl[r[0]] += r[4]; });
   const lst = PU.listings.filter(l => ok(l[2], l[3], l[4]));
-  const inv = END.map(d => lst.reduce((n, l) => n + (l[0] <= d && (l[1] === -1 || l[1] > d) ? 1 : 0), 0));
+  const isActive = (l, d) => l[0] <= d && (l[1] === -1 || l[1] > d);
+  const inv = END.map(d => lst.reduce((n, l) => n + (isActive(l, d) ? 1 : 0), 0));
+  // under contract at month-end: contract signed on/before d and not closed (or still pending today)
+  const pend = END.map(d => lst.reduce((n, l) => n + (l[6] !== -1 && l[6] <= d && (l[7] !== -1 ? l[7] > d : l[8] === 1) ? 1 : 0), 0));
+  const START = END.map((d, i) => i === 0 ? -1 : END[i - 1]);
+  const contracts = END.map((d, i) => lst.reduce((n, l) => n + (l[6] > START[i] && l[6] <= d ? 1 : 0), 0));
+  const invStart = START.map((d, i) => i === 0 ? null : inv[i - 1]);
+  const abs = contracts.map((c, i) => invStart[i] ? c / invStart[i] * 100 : null);
   const avg12 = sales.map((_, i) => { const from = Math.max(0, i - 11), k = i - from + 1; let s = 0; for (let j = from; j <= i; j++) s += sales[j]; return s / k; });
   const mos = inv.map((v, i) => avg12[i] > 0 ? v / avg12[i] : null);
-  return { sales, newl, inv, avg12, mos, lst, closedRows };
+  return { sales, newl, inv, avg12, mos, pend, contracts, abs, lst, closedRows };
 }
 
 /* ---------- area options: Major Areas with sales in the chosen counties ---------- */
@@ -504,12 +516,13 @@ function render(){
   $("gnote").innerHTML = (pm >= 0 ? badge(v, C.mos[pm], "MoM", null) + " " : "") + (ly >= 0 ? badge(v, C.mos[ly], "YoY", null) : "")
     + `<div style="margin-top:6px">End of ${esc(plabel(i))} · based on the past ${Math.min(12, i + 1)} months of sales</div>`;
   drawGauge(v);
-  const tile = (label, val, cmpM, cmpY, goodUp, note) => `<div class="tile"><div class="tl">${label}</div>
-    <div class="tv">${fmt(val, "int")}<span class="badges">${cmpM != null ? badge(val, cmpM, "MoM", goodUp) : ""}${cmpY != null ? badge(val, cmpY, "YoY", goodUp) : ""}</span></div><div class="ts">${note}</div></div>`;
+  const tile = (label, val, cmpM, cmpY, t, note) => `<div class="tile"><div class="tl">${label}</div>
+    <div class="tv">${fmt(val, t)}<span class="badges">${cmpM != null ? badge(val, cmpM, "MoM", null) : ""}${cmpY != null ? badge(val, cmpY, "YoY", null) : ""}</span></div><div class="ts">${note}</div></div>`;
   $("tiles").innerHTML =
-      tile("Active listings", C.inv[i], pm >= 0 ? C.inv[pm] : null, ly >= 0 ? C.inv[ly] : null, null, "On the market at the end of " + plabel(i))
-    + tile("Closed sales", C.sales[i], pm >= 0 ? C.sales[pm] : null, ly >= 0 ? C.sales[ly] : null, true, "Averaging " + fmt(C.avg12[i], "int") + " a month over the past 12 months")
-    + tile("New listings", C.newl[i], pm >= 0 ? C.newl[pm] : null, ly >= 0 ? C.newl[ly] : null, null, "Came on the market during " + plabel(i));
+      tile("Active listings", C.inv[i], pm >= 0 ? C.inv[pm] : null, ly >= 0 ? C.inv[ly] : null, "int", "On the market at the end of " + plabel(i))
+    + tile("Pending sales", C.pend[i], pm >= 0 ? C.pend[pm] : null, ly >= 0 ? C.pend[ly] : null, "int", "Under contract and waiting to close at the end of " + plabel(i))
+    + tile("Absorption rate", C.abs[i], pm >= 0 ? C.abs[pm] : null, ly >= 0 ? C.abs[ly] : null, "pct",
+           C.abs[i] == null ? "Needs the previous month's inventory" : fmt(C.contracts[i], "int") + " of " + fmt(C.inv[i - 1], "int") + " active listings went under contract during " + plabel(i));
   $("legend").innerHTML = `<span><b>MoM</b> = month over month, change from the previous month</span><i> · </i><span><b>YoY</b> = year over year, change from the same month last year</span>`;
 
   // trend chart
@@ -556,10 +569,10 @@ function drawChart(){
        + (hi > BUYER ? `<rect x="${L}" y="${y(hi)}" width="${W-L-Rr}" height="${y(BUYER) - y(hi)}" fill="#7E9CBF" opacity=".45"/>` : "");
   }
   for (let t = 0; t <= 4; t++){ const v = lo + (hi - lo) * t / 4, yy = y(v);
-    s += `<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="#DCE3EC"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5F6E84">${k === "mos" ? v.toFixed(0) : Math.round(v)}</text>`; }
+    s += `<line x1="${L}" x2="${W-Rr}" y1="${yy}" y2="${yy}" stroke="#DCE3EC"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5F6E84">${k === "mos" ? v.toFixed(0) : k === "abs" ? Math.round(v) + "%" : Math.round(v)}</text>`; }
   for (let j = 0; j < N; j += (W < 520 ? 6 : 3)){ const [yy, mm] = R.periods[j].split("-");
     s += `<text x="${x(j)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#5F6E84">${MNL[+mm-1].slice(0,3)} ’${yy.slice(2)}</text>`; }
-  if (k === "sales" || k === "newl"){
+  if (k === "pend"){
     const bw = Math.max(3, (W - L - Rr) / N * 0.62);
     vals.forEach((v, j) => { s += `<rect x="${x(j) - bw/2}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" rx="2" fill="${j === state.time ? "#E2AE4C" : "#4A6E96"}"/>`; });
   } else {
@@ -594,6 +607,8 @@ function renderCriteria(){
   const areaTxt = state.minors === null ? "All areas in the selected counties" : !state.minors.size ? "None selected" : [...state.minors].map(minorName).sort().join(", ");
   const rows = [["Month", "End of " + plabel(state.time)], ["Property types", typeTxt], ["Counties", countyTxt], ["Areas", areaTxt],
     ["Months of supply", "Active listings at month-end ÷ average monthly closed sales over the past 12 months"],
+    ["Pending sales", "Listings under contract and not yet closed at month-end"],
+    ["Absorption rate", "New contracts written during the month ÷ active listings at the start of the month"],
     ["Data last updated", usDate(R.updated) + " (stats refresh nightly as late changes are reported)"]];
   $("crit").innerHTML = `<h4>Report criteria</h4><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
 }
