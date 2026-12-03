@@ -1,5 +1,5 @@
 """Pulls 36 months of closed sales + new listings (Major Area only; Minor Areas stay inside the MLS) for the 11 BSCMLS service-area counties (Montana only)
-from Cotality Trestle and writes rows.json for the Market Overview page."""
+from Cotality Trestle and writes rows.json (Market Summary) and pulse.json (Market Pulse)."""
 import json, os, sys, datetime as dt
 from zoneinfo import ZoneInfo
 from collections import Counter
@@ -92,12 +92,33 @@ def main():
             t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
             if not t or r.get("CountyOrParish") not in COUNTIES: continue
             listed[(p, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")), TYPES.index(t))] += 1
+    # Market Pulse: every listing that was on the market at any point in the window, with the day it
+    # went on and came off, so the page can count active inventory at any month-end.
+    first, last = dt.date(*periods[0], 1), bounds(*periods[-1])[1]
+    day = lambda d: (dt.date.fromisoformat(str(d)[:10]) - first).days
+    inv = []
+    for r in fetch(tok, f"{base} and ListingContractDate le {last} and (OffMarketDate ge {first} or OffMarketDate eq null)",
+                   "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ListPrice,ListingContractDate,OffMarketDate,StandardStatus,StatusChangeTimestamp"):
+        t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
+        if not t or r.get("CountyOrParish") not in COUNTIES or not r.get("ListingContractDate"): continue
+        off = r.get("OffMarketDate")
+        if not off and r.get("StandardStatus") not in ("Active",):      # e.g. Hold with no off-market date
+            off = r.get("StatusChangeTimestamp")
+        start, end = day(r["ListingContractDate"]), (day(off) if off else -1)
+        if end != -1 and end < 0: continue                              # came off before the window
+        inv.append([start, end, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")),
+                    TYPES.index(t), r.get("ListPrice")])
     data = {"updated": today.isoformat(),
             "periods": [f"{a}-{b:02d}" for a, b in periods],
             "counties": COUNTIES, "areas": areas, "types": TYPES, "closed": closed,
             "listed": [list(k) + [n] for k, n in sorted(listed.items())]}
     with open("rows.json", "w") as f:
         json.dump(data, f, separators=(",", ":"))
+    # listings: [onMarketDay, offMarketDay (-1 = still active), county, majorArea, type, listPrice]; day 0 = first day of periods[0]
+    with open("pulse.json", "w") as f:
+        json.dump({"updated": today.isoformat(), "start": first.isoformat(), "periods": data["periods"],
+                   "counties": COUNTIES, "areas": areas, "types": TYPES, "listings": inv}, f, separators=(",", ":"))
+    print(f"Wrote pulse.json: {len(inv)} listings")
     print(f"Wrote rows.json: {len(closed)} closed rows, {sum(listed.values())} new listings, latest month {periods[-1]}")
 
 if __name__ == "__main__":
