@@ -203,6 +203,9 @@
   .how{font-size:14px;line-height:1.6}
   .how b{color:var(--navy)}
   .how ul{margin:6px 0 0;padding-left:18px}
+  .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .def h4{margin:0 0 6px;font-size:15px;color:var(--navy)} .def p{margin:0 0 8px}
+  @media (max-width:900px){ .defs{grid-template-columns:1fr;gap:14px} }
   .pdfmode .pchart{height:190px} .pdfmode .pulse{padding:12px 0 18px} .pdfmode .brow{padding:8px 4px} .pdfmode #crit{display:block} .pdfmode .howsec{display:none} #gauge{overflow:visible}
   @media (max-width:900px){ .pulse{grid-template-columns:1fr;gap:18px} .tiles{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media (max-width:620px){
@@ -259,16 +262,18 @@
   <h3 class="sec" id="bandTitle">By price range</h3>
   <div class="card2"><div class="bands" id="bands"></div><div class="zones" id="bandZones"></div></div>
 
-  <h3 class="sec howsec">How to read Market Pulse</h3>
-  <div class="card2 how howsec">
-    <b>Months of supply</b> is how long it would take to sell every active listing at the current pace of sales, if no new listings came on the market. It's the number of active listings at the end of the month, divided by the average number of sales per month over the past 12 months.
-    <ul>
-      <li><b>Under 4 months:</b> seller's market. Homes are scarce relative to demand, and they tend to sell faster and closer to list price.</li>
+  <h3 class="sec howsec">What these numbers mean</h3>
+  <div class="card2 how howsec defs">
+    <div class="def"><h4>Months of supply</h4>
+      <p>How long it would take to sell every home on the market at today's pace of sales, if no new listings came on. It's the number of active listings at the end of the month divided by the average number of sales per month over the past 12 months.</p>
+      <ul><li><b>Under 4 months:</b> seller's market. Homes are scarce, and they tend to sell faster and closer to list price.</li>
       <li><b>4 to 6 months:</b> balanced market.</li>
-      <li><b>Over 6 months:</b> buyer's market. Buyers have more choices and more room to negotiate.</li>
-    </ul>
-    <p style="margin:10px 0 0"><b>Pending sales</b> are homes under contract that haven't closed yet. They're an early signal of next month's closings.
-    <b>Absorption rate</b> is the share of available listings that went under contract during the month. A higher rate means buyers are snapping up inventory faster.</p>
+      <li><b>Over 6 months:</b> buyer's market. Buyers have more choices and more room to negotiate.</li></ul></div>
+    <div class="def"><h4>Pending sales</h4>
+      <p>Homes with an accepted offer that haven't closed yet. Because most pending sales close within a month or two, this is an early look at where closed sales are headed.</p></div>
+    <div class="def"><h4>Absorption rate</h4>
+      <p>The share of homes for sale that found a buyer during the month. If 300 homes were on the market at the start of the month and 45 of them went under contract, the absorption rate is 15%.</p>
+      <p>A higher rate means buyers are snapping up homes quickly. A lower rate means homes are sitting longer and inventory is building up.</p></div>
   </div>
 
   <div class="crit" id="crit"></div>
