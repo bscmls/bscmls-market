@@ -1,0 +1,944 @@
+{
+ "generated": "2026-12-03",
+ "missing_fields": [],
+ "by_type": {
+  "Residential": {
+   "rows": 8745,
+   "fill_pct": {
+    "PropertyType": 100.0,
+    "PropertySubType": 100.0,
+    "BedroomsTotal": 99.7,
+    "BathroomsTotalInteger": 99.9,
+    "BathroomsFull": 98.6,
+    "BathroomsHalf": 35.3,
+    "LivingArea": 100.0,
+    "BuildingAreaTotal": 100.0,
+    "AboveGradeFinishedArea": 99.9,
+    "LotSizeAcres": 82.7,
+    "LotSizeSquareFeet": 82.9,
+    "YearBuilt": 100.0,
+    "NewConstructionYN": 13.7,
+    "GarageSpaces": 88.8,
+    "GarageYN": 88.7,
+    "StoriesTotal": 0.0,
+    "Levels": 100.0,
+    "Basement": 36.9,
+    "Heating": 100.0,
+    "Cooling": 100.0,
+    "FireplaceYN": 35.9,
+    "View": 51.5,
+    "WaterfrontYN": 7.3,
+    "Fencing": 43.3,
+    "AssociationYN": 57.0,
+    "AssociationFee": 56.0,
+    "AssociationFeeFrequency": 56.2,
+    "HorseYN": 0.0,
+    "Sewer": 85.0,
+    "WaterSource": 97.5,
+    "Utilities": 100.0,
+    "ArchitecturalStyle": 53.5,
+    "ClosePrice": 100.0
+   },
+   "values": {
+    "PropertyType": [
+     [
+      "Residential",
+      8745
+     ]
+    ],
+    "PropertySubType": [
+     [
+      "SingleFamilyResidence",
+      6429
+     ],
+     [
+      "Condominium",
+      1505
+     ],
+     [
+      "Townhouse",
+      558
+     ],
+     [
+      "ManufacturedHome",
+      253
+     ]
+    ],
+    "BedroomsTotal": [
+     [
+      "3",
+      3951
+     ],
+     [
+      "4",
+      2128
+     ],
+     [
+      "2",
+      1418
+     ],
+     [
+      "5",
+      686
+     ],
+     [
+      "1",
+      343
+     ],
+     [
+      "6",
+      165
+     ],
+     [
+      "0",
+      27
+     ],
+     [
+      "7",
+      20
+     ],
+     [
+      "8",
+      2
+     ],
+     [
+      "9",
+      1
+     ],
+     [
+      "19",
+      1
+     ],
+     [
+      "10",
+      1
+     ],
+     [
+      "13",
+      1
+     ],
+     [
+      "25",
+      1
+     ]
+    ],
+    "BathroomsTotalInteger": [
+     [
+      "2",
+      3337
+     ],
+     [
+      "3",
+      3023
+     ],
+     [
+      "1",
+      1246
+     ],
+     [
+      "4",
+      774
+     ],
+     [
+      "5",
+      214
+     ],
+     [
+      "6",
+      82
+     ],
+     [
+      "7",
+      39
+     ],
+     [
+      "8",
+      17
+     ],
+     [
+      "0",
+      9
+     ],
+     [
+      "11",
+      1
+     ],
+     [
+      "17",
+      1
+     ],
+     [
+      "9",
+      1
+     ],
+     [
+      "22",
+      1
+     ]
+    ],
+    "BathroomsFull": [
+     [
+      "2",
+      4568
+     ],
+     [
+      "1",
+      2471
+     ],
+     [
+      "3",
+      1268
+     ],
+     [
+      "4",
+      216
+     ],
+     [
+      "0",
+      123
+     ],
+     [
+      "5",
+      55
+     ],
+     [
+      "6",
+      36
+     ],
+     [
+      "7",
+      5
+     ],
+     [
+      "10",
+      1
+     ],
+     [
+      "16",
+      1
+     ],
+     [
+      "20",
+      1
+     ]
+    ],
+    "BathroomsHalf": [
+     [
+      "1",
+      2979
+     ],
+     [
+      "2",
+      98
+     ],
+     [
+      "0",
+      49
+     ],
+     [
+      "3",
+      9
+     ]
+    ],
+    "LivingArea": "2971 distinct values",
+    "BuildingAreaTotal": "2971 distinct values",
+    "AboveGradeFinishedArea": "2575 distinct values",
+    "LotSizeAcres": "85 distinct values",
+    "LotSizeSquareFeet": "2724 distinct values",
+    "YearBuilt": "153 distinct values",
+    "NewConstructionYN": [
+     [
+      "False",
+      7503
+     ],
+     [
+      "True",
+      1200
+     ]
+    ],
+    "GarageSpaces": [
+     [
+      "2",
+      4440
+     ],
+     [
+      "1",
+      1802
+     ],
+     [
+      "3",
+      1130
+     ],
+     [
+      "0",
+      971
+     ],
+     [
+      "4",
+      234
+     ],
+     [
+      "5",
+      63
+     ],
+     [
+      "6",
+      63
+     ],
+     [
+      "7",
+      14
+     ],
+     [
+      "8",
+      10
+     ],
+     [
+      "10",
+      5
+     ],
+     [
+      "12",
+      2
+     ],
+     [
+      "9",
+      2
+     ],
+     [
+      "13",
+      1
+     ]
+    ],
+    "GarageYN": [
+     [
+      "True",
+      7761
+     ],
+     [
+      "False",
+      984
+     ]
+    ],
+    "StoriesTotal": [],
+    "Levels": [
+     [
+      "One",
+      4506
+     ],
+     [
+      "Two",
+      3632
+     ],
+     [
+      "MultiSplit",
+      286
+     ],
+     [
+      "ThreeOrMore",
+      221
+     ],
+     [
+      "Other",
+      100
+     ]
+    ],
+    "Basement": "154 distinct values",
+    "Heating": "348 distinct values",
+    "Cooling": [
+     [
+      "None",
+      2905
+     ],
+     [
+      "CentralAir",
+      2158
+     ],
+     [
+      "CeilingFans",
+      2150
+     ],
+     [
+      "CentralAir,CeilingFans",
+      782
+     ],
+     [
+      "WallWindowUnits",
+      334
+     ],
+     [
+      "CeilingFans,WallWindowUnits",
+      137
+     ],
+     [
+      "VariesByUnit",
+      76
+     ],
+     [
+      "CeilingFans,None",
+      75
+     ],
+     [
+      "CeilingFans,VariesByUnit",
+      37
+     ],
+     [
+      "CentralAir,WallWindowUnits",
+      26
+     ],
+     [
+      "EvaporativeSwamp",
+      8
+     ],
+     [
+      "CentralAir,VariesByUnit",
+      8
+     ],
+     [
+      "CeilingFans,VariesByUnit,WallWindowUnits",
+      7
+     ],
+     [
+      "CeilingFans,EvaporativeSwamp",
+      6
+     ],
+     [
+      "CentralAir,CeilingFans,WallWindowUnits",
+      6
+     ],
+     [
+      "None,WallWindowUnits",
+      5
+     ],
+     [
+      "CentralAir,CeilingFans,None",
+      4
+     ],
+     [
+      "CentralAir,None",
+      4
+     ],
+     [
+      "CentralAir,CeilingFans,VariesByUnit",
+      4
+     ],
+     [
+      "VariesByUnit,WallWindowUnits",
+      4
+     ],
+     [
+      "CentralAir,CeilingFans,VariesByUnit,WallWindowUnits",
+      2
+     ],
+     [
+      "None,VariesByUnit,WallWindowUnits",
+      2
+     ],
+     [
+      "CentralAir,None,WallWindowUnits",
+      1
+     ],
+     [
+      "CentralAir,VariesByUnit,WallWindowUnits",
+      1
+     ],
+     [
+      "CeilingFans,None,WallWindowUnits",
+      1
+     ],
+     [
+      "CeilingFans,EvaporativeSwamp,WallWindowUnits",
+      1
+     ],
+     [
+      "None,VariesByUnit",
+      1
+     ]
+    ],
+    "FireplaceYN": [
+     [
+      "True",
+      3143
+     ]
+    ],
+    "View": "239 distinct values",
+    "WaterfrontYN": [
+     [
+      "False",
+      4753
+     ],
+     [
+      "True",
+      642
+     ]
+    ],
+    "Fencing": "155 distinct values",
+    "AssociationYN": [
+     [
+      "True",
+      4989
+     ],
+     [
+      "False",
+      3756
+     ]
+    ],
+    "AssociationFee": "671 distinct values",
+    "AssociationFeeFrequency": [
+     [
+      "Quarterly",
+      2084
+     ],
+     [
+      "Annually",
+      1429
+     ],
+     [
+      "Monthly",
+      1294
+     ],
+     [
+      "SemiAnnually",
+      104
+     ]
+    ],
+    "HorseYN": [],
+    "Sewer": [
+     [
+      "PublicSewer",
+      5387
+     ],
+     [
+      "SepticTank",
+      2042
+     ],
+     [
+      "PublicSewer,SepticTank",
+      7
+     ]
+    ],
+    "WaterSource": [
+     [
+      "Public",
+      5272
+     ],
+     [
+      "Well",
+      1859
+     ],
+     [
+      "CommunityCoop",
+      1190
+     ],
+     [
+      "CommunityCoop,Well",
+      100
+     ],
+     [
+      "Public,Well",
+      80
+     ],
+     [
+      "Spring",
+      13
+     ],
+     [
+      "Spring,Well",
+      9
+     ],
+     [
+      "CommunityCoop,Public",
+      6
+     ],
+     [
+      "Public,Spring",
+      1
+     ]
+    ],
+    "Utilities": "322 distinct values",
+    "ArchitecturalStyle": "103 distinct values",
+    "ClosePrice": "2249 distinct values"
+   }
+  },
+  "Land": {
+   "rows": 2131,
+   "fill_pct": {
+    "PropertyType": 100.0,
+    "PropertySubType": 100.0,
+    "BedroomsTotal": 6.0,
+    "BathroomsTotalInteger": 0.0,
+    "BathroomsFull": 5.9,
+    "BathroomsHalf": 0.7,
+    "LivingArea": 6.2,
+    "BuildingAreaTotal": 6.2,
+    "AboveGradeFinishedArea": 0.0,
+    "LotSizeAcres": 99.9,
+    "LotSizeSquareFeet": 99.9,
+    "YearBuilt": 6.6,
+    "NewConstructionYN": 0.0,
+    "GarageSpaces": 0.0,
+    "GarageYN": 0.0,
+    "StoriesTotal": 0.0,
+    "Levels": 0.0,
+    "Basement": 0.0,
+    "Heating": 4.0,
+    "Cooling": 4.0,
+    "FireplaceYN": 0.2,
+    "View": 74.2,
+    "WaterfrontYN": 16.4,
+    "Fencing": 21.2,
+    "AssociationYN": 50.8,
+    "AssociationFee": 41.7,
+    "AssociationFeeFrequency": 41.8,
+    "HorseYN": 0.0,
+    "Sewer": 29.9,
+    "WaterSource": 44.1,
+    "Utilities": 99.3,
+    "ArchitecturalStyle": 0.0,
+    "ClosePrice": 100.0
+   },
+   "values": {
+    "PropertyType": [
+     [
+      "Land",
+      2131
+     ]
+    ],
+    "PropertySubType": [
+     [
+      "UnimprovedLand",
+      1793
+     ],
+     [
+      "BuildingLand",
+      163
+     ],
+     [
+      "Commercial",
+      101
+     ],
+     [
+      "ManufacturedOnLand",
+      74
+     ]
+    ],
+    "BedroomsTotal": [
+     [
+      "3",
+      64
+     ],
+     [
+      "2",
+      28
+     ],
+     [
+      "1",
+      18
+     ],
+     [
+      "4",
+      14
+     ],
+     [
+      "5",
+      3
+     ],
+     [
+      "0",
+      2
+     ],
+     [
+      "6",
+      1
+     ]
+    ],
+    "BathroomsTotalInteger": [],
+    "BathroomsFull": [
+     [
+      "1",
+      71
+     ],
+     [
+      "2",
+      51
+     ],
+     [
+      "4",
+      3
+     ],
+     [
+      "0",
+      3
+     ],
+     [
+      "3",
+      1
+     ]
+    ],
+    "BathroomsHalf": [
+     [
+      "1",
+      14
+     ],
+     [
+      "0",
+      2
+     ]
+    ],
+    "LivingArea": "110 distinct values",
+    "BuildingAreaTotal": "110 distinct values",
+    "AboveGradeFinishedArea": [
+     [
+      "0",
+      2131
+     ]
+    ],
+    "LotSizeAcres": "130 distinct values",
+    "LotSizeSquareFeet": "1342 distinct values",
+    "YearBuilt": "66 distinct values",
+    "NewConstructionYN": [],
+    "GarageSpaces": [],
+    "GarageYN": [
+     [
+      "True",
+      1
+     ]
+    ],
+    "StoriesTotal": [],
+    "Levels": [],
+    "Basement": [],
+    "Heating": [
+     [
+      "ForcedAir",
+      25
+     ],
+     [
+      "ForcedAir,NaturalGas",
+      11
+     ],
+     [
+      "NaturalGas",
+      8
+     ],
+     [
+      "ForcedAir,Propane,Stove,Wood",
+      4
+     ],
+     [
+      "ForcedAir,Propane",
+      4
+     ],
+     [
+      "Propane",
+      4
+     ],
+     [
+      "Baseboard,Electric,Wood",
+      3
+     ],
+     [
+      "Propane,Wood",
+      3
+     ],
+     [
+      "Baseboard,Electric",
+      2
+     ],
+     [
+      "ForcedAir,Propane,Stove",
+      2
+     ],
+     [
+      "Baseboard,Electric,Stove,Wood",
+      2
+     ],
+     [
+      "Baseboard",
+      2
+     ],
+     [
+      "Wood",
+      2
+     ],
+     [
+      "ForcedAir,Propane,NaturalGas",
+      1
+     ],
+     [
+      "NaturalGas,Stove,Wood",
+      1
+     ],
+     [
+      "SpaceHeater,Wood",
+      1
+     ],
+     [
+      "NaturalGas,Stove,WallFurnace",
+      1
+     ],
+     [
+      "None",
+      1
+     ],
+     [
+      "Propane,NaturalGas",
+      1
+     ],
+     [
+      "Propane,Stove,Wood",
+      1
+     ],
+     [
+      "Electric",
+      1
+     ],
+     [
+      "Baseboard,Electric,ForcedAir,NaturalGas,Stove",
+      1
+     ],
+     [
+      "ForcedAir,WallFurnace",
+      1
+     ],
+     [
+      "ForcedAir,Propane,Wood",
+      1
+     ],
+     [
+      "Baseboard,Electric,ForcedAir,Propane",
+      1
+     ],
+     [
+      "ForcedAir,Propane,NaturalGas,Stove,Wood",
+      1
+     ]
+    ],
+    "Cooling": [
+     [
+      "None",
+      62
+     ],
+     [
+      "CeilingFans",
+      9
+     ],
+     [
+      "WallWindowUnits",
+      5
+     ],
+     [
+      "EvaporativeSwamp",
+      4
+     ],
+     [
+      "CentralAir",
+      3
+     ],
+     [
+      "CeilingFans,EvaporativeSwamp,WallWindowUnits",
+      1
+     ],
+     [
+      "CeilingFans,None",
+      1
+     ]
+    ],
+    "FireplaceYN": [
+     [
+      "True",
+      5
+     ]
+    ],
+    "View": "183 distinct values",
+    "WaterfrontYN": [
+     [
+      "False",
+      1180
+     ],
+     [
+      "True",
+      350
+     ]
+    ],
+    "Fencing": "50 distinct values",
+    "AssociationYN": [
+     [
+      "True",
+      1083
+     ],
+     [
+      "False",
+      1027
+     ]
+    ],
+    "AssociationFee": "153 distinct values",
+    "AssociationFeeFrequency": [
+     [
+      "Annually",
+      574
+     ],
+     [
+      "Quarterly",
+      212
+     ],
+     [
+      "Monthly",
+      85
+     ],
+     [
+      "SemiAnnually",
+      18
+     ],
+     [
+      "NotApplicable",
+      1
+     ]
+    ],
+    "HorseYN": [],
+    "Sewer": [
+     [
+      "PublicSewer",
+      388
+     ],
+     [
+      "SepticTank",
+      249
+     ]
+    ],
+    "WaterSource": [
+     [
+      "Public",
+      380
+     ],
+     [
+      "Well",
+      336
+     ],
+     [
+      "CommunityCoop",
+      200
+     ],
+     [
+      "CommunityCoop,Well",
+      11
+     ],
+     [
+      "Public,Well",
+      6
+     ],
+     [
+      "Spring",
+      5
+     ],
+     [
+      "Spring,Well",
+      1
+     ]
+    ],
+    "Utilities": "168 distinct values",
+    "ArchitecturalStyle": [],
+    "ClosePrice": "691 distinct values"
+   }
+  }
+ }
+}
