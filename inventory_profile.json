@@ -1,0 +1,201 @@
+{
+ "generated": "2026-12-03",
+ "window_start": "2023-10-05",
+ "missing_fields": [],
+ "rows": 23043,
+ "older_still_open": 50,
+ "by_status": [
+  [
+   "Closed",
+   11112
+  ],
+  [
+   "Canceled",
+   5138
+  ],
+  [
+   "Expired",
+   3590
+  ],
+  [
+   "Active",
+   2815
+  ],
+  [
+   "Pending",
+   365
+  ],
+  [
+   "Hold",
+   23
+  ]
+ ],
+ "standard_vs_mls_status": [
+  [
+   "Closed | Closed",
+   10678
+  ],
+  [
+   "Canceled | Canceled",
+   5138
+  ],
+  [
+   "Expired | Expired",
+   3590
+  ],
+  [
+   "Active | Active",
+   2815
+  ],
+  [
+   "Closed | Leased",
+   434
+  ],
+  [
+   "Pending | Contingent",
+   236
+  ],
+  [
+   "Pending | ActiveUnderContract",
+   129
+  ],
+  [
+   "Hold | Hold",
+   23
+  ]
+ ],
+ "fill_pct_by_status": {
+  "Active": {
+   "ListingContractDate": 100.0,
+   "OnMarketDate": 0.0,
+   "OffMarketDate": 0.0,
+   "PurchaseContractDate": 0.0,
+   "CloseDate": 0.0,
+   "ExpirationDate": 100.0,
+   "WithdrawnDate": 0.0,
+   "CancellationDate": 0.1,
+   "StatusChangeTimestamp": 100.0,
+   "OriginalEntryTimestamp": 100.0,
+   "ModificationTimestamp": 100.0,
+   "StandardStatus": 100.0,
+   "MlsStatus": 100.0,
+   "PropertyType": 100.0,
+   "PropertySubType": 99.3,
+   "CountyOrParish": 100.0,
+   "ListPrice": 100.0,
+   "OriginalListPrice": 100.0,
+   "DaysOnMarket": 100.0,
+   "CumulativeDaysOnMarket": 100.0
+  },
+  "Canceled": {
+   "ListingContractDate": 100.0,
+   "OnMarketDate": 0.0,
+   "OffMarketDate": 100.0,
+   "PurchaseContractDate": 0.0,
+   "CloseDate": 0.0,
+   "ExpirationDate": 100.0,
+   "WithdrawnDate": 0.0,
+   "CancellationDate": 100.0,
+   "StatusChangeTimestamp": 100.0,
+   "OriginalEntryTimestamp": 100.0,
+   "ModificationTimestamp": 100.0,
+   "StandardStatus": 100.0,
+   "MlsStatus": 100.0,
+   "PropertyType": 100.0,
+   "PropertySubType": 98.3,
+   "CountyOrParish": 100.0,
+   "ListPrice": 100.0,
+   "OriginalListPrice": 100.0,
+   "DaysOnMarket": 100.0,
+   "CumulativeDaysOnMarket": 100.0
+  },
+  "Pending": {
+   "ListingContractDate": 100.0,
+   "OnMarketDate": 0.0,
+   "OffMarketDate": 100.0,
+   "PurchaseContractDate": 100.0,
+   "CloseDate": 0.0,
+   "ExpirationDate": 100.0,
+   "WithdrawnDate": 0.0,
+   "CancellationDate": 0.3,
+   "StatusChangeTimestamp": 100.0,
+   "OriginalEntryTimestamp": 100.0,
+   "ModificationTimestamp": 100.0,
+   "StandardStatus": 100.0,
+   "MlsStatus": 100.0,
+   "PropertyType": 100.0,
+   "PropertySubType": 100.0,
+   "CountyOrParish": 100.0,
+   "ListPrice": 100.0,
+   "OriginalListPrice": 100.0,
+   "DaysOnMarket": 100.0,
+   "CumulativeDaysOnMarket": 100.0
+  },
+  "Closed": {
+   "ListingContractDate": 100.0,
+   "OnMarketDate": 0.0,
+   "OffMarketDate": 100.0,
+   "PurchaseContractDate": 100.0,
+   "CloseDate": 100.0,
+   "ExpirationDate": 99.2,
+   "WithdrawnDate": 0.0,
+   "CancellationDate": 0.1,
+   "StatusChangeTimestamp": 100.0,
+   "OriginalEntryTimestamp": 100.0,
+   "ModificationTimestamp": 100.0,
+   "StandardStatus": 100.0,
+   "MlsStatus": 100.0,
+   "PropertyType": 100.0,
+   "PropertySubType": 99.9,
+   "CountyOrParish": 100.0,
+   "ListPrice": 100.0,
+   "OriginalListPrice": 100.0,
+   "DaysOnMarket": 100.0,
+   "CumulativeDaysOnMarket": 100.0
+  },
+  "Expired": {
+   "ListingContractDate": 100.0,
+   "OnMarketDate": 0.0,
+   "OffMarketDate": 100.0,
+   "PurchaseContractDate": 0.0,
+   "CloseDate": 0.0,
+   "ExpirationDate": 100.0,
+   "WithdrawnDate": 0.0,
+   "CancellationDate": 0.3,
+   "StatusChangeTimestamp": 100.0,
+   "OriginalEntryTimestamp": 100.0,
+   "ModificationTimestamp": 100.0,
+   "StandardStatus": 100.0,
+   "MlsStatus": 100.0,
+   "PropertyType": 100.0,
+   "PropertySubType": 99.1,
+   "CountyOrParish": 100.0,
+   "ListPrice": 100.0,
+   "OriginalListPrice": 100.0,
+   "DaysOnMarket": 100.0,
+   "CumulativeDaysOnMarket": 100.0
+  },
+  "Hold": {
+   "ListingContractDate": 100.0,
+   "OnMarketDate": 0.0,
+   "OffMarketDate": 34.8,
+   "PurchaseContractDate": 0.0,
+   "CloseDate": 0.0,
+   "ExpirationDate": 100.0,
+   "WithdrawnDate": 0.0,
+   "CancellationDate": 0.0,
+   "StatusChangeTimestamp": 100.0,
+   "OriginalEntryTimestamp": 100.0,
+   "ModificationTimestamp": 100.0,
+   "StandardStatus": 100.0,
+   "MlsStatus": 100.0,
+   "PropertyType": 100.0,
+   "PropertySubType": 95.7,
+   "CountyOrParish": 100.0,
+   "ListPrice": 100.0,
+   "OriginalListPrice": 100.0,
+   "DaysOnMarket": 100.0,
+   "CumulativeDaysOnMarket": 100.0
+  }
+ }
+}
