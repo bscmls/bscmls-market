@@ -1,7 +1,7 @@
 """Pulls 36 months of closed sales + new listings (Major Area only; Minor Areas stay inside the MLS) for the 11 BSCMLS service-area counties (Montana only)
 from Cotality Trestle and writes rows.json (Market Summary), pulse.json (Market Pulse), features.json (Home Features)
 and outcomes.json (Listing Outcomes)."""
-import json, os, sys, datetime as dt
+import json, os, sys, time, datetime as dt
 from zoneinfo import ZoneInfo
 from collections import Counter
 import requests
@@ -38,7 +38,11 @@ def token():
 def fetch(tok, flt, select):
     url, params, rows = f"{BASE}/odata/Property", {"$filter": flt, "$select": select, "$top": 1000}, []
     while url:
-        r = requests.get(url, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=120)
+        for attempt in range(8):      # Trestle limits how fast we can ask; wait and retry when told to slow down
+            r = requests.get(url, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=120)
+            if r.status_code != 429: break
+            wait = r.headers.get("Retry-After")
+            time.sleep(min(120, int(wait) if wait and wait.isdigit() else 15 * (attempt + 1)))
         r.raise_for_status()
         j = r.json()
         rows += j.get("value", [])
@@ -98,8 +102,11 @@ def main():
     first, last = dt.date(*periods[0], 1), bounds(*periods[-1])[1]
     day = lambda d: (dt.date.fromisoformat(str(d)[:10]) - first).days
     inv = []
-    for r in fetch(tok, f"{base} and ListingContractDate le {last} and (OffMarketDate ge {first} or OffMarketDate eq null)",
-                   "PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ListPrice,ListingContractDate,OffMarketDate,PurchaseContractDate,CloseDate,StandardStatus,StatusChangeTimestamp"):
+    ol = fetch(tok, f"{base} and (OffMarketDate ge {first} or OffMarketDate eq null)",
+               "ListingKey,PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ListPrice,ListingContractDate,OffMarketDate,"
+               "PurchaseContractDate,CloseDate,StandardStatus,MlsStatus,StatusChangeTimestamp,DaysOnMarket,ParcelNumber")
+    for r in ol:
+        if not r.get("ListingContractDate") or str(r["ListingContractDate"])[:10] > last.isoformat(): continue
         t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
         if not t or r.get("CountyOrParish") not in COUNTIES or not r.get("ListingContractDate"): continue
         off = r.get("OffMarketDate")
@@ -154,9 +161,7 @@ def main():
     # Listing Outcomes: every listing that ended (sold, expired or canceled) during the window, and whether
     # an unsold one came back on the market. Relists are matched inside this script by parcel number and
     # property type; parcel numbers and addresses are never written to the public file.
-    ol = fetch(tok, f"{base} and (OffMarketDate ge {first} or OffMarketDate eq null)",
-               "ListingKey,StandardStatus,MlsStatus,PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,"
-               "ListingContractDate,OffMarketDate,CloseDate,ListPrice,DaysOnMarket,ParcelNumber")
+    # (uses the same listing pull as Market Pulse above)
     d10 = lambda v: dt.date.fromisoformat(str(v)[:10]) if v else None
     by_parcel = {}
     for r in ol:
