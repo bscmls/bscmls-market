@@ -330,7 +330,7 @@ const pctChg = (a,b) => (a==null || b==null || !b) ? null : (a-b)/b*100;
 function badge(val, cmp, tag, goodUp){
   const d = pctChg(val, cmp); if (d === null) return "";
   if (Math.abs(d) < 0.5) return `<span class="badge">— flat ${tag}</span>`;
-  const up = d > 0, cls = goodUp == null ? "" : ((goodUp ? up : !up) ? "up" : "down");
+  const up = d > 0, cls = up ? "up" : "down";   // increases green, decreases red
   return `<span class="badge ${cls}">${up?"▲":"▼"} ${Math.abs(d).toFixed(0)}% ${tag}</span>`;
 }
 
