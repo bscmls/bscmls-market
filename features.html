@@ -176,6 +176,10 @@
   .steps{display:flex;gap:8px;margin-top:12px}
   .steps button{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:8px 0;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
   .steps button:hover{background:rgba(255,255,255,.18)}
+  .beds{display:flex;gap:6px;margin-top:6px}
+  .beds button{flex:1;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:38px}
+  .beds button.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .tt .tr{font-size:12px;color:#fff;opacity:.8;margin-top:2px;white-space:nowrap}
   .bnote{font-size:13px;color:#fff;opacity:.9;margin-top:12px;line-height:1.45}
   .typ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .tt{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px}
@@ -197,7 +201,7 @@
   .stack span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1B2C4A;white-space:nowrap;overflow:hidden}
   .skey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}
   .skey i{display:inline-block;width:24px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-  .pdfmode #crit{display:block} .pdfmode .steps,.pdfmode .slider,.pdfmode .ticks{display:none} .pdfmode .budget{padding:12px 0 18px}
+  .pdfmode #crit{display:block} .pdfmode .steps,.pdfmode .slider,.pdfmode .ticks,.pdfmode .beds{display:none} .pdfmode .budget{padding:12px 0 18px}
   @media (max-width:900px){ .budget{grid-template-columns:1fr;gap:18px} .mix{grid-template-columns:1fr} }
   @media (max-width:620px){
     .typ{grid-template-columns:repeat(2,minmax(0,1fr))} .tt .tv{font-size:22px}
@@ -236,6 +240,8 @@
         <input type="range" class="slider" id="budget" min="0" max="100" step="1" aria-label="Budget">
         <div class="ticks"><span>$150K</span><span>$500K</span><span>$1M</span><span>$3M+</span></div>
         <div class="steps"><button type="button" id="bDown" aria-label="Lower budget">− $25K</button><button type="button" id="bUp" aria-label="Higher budget">+ $25K</button></div>
+        <div class="bl" style="margin-top:16px">Bedrooms</div>
+        <div class="beds" id="beds" role="group" aria-label="Minimum bedrooms"></div>
         <div class="bnote" id="bnote"></div>
       </div>
       <div class="typ" id="typ"></div>
@@ -269,7 +275,7 @@ const BMIN = 150000, BMAX = 3000000, MIN_AREA_SALES = 3, MIN_MATCH = 15;
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let F = null, N = 0;
-const state = { time:"", types:new Set(RES), counties:new Set(), minors:null, budget:600000 };
+const state = { time:"", types:new Set(RES), counties:new Set(), minors:null, budget:600000, beds:0 };
 
 const typeName = k => { for (const t of TYPE_LIST[0][1]) if (t[0]===k) return t[1]; return k; };
 function typesLabel(types){
@@ -303,9 +309,16 @@ function timeLabel(){
 function rows(){
   const ts = {}; state.types.forEach(x => { const i = F.types.indexOf(x); if (i >= 0) ts[i] = 1; });
   const [a, b] = periodRange(), cs = state.counties, ms = state.minors;
-  return F.homes.filter(h => h[0] >= a && h[0] <= b && ts[h[3]] && cs.has(h[1]) && (!ms || ms.has(h[2])));
+  return F.homes.filter(h => h[0] >= a && h[0] <= b && ts[h[3]] && cs.has(h[1]) && (!ms || ms.has(h[2])) && (!state.beds || (h[5] != null && h[5] >= state.beds)));
 }
 /* the typical home among a set of sales */
+function pctl(a, p){ a = a.filter(v => v != null && isFinite(v)).sort((x, y) => x - y); if (!a.length) return null;
+  const i = (a.length - 1) * p, lo = Math.floor(i); return a[lo] + (a[Math.min(lo + 1, a.length - 1)] - a[lo]) * (i - lo); }
+/* what sold: full range for whole-number features, middle 80% for size, lot and age (so one odd sale can't stretch it) */
+const spread = hs => { const col = k => hs.map(h => h[k]).filter(v => v != null && isFinite(v));
+  const mm = k => { const a = col(k); return a.length ? [Math.min(...a), Math.max(...a)] : null; };
+  const mid = k => { const a = col(k); return a.length ? [pctl(a, 0.1), pctl(a, 0.9)] : null; };
+  return { beds: mm(5), baths: mm(6), sqft: mid(7), lot: mid(8), built: mid(9), garage: mm(10) }; };
 const typical = hs => ({ n: hs.length, beds: median(hs.map(h => h[5])), baths: median(hs.map(h => h[6])), sqft: median(hs.map(h => h[7])),
   lot: median(hs.map(h => h[8])), built: median(hs.map(h => h[9])), garage: median(hs.map(h => h[10])),
   isNew: share(hs, h => h[12] === -1 ? null : h[12] === 1) });
@@ -432,6 +445,10 @@ function setupFilters(){
   $("bDown").onclick = () => setB(state.budget - 25000);
   $("bUp").onclick = () => setB(state.budget + 25000);
   sl.value = toPos(state.budget);
+  const bedsUI = () => { $("beds").innerHTML = [[0, "Any"], [2, "2+"], [3, "3+"], [4, "4+"], [5, "5+"]]
+    .map(([v, t]) => `<button type="button" class="${state.beds === v ? "on" : ""}" data-v="${v}" aria-pressed="${state.beds === v}">${t}</button>`).join("");
+    $("beds").querySelectorAll("button").forEach(x => x.onclick = () => { state.beds = +x.dataset.v; bedsUI(); render(); }); };
+  bedsUI();
   $("budget").parentNode.querySelector(".ticks").innerHTML = [150000, 500000, 1000000, 3000000]
     .map((p, i, a) => `<span style="position:absolute;left:${toPos(p)}%;transform:translateX(${i === 0 ? "0" : i === a.length - 1 ? "-100%" : "-50%"})">${usdK(p)}${p === BMAX ? "+" : ""}</span>`).join("");
   $("budget").parentNode.querySelector(".ticks").style.cssText = "position:relative;height:18px;display:block";
@@ -454,16 +471,18 @@ function renderBudget(){
   let w = 0.1, m = ROWS.filter(h => Math.abs(h[4] - p) <= p * w);
   if (m.length < MIN_MATCH){ w = 0.2; m = ROWS.filter(h => Math.abs(h[4] - p) <= p * w); }
   if (p >= BMAX) m = ROWS.filter(h => h[4] >= BMAX * 0.9);
-  const t = typical(m);
-  const tile = (label, val, unit) => `<div class="tt"><div class="tl">${label}</div><div class="tv">${val}${unit ? `<small>${unit}</small>` : ""}</div></div>`;
+  const t = typical(m), sp = spread(m);
+  const rng = (r, f) => !r ? "" : `<div class="tr">Sold: ${f(r[0])}${f(r[1]) !== f(r[0]) ? " – " + f(r[1]) : ""}</div>`;
+  const tile = (label, val, unit, r) => `<div class="tt"><div class="tl">${label}</div><div class="tv">${val}${unit ? `<small>${unit}</small>` : ""}</div>${r || ""}</div>`;
   if (t.n < 5){
     $("typ").innerHTML = `<div class="sentence">Not enough homes sold near ${usd(p)} for this selection. Try another budget or a wider selection.</div>`;
     $("bnote").textContent = ""; return;
   }
-  const kind = state.types.size === 1 ? typeName([...state.types][0]).toLowerCase().replace("single family", "single-family home") : "home";
+  const kind = (state.types.size === 1 ? typeName([...state.types][0]).toLowerCase().replace("single family", "single-family home") : "home") + (state.beds ? ` with ${state.beds}+ bedrooms` : "");
   $("typ").innerHTML = `<div class="sentence">Around <b>${usd(p)}</b>, a typical ${esc(kind)} in ${esc(scopeText().replace(/^11-county/, "the 11-county"))} has <b>${fmtBeds(t.beds)} bedrooms</b>, <b>${fmtBeds(t.baths)} bathrooms</b> and <b>${fmtSq(t.sqft)} sq ft</b>${t.lot != null ? `, on <b>${fmtLot(t.lot)} acres</b>` : ""}${t.built ? `, built around <b>${Math.round(t.built)}</b>` : ""}.</div>`
-    + tile("Bedrooms", fmtBeds(t.beds)) + tile("Bathrooms", fmtBeds(t.baths)) + tile("Living area", fmtSq(t.sqft), "sq ft")
-    + tile("Lot size", fmtLot(t.lot), t.lot != null ? "acres" : "") + tile("Year built", t.built ? Math.round(t.built) : "—") + tile("Garage", t.garage == null ? "—" : fmtBeds(t.garage), t.garage ? "spaces" : "");
+    + tile("Bedrooms", fmtBeds(t.beds), "", rng(sp.beds, v => v)) + tile("Bathrooms", fmtBeds(t.baths), "", rng(sp.baths, v => v))
+    + tile("Living area", fmtSq(t.sqft), "sq ft", rng(sp.sqft, fmtSq)) + tile("Lot size", fmtLot(t.lot), t.lot != null ? "acres" : "", rng(sp.lot, fmtLot))
+    + tile("Year built", t.built ? Math.round(t.built) : "—", "", rng(sp.built, v => Math.round(v))) + tile("Garage", t.garage == null ? "—" : fmtBeds(t.garage), t.garage ? "spaces" : "", rng(sp.garage, v => v));
   $("bnote").textContent = p >= BMAX ? `Based on ${t.n.toLocaleString()} homes that sold for ${usdK(BMAX * 0.9)} or more during ${timeLabel()}.`
     : `Based on ${t.n.toLocaleString()} homes that sold between ${usdK(p * (1 - w))} and ${usdK(p * (1 + w))} during ${timeLabel()}.`
       + (t.isNew != null ? ` ${Math.round(t.isNew * 100)}% were new construction.` : "");
@@ -476,7 +495,7 @@ function render(){
   DD.forEach(d => d.sync());
   ROWS = rows();
   const tname = typesLabel(state.types), scope = scopeText();
-  $("scopeLine").textContent = tname + " · " + scope;
+  $("scopeLine").textContent = tname + (state.beds ? " · " + state.beds + "+ bedrooms" : "") + " · " + scope;
   renderBudget();
 
   // price-range table
@@ -517,8 +536,10 @@ function renderCriteria(){
   const areaTxt = state.minors === null ? "All areas in the selected counties" : !state.minors.size ? "None selected" : [...state.minors].map(minorName).sort().join(", ");
   const [a, b] = periodRange();
   const rows = [["Timeframe", timeLabel().replace(/^the l/, "L") + " (" + plabel(a) + " – " + plabel(b) + ")"], ["Property types", typeTxt], ["Counties", countyTxt], ["Areas", areaTxt],
+    ["Bedrooms", state.beds ? state.beds + " or more" : "Any"],
     ["Budget", usd(state.budget) + " (homes sold within 10% of this price, or 20% when fewer than " + MIN_MATCH + " sold)"],
     ["Typical home", "The median of each feature among closed sales; land is not included"],
+    ["Sold range", "Bedrooms, bathrooms and garage show the full range sold; size, lot and year built show the middle 80% of sales"],
     ["Data last updated", usDate(F.updated) + " (stats refresh nightly as late changes are reported)"]];
   $("crit").innerHTML = `<h4>Report criteria</h4><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
 }
