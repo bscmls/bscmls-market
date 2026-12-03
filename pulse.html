@@ -219,7 +219,8 @@
     .brow .bn{grid-column:1/-1;font-size:16px}
     .brow .num{text-align:left;font-size:15px} .brow .c-dom{display:block}
     .brow .num::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-    .brow .mbar{grid-column:1/-1;margin-top:2px}
+    .brow .mbar{grid-column:1/-1;margin-top:4px;flex-wrap:wrap}
+    .brow .mbar::before{content:attr(data-l);flex-basis:100%;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:-2px}
   }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -560,7 +561,7 @@ function render(){
       const mkb = marketOf(m);
       return `<div class="brow"><span class="bn">${name}</span><span class="num" data-l="Active">${fmt(act[b], "int")}</span><span class="num" data-l="Sales / mo">${per ? per.toFixed(1) : "0"}</span>
         <span class="num c-dom" data-l="Median DOM">${fmt(median(doms[b]), "int")}</span>
-        <span class="mbar"><span class="trk">${pos == null ? "" : `<span class="dot" style="left:${pos}%"></span>`}</span>
+        <span class="mbar" data-l="Months of supply"><span class="trk">${pos == null ? "" : `<span class="dot" style="left:${pos}%"></span>`}</span>
         <span class="ml">${m == null ? "No sales" : fmt(m, "mos") + " · " + mkb.split(" ")[0]}</span></span></div>`; }).join("");
   renderCriteria();
 }
@@ -624,7 +625,7 @@ function renderCriteria(){
         ["inv", "Active listings", "Listings on the market at the end of each month"],
         ["pend", "Pending sales", "Listings under contract and not yet closed at the end of each month"],
         ["abs", "Absorption rate", "New contracts written during the month ÷ active listings at the start of the month"]]
-       .filter(([k]) => k === "mos" || k === state.metric).map(([, n, d]) => [n, d]),
+       .filter(([k]) => k === state.metric).map(([, n, d]) => [n, d]),
     ["Data last updated", usDate(R.updated) + " (stats refresh nightly as late changes are reported)"]];
   $("crit").innerHTML = `<h4>Report criteria</h4><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
 }
