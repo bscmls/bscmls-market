@@ -169,7 +169,7 @@
   /* ---------- Market Pulse ---------- */
   .pulse{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px 0 30px}
   .gaugebox{text-align:center}
-  #gauge{width:100%;max-width:500px;height:auto;display:block;margin:0 auto}
+  #gauge{width:100%;max-width:550px;height:auto;display:block;margin:0 auto}
   .mos{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;margin-top:-6px}
   .mos small{font-size:18px;font-weight:600;color:#fff;margin-left:6px}
   .verdict{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:15px;background:var(--gold);color:var(--navy)}
@@ -246,7 +246,7 @@
     </div>
     <div class="pulse">
       <div class="gaugebox">
-        <svg id="gauge" viewBox="-10 0 560 262" role="img" aria-label="Months of supply gauge"></svg>
+        <svg id="gauge" viewBox="-40 -14 620 276" role="img" aria-label="Months of supply gauge"></svg>
         <div class="mos"><span id="mosVal">—</span><small>months of supply</small></div>
         <div class="verdict" id="verdict">—</div>
         <div class="gnote" id="gnote"></div>
@@ -505,8 +505,8 @@ function drawGauge(v){
   [0, SELLER, BUYER, GMAX].forEach(t => { const [x,y] = pt(ang(t), r - w/2 - 16);
     s += `<text x="${x}" y="${y + 5}" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">${t}${t === GMAX ? "+" : ""}</text>`; });
   [["Seller's", 2.2], ["Balanced", (SELLER + BUYER)/2], ["Buyer's", 9.8]].forEach(([t, x]) => {
-    const a = ang(x), [px, py] = pt(a, r + w/2 + 18), anchor = Math.cos(a) > 0.3 ? "start" : Math.cos(a) < -0.3 ? "end" : "middle";
-    s += `<text x="${px}" y="${py + 5}" fill="#fff" font-size="15" font-weight="700" text-anchor="${anchor}">${t}</text>`; });
+    const a = ang(x), [px, py] = pt(a, r + w/2 + 20), anchor = Math.cos(a) > 0.3 ? "start" : Math.cos(a) < -0.3 ? "end" : "middle";
+    s += `<text x="${px}" y="${py + 6}" fill="#fff" font-size="20" font-weight="700" text-anchor="${anchor}">${t}</text>`; });
   if (v != null){ const a = ang(v), [nx, ny] = pt(a, r - w/2 - 10);
     s += `<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`
        + `<circle cx="${cx}" cy="${cy}" r="14" fill="#E2AE4C" stroke="#fff" stroke-width="5"/>`; }
