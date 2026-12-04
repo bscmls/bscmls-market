@@ -176,18 +176,6 @@
   .now{margin:0 0 22px;padding:12px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);font-size:14px;line-height:1.5;color:var(--ink)}
   .now b{color:var(--navy)}
   .card2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .heat{display:grid;grid-template-columns:minmax(150px,1.3fr) repeat(12,minmax(0,1fr));gap:4px;font-size:13px}
-  .heat .hm{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
-  .heat .hm.cur{color:var(--navy)}
-  .heat .hr{font-weight:700;color:var(--navy);display:flex;flex-direction:column;justify-content:center;padding-right:8px;line-height:1.25}
-  .heat .hr small{font-weight:400;font-size:11.5px;color:var(--muted)}
-  .heat .c{border-radius:6px;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;cursor:default}
-  .heat .c.cur{box-shadow:0 0 0 2px var(--navy) inset}
-  .hkey{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:12.5px;color:var(--muted);margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .hkey .rampbox{display:flex;flex-direction:column;gap:4px;flex:none}
-  .hkey .ramp{display:flex;border-radius:5px;overflow:hidden} .hkey .ramp i{width:40px;height:16px;display:block}
-  .hkey .rl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--navy)}
-  .hkey .hnote{flex:1;min-width:240px;line-height:1.45} .hkey .hnote b{color:var(--navy)}
   .chartcard .pills{margin:0 0 10px}
   .chartcard .pill{border-color:var(--line);color:var(--ink)} .chartcard .pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
   .msel{display:none;margin:0 0 10px} .msel label{font-size:12px;font-weight:600;color:var(--muted);margin-right:8px}
@@ -198,21 +186,47 @@
   .ckey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
   .ckey i{display:inline-block;width:24px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
   .how{font-size:14px;line-height:1.6} .how b{color:var(--navy)} .how p{margin:0 0 8px}
-  .pdfmode .pchart{height:180px} .pdfmode .picks{padding:12px 0 16px} .pdfmode #crit{display:block} .pdfmode .howsec{display:none} .pdfmode .heat .c{min-height:36px}
+  .pdfmode .pchart{height:180px} .pdfmode .picks{padding:12px 0 16px} .pdfmode #crit{display:block} .pdfmode .howsec{display:none}
   @media (max-width:900px){ .picks{grid-template-columns:1fr} .filters.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none} }
   @media (max-width:620px){
     .filters.f3{grid-template-columns:1fr 1fr}
-    .heat{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
-    .heat .hr{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:2px 8px;align-items:baseline;padding:14px 0 6px;margin-top:12px;border-top:1px solid var(--line)}
-    .heat .hr.first{margin-top:0;border-top:0;padding-top:2px}
-    .heat .hm{display:none}
-    .heat .c{min-height:44px;flex-direction:column;font-size:12px}
-    .heat .c::before{content:attr(data-m);font-size:10px;font-weight:600;opacity:.75}
-    .hkey .rampbox{width:100%} .hkey .ramp i{flex:1;width:auto} .hkey .hnote{min-width:0}
-    .chartcard .pills{display:none} .msel{display:block}
+                  .chartcard .pills{display:none} .msel{display:block}
     .pchart{height:200px}
   }
-  .hintro p{margin:0 0 14px;font-size:14px;line-height:1.6}
+  /* year at a glance: season / month cards */
+  .glhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+  .glintro{margin:0;font-size:14px;line-height:1.5;color:var(--ink);flex:1;min-width:240px} .glintro b{color:var(--navy)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--pale)}
+  .seg button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
+  .seg button.on{background:var(--navy);color:#fff}
+  .glpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .glpick:empty{display:none}
+  .glpick button{flex:1;min-width:0;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--navy);padding:8px 4px;border-radius:8px;cursor:pointer}
+  .glpick button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .glpick button .nw{display:block;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+  .glpick.sea{display:none}
+  .glbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .glbody.one{grid-template-columns:1fr}
+  .scard{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:12px;padding:14px 16px 12px}
+  .scard.cool{border-top-color:var(--slate)} .scard.mid{border-top-color:var(--steel)}
+  .scard h4{margin:0;font-size:18px;color:var(--navy);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .scard h4 small{font-size:12.5px;font-weight:500;color:var(--muted)}
+  .scard h4 .nowb{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:#FBF3E2;border:1px solid #EBCB8B;border-radius:999px;padding:1px 8px}
+  .scard .tag{font-size:13.5px;font-weight:600;color:var(--slate);margin:3px 0 10px}
+  .scard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .scard li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:baseline;font-size:13.5px;line-height:1.4}
+  .scard li b{color:var(--navy)}
+  .wb{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:center;border-radius:5px;padding:2px 0}
+  .wb.hi{background:#F5DFB0;color:#7A5410} .wb.lo{background:#D5DEE9;color:#2C4A70} .wb.av{background:var(--pale);color:var(--muted)}
+  .pdfmode .seg,.pdfmode .glpick{display:none}
+  .glbody.one .scard{padding:18px 22px 16px} .glbody.one .scard h4{font-size:21px} .glbody.one .scard .tag{font-size:15px;margin:4px 0 14px}
+  .glbody.one .scard ul{gap:12px} .glbody.one .scard li{font-size:15px;grid-template-columns:72px minmax(0,1fr)} .glbody.one .wb{font-size:11px;padding:3px 0}
+  @media (max-width:1000px){ .glbody{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:620px){
+    .glbody,.glbody.one{grid-template-columns:1fr} .glbody .scard:not(.sel){display:none}
+    .glbody.one .scard{padding:14px 16px 12px} .glbody.one .scard li{font-size:13.5px;grid-template-columns:62px minmax(0,1fr)}
+    .glpick.sea{display:flex} .glpick.mon button{flex:0 0 calc((100% - 30px)/6)} .seg{width:100%} .seg button{flex:1}
+  }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -243,14 +257,13 @@
   <div class="now" id="now"></div>
 
   <h3 class="sec" id="heatTitle">The year at a glance</h3>
-  <div class="card2">
-    <div class="how howsec hintro"><p>Each square compares a calendar month with a <b>typical month</b> for the same year, so long-term price growth or a busy year doesn't skew the picture. For example, <b>+25%</b> buyer activity in May means about a quarter more homes go under contract in May than in an average month. The figures are averaged over the past three years of BSCMLS data.</p></div>
-    <div class="hkey">
-      <div class="rampbox"><span class="ramp" id="ramp"></span>
-        <span class="rl"><span>◀ Below typical</span><span>Typical</span><span>Above typical ▶</span></span></div>
-      <span class="hnote"><b>Gold</b> = higher than a typical month. <b>Blue</b> = lower. Darker = a bigger difference. The colors work the same way in every row, so for <b>days to accepted offer</b>, gold means homes took longer to get an offer and blue means they went faster. The outlined column is the current month.</span>
+  <div class="card2 gl">
+    <div class="glhead">
+      <p class="glintro">How each season or month compares with an <b>average month</b>, based on the past three years of BSCMLS data.</p>
+      <div class="seg" role="tablist"><button type="button" id="vSeason" class="on">By season</button><button type="button" id="vMonth">By month</button></div>
     </div>
-    <div class="heat" id="heat"></div>
+    <div class="glpick" id="glpick"></div>
+    <div class="glbody" id="glbody"></div>
   </div>
 
   <h3 class="sec" id="curveTitle">Seasonal pattern</h3>
@@ -292,7 +305,7 @@ const METRICS = [
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let R = null, PU = null, N = 0, END = [], CAL = [];
-const state = { types:new Set(TYPE_SETS.ALL_RES), counties:new Set(), minors:null, metric:"buyers" };
+const state = { types:new Set(TYPE_SETS.ALL_RES), counties:new Set(), minors:null, metric:"buyers", view:"season", season:null, month:null };
 
 const typeName = k => { for (const g of TYPE_LIST) for (const t of g[1]) if (t[0]===k) return t[1]; return k; };
 const sameSet = (a, b) => a.size === b.length && b.every(x => a.has(x));
@@ -473,14 +486,73 @@ const top3 = score => { let best = null, at = -1;
     if (w.some(v => v == null || !isFinite(v))) continue; const s = w.reduce((a, b) => a + b, 0); if (best === null || s > best){ best = s; at = m; } }
   return at < 0 ? [] : [at, (at + 1) % 12, (at + 2) % 12]; };
 
-/* color for a heat cell: gold above typical, blue below, the same for every row */
-function heatColor(v){
-  if (v == null) return ["#F4F6F9", "#9AA6B5"];
-  const g = v, t = Math.min(Math.abs(g) / 0.4, 1);
-  const mix = (a, b) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
-  const base = [244, 246, 249], gold = [226, 174, 76], blue = [74, 110, 150];
-  const c = mix(base, g >= 0 ? gold : blue);
-  return [`rgb(${c})`, t > 0.55 ? (g >= 0 ? "#1B2C4A" : "#fff") : "#1B2C4A"];
+/* ---------- year at a glance: plain-language season and month cards ---------- */
+const SEASONS = [["Winter", [11, 0, 1], "Dec – Feb"], ["Spring", [2, 3, 4], "Mar – May"], ["Summer", [5, 6, 7], "Jun – Aug"], ["Fall", [8, 9, 10], "Sep – Nov"]];
+const seasonOf = m => SEASONS.findIndex(x => x[1].includes(m));
+const avgOf = (arr, ms) => { const v = ms.map(m => arr[m]).filter(x => x != null && isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const P0 = v => Math.abs(Math.round(v * 100)) + "%";
+function lines(get){
+  const L = [], w = (cls, word, text) => L.push(`<li><span class="wb ${cls}">${word}</span><span>${text}</span></li>`);
+  const v1 = get("listings"), v2 = get("buyers"), v3 = get("inventory"), v4 = get("dtc"), v5 = get("price");
+  const std = (v, label, name) => v == null ? w("av", "—", `${label}: not enough data`) : v >= 0.05 ? w("hi", "More", `<b>${P0(v)} more</b> ${name} than average`) : v <= -0.05 ? w("lo", "Fewer", `<b>${P0(v)} fewer</b> ${name} than average`) : w("av", "Average", `${label}: about average`);
+  std(v1, "New listings", "new listings");
+  if (v2 == null) w("av", "—", "Buyer activity: not enough data");
+  else if (v2 >= 0.05) w("hi", "Busier", `Buyers are <b>${P0(v2)} more active</b> than average`);
+  else if (v2 <= -0.05) w("lo", "Quieter", `Buyers are <b>${P0(v2)} less active</b> than average`);
+  else w("av", "Average", "Buyer activity: about average");
+  std(v3, "Homes for sale", "homes for sale");
+  if (v4 == null) w("av", "—", "Time to an offer: not enough data");
+  else if (v4 <= -0.05) w("hi", "Faster", `Homes get an offer <b>${P0(v4)} faster</b> than average`);
+  else if (v4 >= 0.05) w("lo", "Slower", `Homes take <b>${P0(v4)} longer</b> than average to get an offer`);
+  else w("av", "Average", "Time to an offer: about average");
+  if (v5 == null) w("av", "—", "Prices: not enough data");
+  else if (v5 >= 0.03) w("hi", "Higher", `Sale prices run <b>${P0(v5)} higher</b> than average`);
+  else if (v5 <= -0.03) w("lo", "Lower", `Sale prices run <b>${P0(v5)} lower</b> than average`);
+  else w("av", "Average", "Sale prices: about average");
+  return `<ul>${L.join("")}</ul>`;
+}
+function tagline(get, isSeason){
+  const act = [get("listings"), get("buyers")].filter(v => v != null);
+  if (!act.length) return ["", "mid"];
+  const a = act.reduce((x, y) => x + y, 0) / act.length, sp = get("dtc");
+  const what = isSeason ? "season" : "month";
+  if (a >= 0.1) return [`One of the busier ${what === "season" ? "seasons" : "months"}${sp != null && sp <= -0.1 ? ", and homes sell fast" : ""}`, ""];
+  if (a <= -0.1) return [`A quieter ${what}${sp != null && sp >= 0.1 ? ", and homes take longer to sell" : ""}`, "cool"];
+  return [`About an average ${what}`, "mid"];
+}
+function card(title, sub, get, isSeason, now, sel){
+  const [tag, cls] = tagline(get, isSeason);
+  return `<div class="scard ${cls}${sel ? " sel" : ""}"><h4>${title}<small>${sub}</small>${now ? '<span class="nowb">Now</span>' : ""}</h4><div class="tag">${tag}</div>${lines(get)}</div>`;
+}
+/* both views are drawn once to measure them, and the box keeps the taller height so switching never
+   changes the page height (the page sits in a fixed-height iFrame) */
+function renderGlance(I, cm){
+  const gl = document.querySelector(".gl"), keep = state.view; gl.style.minHeight = "";
+  let hmax = 0;
+  ["season", "month"].forEach(v => { state.view = v; drawGlance(I, cm); hmax = Math.max(hmax, gl.offsetHeight); });
+  state.view = keep; drawGlance(I, cm);
+  if (!document.body.classList.contains("pdfmode")) gl.style.minHeight = hmax + "px";
+}
+function drawGlance(I, cm){
+  if (state.season == null) state.season = seasonOf(cm);
+  if (state.month == null) state.month = cm;
+  $("vSeason").classList.toggle("on", state.view === "season"); $("vMonth").classList.toggle("on", state.view === "month");
+  $("vSeason").onclick = () => { state.view = "season"; drawGlance(I, cm); };
+  $("vMonth").onclick = () => { state.view = "month"; drawGlance(I, cm); };
+  const pick = $("glpick"), body = $("glbody"), cs = seasonOf(cm);
+  if (state.view === "season"){
+    pick.className = "glpick sea";
+    pick.innerHTML = SEASONS.map(([n], i) => `<button type="button" class="${i === state.season ? "on" : ""}" data-i="${i}">${n}${i === cs ? '<span class="nw">Now</span>' : ""}</button>`).join("");
+    pick.querySelectorAll("button").forEach(b => b.onclick = () => { state.season = +b.dataset.i; drawGlance(I, cm); });
+    body.className = "glbody";
+    body.innerHTML = SEASONS.map(([n, ms, sub], i) => card(n, sub, k => avgOf(I(k), ms), true, i === cs, i === state.season)).join("");
+  } else {
+    pick.className = "glpick mon";
+    pick.innerHTML = MN.map((n, i) => `<button type="button" class="${i === state.month ? "on" : ""}" data-i="${i}">${n}${i === cm ? '<span class="nw">Now</span>' : ""}</button>`).join("");
+    pick.querySelectorAll("button").forEach(b => b.onclick = () => { state.month = +b.dataset.i; drawGlance(I, cm); });
+    body.className = "glbody one";
+    body.innerHTML = card(MNL[state.month], "compared with an average month", k => I(k)[state.month], false, state.month === cm, true);
+  }
 }
 
 let S = null;
@@ -513,16 +585,9 @@ function render(){
     + `New listings run <b>${pct(li)}</b> and buyer activity <b>${pct(bi)}</b> compared with a typical month, and homes go under contract ${I("dtc")[cm] == null ? "at a typical pace" : `<b>${Math.abs(Math.round(I("dtc")[cm] * 100))}% ${I("dtc")[cm] > 0 ? "slower" : "faster"}</b>`}.`;
   $("now").style.display = $("now").innerHTML ? "" : "none";
 
-  // heat map
+  // year at a glance
   $("heatTitle").textContent = "The year at a glance · " + tname + " · " + scope;
-  let h = `<div></div>` + MN.map((m, i) => `<div class="hm${i===cm?" cur":""}">${m}</div>`).join("");
-  METRICS.forEach((m, mi) => {
-    h += `<div class="hr${mi ? "" : " first"}">${m.name}<small>${m.note}</small></div>`;
-    I(m.k).forEach((v, i) => { const [bg, fg] = heatColor(v);
-      h += `<div class="c${i===cm?" cur":""}" data-m="${MN[i]}" style="background:${bg};color:${fg}" title="${MNL[i]}: ${pct(v)} vs. a typical month">${pct(v)}</div>`; });
-  });
-  $("heat").innerHTML = h;
-  $("ramp").innerHTML = [-0.4, -0.25, -0.1, 0, 0.1, 0.25, 0.4].map(v => `<i style="background:${heatColor(v)[0]}"></i>`).join("");
+  renderGlance(I, cm);
 
   // seasonal curve
   $("curveTitle").textContent = "Seasonal pattern · " + METRICS.find(m => m.k === state.metric).name;
