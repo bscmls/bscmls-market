@@ -680,14 +680,15 @@ $("pdf").addEventListener("click", async function(){
     while (y0 < totalH - 1){
       const repeat = !first && y0 > tabTop + 2 && y0 < tabBot;
       const room = pageH - (repeat ? hH : 0);
-      let y1 = Math.min(totalH, y0 + room);
-      if (y1 < totalH){ const c = cuts.filter(v => v > y0 + 40 && v <= y1); if (c.length) y1 = c[c.length - 1]; }
+      let y1 = Math.min(totalH, y0 + room), fit = 1;
+      if (totalH - y0 <= room * 1.08){ y1 = totalH; fit = Math.min(1, room / (y1 - y0)); }   // squeeze a short last bit onto this page
+      else if (y1 < totalH){ const c = cuts.filter(v => v > y0 + 40 && v <= y1); if (c.length) y1 = c[c.length - 1]; }
       if (!first) pdf.addPage();
       let off = m;
       if (repeat){ pdf.addImage(hc.toDataURL("image/jpeg", 0.85), "JPEG", m + hLeft * sc, m, head.offsetWidth * sc, head.offsetHeight * sc); off += hH * sc; }
       const sl = document.createElement("canvas"); sl.width = cv.width; sl.height = Math.round((y1 - y0) * k);
       const g = sl.getContext("2d"); g.fillStyle = "#EEF2F7"; g.fillRect(0, 0, sl.width, sl.height); g.drawImage(cv, 0, Math.round(y0 * k), cv.width, sl.height, 0, 0, sl.width, sl.height);
-      pdf.addImage(sl.toDataURL("image/jpeg", 0.85), "JPEG", m, off, aw, (y1 - y0) * sc);
+      pdf.addImage(sl.toDataURL("image/jpeg", 0.85), "JPEG", m + aw * (1 - fit) / 2, off, aw * fit, (y1 - y0) * sc * fit);
       y0 = y1; first = false;
     }
     const [, b] = periodRange();

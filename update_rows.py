@@ -1,6 +1,6 @@
 """Pulls 36 months of closed sales + new listings (Major Area only; Minor Areas stay inside the MLS) for the 11 BSCMLS service-area counties (Montana only)
 from Cotality Trestle and writes rows.json (Market Summary), pulse.json (Market Pulse), features.json (Home Features)
-and outcomes.json (Listing Outcomes)."""
+and outcomes.json (Listing Outcomes and Pricing & Negotiation)."""
 import json, os, sys, time, datetime as dt
 from zoneinfo import ZoneInfo
 from collections import Counter
@@ -104,7 +104,8 @@ def main():
     inv = []
     ol = fetch(tok, f"{base} and (OffMarketDate ge {first} or OffMarketDate eq null)",
                "ListingKey,PropertyType,PropertySubType,CountyOrParish,MLSAreaMajor,ListPrice,ListingContractDate,OffMarketDate,"
-               "PurchaseContractDate,CloseDate,StandardStatus,MlsStatus,StatusChangeTimestamp,DaysOnMarket,ParcelNumber")
+               "PurchaseContractDate,CloseDate,StandardStatus,MlsStatus,StatusChangeTimestamp,DaysOnMarket,ParcelNumber,"
+               "OriginalListPrice,ClosePrice")
     for r in ol:
         if not r.get("ListingContractDate") or str(r["ListingContractDate"])[:10] > last.isoformat(): continue
         t = TYPE_MAP.get((r.get("PropertyType"), r.get("PropertySubType")))
@@ -191,11 +192,13 @@ def main():
             elif (today - end).days > 90:
                 relist = 0                                           # otherwise too soon to tell (-1)
         outc.append([p, COUNTIES.index(r["CountyOrParish"]), area_idx(r.get("MLSAreaMajor")), TYPES.index(t),
-                     ENDED[st], r.get("ListPrice"), dom, relist, after])
+                     ENDED[st], r.get("ListPrice"), dom, relist, after, r.get("OriginalListPrice"),
+                     r.get("ClosePrice") if st == "Closed" else None])
     # listings: [period ended (close month if sold, off-market month otherwise), county, majorArea, type,
     #            outcome (1 sold, 2 expired, 3 canceled), final list price, days on market,
     #            relisted within 90 days (1 yes, 0 no, -1 sold or too soon to tell),
-    #            what happened to the relist (1 sold, 2 still on the market, 0 ended unsold again, -1 n/a)]
+    #            what happened to the relist (1 sold, 2 still on the market, 0 ended unsold again, -1 n/a),
+    #            original list price, close price (sold only)]   (also read by the Pricing & Negotiation page)
     with open("outcomes.json", "w") as f:
         json.dump({"updated": today.isoformat(), "periods": data["periods"], "counties": COUNTIES, "areas": areas,
                    "types": TYPES, "listings": outc}, f, separators=(",", ":"))
