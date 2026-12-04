@@ -1,0 +1,529 @@
+{
+ "generated": "2026-12-04",
+ "all_buyer_fields": [
+  "BuyerAgentAOR",
+  "BuyerAgentDesignation",
+  "BuyerAgentDirectPhone",
+  "BuyerAgentEmail",
+  "BuyerAgentFax",
+  "BuyerAgentFirstName",
+  "BuyerAgentFullName",
+  "BuyerAgentHomePhone",
+  "BuyerAgentKey",
+  "BuyerAgentKeyNumeric",
+  "BuyerAgentLastName",
+  "BuyerAgentMiddleName",
+  "BuyerAgentMlsId",
+  "BuyerAgentMobilePhone",
+  "BuyerAgentNamePrefix",
+  "BuyerAgentNameSuffix",
+  "BuyerAgentNationalAssociationId",
+  "BuyerAgentOfficePhone",
+  "BuyerAgentOfficePhoneExt",
+  "BuyerAgentPager",
+  "BuyerAgentPreferredPhone",
+  "BuyerAgentPreferredPhoneExt",
+  "BuyerAgentStateLicense",
+  "BuyerAgentTollFreePhone",
+  "BuyerAgentURL",
+  "BuyerAgentVoiceMail",
+  "BuyerAgentVoiceMailExt",
+  "BuyerBrokerageCompensation",
+  "BuyerBrokerageCompensationType",
+  "BuyerFinancing",
+  "BuyerOfficeAOR",
+  "BuyerOfficeEmail",
+  "BuyerOfficeFax",
+  "BuyerOfficeKey",
+  "BuyerOfficeKeyNumeric",
+  "BuyerOfficeMlsId",
+  "BuyerOfficeName",
+  "BuyerOfficeNationalAssociationId",
+  "BuyerOfficePhone",
+  "BuyerOfficePhoneExt",
+  "BuyerOfficeURL",
+  "BuyerTeamKey",
+  "BuyerTeamKeyNumeric",
+  "BuyerTeamMlsId",
+  "BuyerTeamName",
+  "CoBuyerAgentAOR",
+  "CoBuyerAgentDesignation",
+  "CoBuyerAgentDirectPhone",
+  "CoBuyerAgentEmail",
+  "CoBuyerAgentFax",
+  "CoBuyerAgentFirstName",
+  "CoBuyerAgentFullName",
+  "CoBuyerAgentHomePhone",
+  "CoBuyerAgentKey",
+  "CoBuyerAgentKeyNumeric",
+  "CoBuyerAgentLastName",
+  "CoBuyerAgentMiddleName",
+  "CoBuyerAgentMlsId",
+  "CoBuyerAgentMobilePhone",
+  "CoBuyerAgentNamePrefix",
+  "CoBuyerAgentNameSuffix",
+  "CoBuyerAgentNationalAssociationId",
+  "CoBuyerAgentOfficePhone",
+  "CoBuyerAgentOfficePhoneExt",
+  "CoBuyerAgentPager",
+  "CoBuyerAgentPreferredPhone",
+  "CoBuyerAgentPreferredPhoneExt",
+  "CoBuyerAgentStateLicense",
+  "CoBuyerAgentTollFreePhone",
+  "CoBuyerAgentURL",
+  "CoBuyerAgentVoiceMail",
+  "CoBuyerAgentVoiceMailExt",
+  "CoBuyerOfficeAOR",
+  "CoBuyerOfficeEmail",
+  "CoBuyerOfficeFax",
+  "CoBuyerOfficeKey",
+  "CoBuyerOfficeKeyNumeric",
+  "CoBuyerOfficeMlsId",
+  "CoBuyerOfficeName",
+  "CoBuyerOfficeNationalAssociationId",
+  "CoBuyerOfficePhone",
+  "CoBuyerOfficePhoneExt",
+  "CoBuyerOfficeURL",
+  "ConcessionsBuyerBrokerFee",
+  "OriginatingSystemBuyerAgentMemberKey",
+  "OriginatingSystemBuyerOfficeKey",
+  "OriginatingSystemBuyerTeamKey",
+  "OriginatingSystemCoBuyerAgentMemberKey",
+  "OriginatingSystemCoBuyerOfficeKey"
+ ],
+ "candidates": [
+  "BuyerBrokerageCompensation",
+  "BuyerBrokerageCompensationType",
+  "BuyerFinancing",
+  "ConcessionsBuyerBrokerFee",
+  "OriginalListPrice",
+  "OriginatingSystemID",
+  "OriginatingSystemResourceRecordId",
+  "StateRegion",
+  "TeamLeadStateLicense",
+  "TeamLeadStateLicenseState",
+  "TeamStateOrProvince"
+ ],
+ "profile": {
+  "BuyerBrokerageCompensation": {
+   "rows": 11388,
+   "fill_pct": 0.0,
+   "filled_by_close_year": {},
+   "values": []
+  },
+  "BuyerBrokerageCompensationType": {
+   "rows": 11388,
+   "fill_pct": 0.0,
+   "filled_by_close_year": {},
+   "values": []
+  },
+  "BuyerFinancing": {
+   "rows": 11388,
+   "fill_pct": 100.0,
+   "filled_by_close_year": {
+    "2023": 2805,
+    "2024": 2844,
+    "2025": 2902,
+    "2026": 2837
+   },
+   "values": [
+    [
+     "Conventional",
+     5968
+    ],
+    [
+     "Cash",
+     3511
+    ],
+    [
+     "Fha",
+     774
+    ],
+    [
+     "Va",
+     550
+    ],
+    [
+     "Exchange1031",
+     266
+    ],
+    [
+     "Other",
+     146
+    ],
+    [
+     "Usda",
+     68
+    ],
+    [
+     "Contract",
+     59
+    ],
+    [
+     "TrustConveyance",
+     35
+    ],
+    [
+     "Assumed",
+     11
+    ]
+   ]
+  },
+  "ConcessionsBuyerBrokerFee": {
+   "rows": 11388,
+   "fill_pct": 0.0,
+   "filled_by_close_year": {},
+   "values": []
+  },
+  "OriginalListPrice": {
+   "rows": 11388,
+   "fill_pct": 100.0,
+   "filled_by_close_year": {
+    "2023": 2805,
+    "2024": 2842,
+    "2025": 2901,
+    "2026": 2837
+   },
+   "values": [
+    [
+     "399000.0",
+     108
+    ],
+    [
+     "425000.0",
+     106
+    ],
+    [
+     "525000.0",
+     106
+    ],
+    [
+     "599000.0",
+     101
+    ],
+    [
+     "699000.0",
+     97
+    ],
+    [
+     "499000.0",
+     92
+    ],
+    [
+     "625000.0",
+     88
+    ],
+    [
+     "550000.0",
+     88
+    ],
+    [
+     "575000.0",
+     86
+    ],
+    [
+     "475000.0",
+     82
+    ],
+    [
+     "350000.0",
+     81
+    ],
+    [
+     "450000.0",
+     78
+    ],
+    [
+     "375000.0",
+     78
+    ],
+    [
+     "725000.0",
+     78
+    ],
+    [
+     "995000.0",
+     74
+    ],
+    [
+     "650000.0",
+     74
+    ],
+    [
+     "799000.0",
+     74
+    ],
+    [
+     "675000.0",
+     72
+    ],
+    [
+     "299000.0",
+     67
+    ],
+    [
+     "1100000.0",
+     67
+    ],
+    [
+     "899000.0",
+     65
+    ],
+    [
+     "275000.0",
+     64
+    ],
+    [
+     "325000.0",
+     63
+    ],
+    [
+     "649000.0",
+     63
+    ],
+    [
+     "485000.0",
+     62
+    ],
+    [
+     "495000.0",
+     61
+    ],
+    [
+     "775000.0",
+     61
+    ],
+    [
+     "695000.0",
+     60
+    ],
+    [
+     "749000.0",
+     59
+    ],
+    [
+     "850000.0",
+     58
+    ],
+    [
+     "750000.0",
+     58
+    ],
+    [
+     "615000.0",
+     57
+    ],
+    [
+     "250000.0",
+     55
+    ],
+    [
+     "1150000.0",
+     54
+    ],
+    [
+     "1200000.0",
+     54
+    ],
+    [
+     "875000.0",
+     53
+    ],
+    [
+     "1250000.0",
+     52
+    ],
+    [
+     "549000.0",
+     52
+    ],
+    [
+     "385000.0",
+     51
+    ],
+    [
+     "449000.0",
+     51
+    ],
+    [
+     "825000.0",
+     51
+    ],
+    [
+     "465000.0",
+     50
+    ],
+    [
+     "515000.0",
+     48
+    ],
+    [
+     "415000.0",
+     48
+    ],
+    [
+     "595000.0",
+     48
+    ],
+    [
+     "950000.0",
+     46
+    ],
+    [
+     "599900.0",
+     45
+    ],
+    [
+     "925000.0",
+     44
+    ],
+    [
+     "535000.0",
+     44
+    ],
+    [
+     "265000.0",
+     42
+    ],
+    [
+     "849000.0",
+     42
+    ],
+    [
+     "795000.0",
+     42
+    ],
+    [
+     "225000.0",
+     41
+    ],
+    [
+     "315000.0",
+     41
+    ],
+    [
+     "1350000.0",
+     41
+    ],
+    [
+     "639000.0",
+     40
+    ],
+    [
+     "1050000.0",
+     39
+    ],
+    [
+     "565000.0",
+     39
+    ],
+    [
+     "579000.0",
+     39
+    ],
+    [
+     "500000.0",
+     37
+    ],
+    [
+     "1495000.0",
+     37
+    ],
+    [
+     "365000.0",
+     37
+    ],
+    [
+     "545000.0",
+     37
+    ],
+    [
+     "499900.0",
+     37
+    ],
+    [
+     "629000.0",
+     36
+    ],
+    [
+     "400000.0",
+     36
+    ],
+    [
+     "439000.0",
+     36
+    ],
+    [
+     "295000.0",
+     36
+    ],
+    [
+     "635000.0",
+     36
+    ],
+    [
+     "685000.0",
+     35
+    ],
+    [
+     "339000.0",
+     35
+    ],
+    [
+     "395000.0",
+     35
+    ],
+    [
+     "1395000.0",
+     35
+    ],
+    [
+     "320000.0",
+     34
+    ],
+    [
+     "765000.0",
+     34
+    ],
+    [
+     "975000.0",
+     34
+    ],
+    [
+     "435000.0",
+     33
+    ],
+    [
+     "349000.0",
+     33
+    ],
+    [
+     "539000.0",
+     33
+    ],
+    [
+     "420000.0",
+     32
+    ]
+   ]
+  },
+  "OriginatingSystemID": {
+   "rows": 11388,
+   "fill_pct": 0.0,
+   "filled_by_close_year": {},
+   "values": []
+  },
+  "StateRegion": {
+   "rows": 11388,
+   "fill_pct": 0.0,
+   "filled_by_close_year": {},
+   "values": []
+  }
+ },
+ "errors": {
+  "OriginatingSystemResourceRecordId": "400 {\"error\":{\"code\":\"\",\"message\":\"The query specified in the URI is not valid. Could not find a property named 'OriginatingSystemResourceRecordId' on type 'Cotality.DataStandard.RESO.DD.Property'.\",\"deta",
+  "TeamLeadStateLicense": "400 {\"error\":{\"code\":\"\",\"message\":\"The query specified in the URI is not valid. Could not find a property named 'TeamLeadStateLicense' on type 'Cotality.DataStandard.RESO.DD.Property'.\",\"details\":[],\"inne",
+  "TeamLeadStateLicenseState": "400 {\"error\":{\"code\":\"\",\"message\":\"The query specified in the URI is not valid. Could not find a property named 'TeamLeadStateLicenseState' on type 'Cotality.DataStandard.RESO.DD.Property'.\",\"details\":[],",
+  "TeamStateOrProvince": "400 {\"error\":{\"code\":\"\",\"message\":\"The query specified in the URI is not valid. Could not find a property named 'TeamStateOrProvince' on type 'Cotality.DataStandard.RESO.DD.Property'.\",\"details\":[],\"inner"
+ }
+}
