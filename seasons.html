@@ -212,6 +212,7 @@
     .chartcard .pills{display:none} .msel{display:block}
     .pchart{height:200px}
   }
+  .hintro p{margin:0 0 14px;font-size:14px;line-height:1.6}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -243,17 +244,13 @@
 
   <h3 class="sec" id="heatTitle">The year at a glance</h3>
   <div class="card2">
+    <div class="how howsec hintro"><p>Each square compares a calendar month with a <b>typical month</b> for the same year, so long-term price growth or a busy year doesn't skew the picture. For example, <b>+25%</b> buyer activity in May means about a quarter more homes go under contract in May than in an average month. The figures are averaged over the past three years of BSCMLS data.</p></div>
     <div class="hkey">
       <div class="rampbox"><span class="ramp" id="ramp"></span>
         <span class="rl"><span>◀ Below typical</span><span>Typical</span><span>Above typical ▶</span></span></div>
-      <span class="hnote">Each number compares that month with a typical month: <b>+29%</b> means 29% more than usual. <b>Gold</b> = higher than a typical month. <b>Blue</b> = lower. Darker = a bigger difference. The colors work the same way in every row, so for <b>days to accepted offer</b>, gold means homes took longer to get an offer and blue means they went faster. The outlined column is the current month.</span>
+      <span class="hnote"><b>Gold</b> = higher than a typical month. <b>Blue</b> = lower. Darker = a bigger difference. The colors work the same way in every row, so for <b>days to accepted offer</b>, gold means homes took longer to get an offer and blue means they went faster. The outlined column is the current month.</span>
     </div>
     <div class="heat" id="heat"></div>
-  </div>
-
-  <h3 class="sec howsec">How to read Market Seasons</h3>
-  <div class="card2 how howsec">
-    <p>Each square compares a calendar month with a <b>typical month</b> for the same year, so long-term price growth or a busy year doesn't skew the picture. For example, <b>+25%</b> buyer activity in May means about a quarter more homes go under contract in May than in an average month. The figures are averaged over the past three years of BSCMLS data.</p>
   </div>
 
   <h3 class="sec" id="curveTitle">Seasonal pattern</h3>
