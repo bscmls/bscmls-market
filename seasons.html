@@ -200,7 +200,8 @@
   @media (max-width:620px){
     .filters.f3{grid-template-columns:1fr 1fr}
     .heat{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
-    .heat .hr{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline;padding:8px 0 2px}
+    .heat .hr{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:2px 8px;align-items:baseline;padding:14px 0 6px;margin-top:12px;border-top:1px solid var(--line)}
+    .heat .hr.first{margin-top:0;border-top:0;padding-top:2px}
     .heat .hm{display:none}
     .heat .c{min-height:44px;flex-direction:column;font-size:12px}
     .heat .c::before{content:attr(data-m);font-size:10px;font-weight:600;opacity:.75}
@@ -304,7 +305,7 @@ function typesLabel(types){
 const minorName = i => R.areas[i] || "";
 const plabel = i => { const [y,m] = R.periods[i].split("-"); return MNL[+m-1] + " " + y; };
 const usDate = iso => { const p = iso.split("-"); return p[1] + "/" + p[2] + "/" + p[0]; };
-const pct = v => v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v * 100)) + "%";
+const pct = v => { if (v == null) return "—"; const r = Math.round(v * 100); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r) + "%"; };
 function median(a){ if (!a.length) return null; a = a.slice().sort((x,y)=>x-y); const m = a.length>>1; return a.length%2 ? a[m] : (a[m-1]+a[m])/2; }
 
 /* monthly values for the current filters */
@@ -510,8 +511,8 @@ function render(){
   // heat map
   $("heatTitle").textContent = "The year at a glance · " + tname + " · " + scope;
   let h = `<div></div>` + MN.map((m, i) => `<div class="hm${i===cm?" cur":""}">${m}</div>`).join("");
-  METRICS.forEach(m => {
-    h += `<div class="hr">${m.name}<small>${m.note}</small></div>`;
+  METRICS.forEach((m, mi) => {
+    h += `<div class="hr${mi ? "" : " first"}">${m.name}<small>${m.note}</small></div>`;
     I(m.k).forEach((v, i) => { const [bg, fg] = heatColor(v, m.lowerBetter);
       h += `<div class="c${i===cm?" cur":""}" data-m="${MN[i]}" style="background:${bg};color:${fg}" title="${MNL[i]}: ${pct(v)} vs. a typical month">${pct(v)}</div>`; });
   });
