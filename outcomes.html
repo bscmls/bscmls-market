@@ -242,6 +242,7 @@
   @media (max-width:620px){ .sortby{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%} .sorthint{display:none}
     .sortby .sh{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink)}
     .sortby .sh.on{background:var(--navy);border-color:var(--navy);color:#fff} }
+  .hlegend{grid-column:1/-1;color:#fff;opacity:.85;text-align:left;margin:2px 0 0} .hlegend b{color:var(--gold)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -276,6 +277,7 @@
         <div class="onote" id="onote"></div>
       </div>
       <div class="tiles" id="tiles"></div>
+      <div class="legend hlegend" id="legend"></div>
     </div>
   </div>
 </header>
@@ -285,7 +287,6 @@
 
   <h3 class="sec" id="trendTitle">Sell-through rate over 3 years</h3>
   <div class="card2"><div class="pchart" id="pchart"><svg id="chart"></svg><div class="tip" id="tip"></div></div><div class="ckey" id="ckey"></div></div>
-  <div class="legend" id="legend" style="margin:8px 0 0;text-align:left"></div>
 
   <h3 class="sec howsec">What these numbers mean</h3>
   <div class="card2 howsec defs">
