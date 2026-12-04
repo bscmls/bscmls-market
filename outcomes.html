@@ -282,10 +282,10 @@
 
 <main>
   <div class="sample" id="sample" hidden>SAMPLE DATA — NOT REAL NUMBERS</div>
-  <div class="legend" id="legend"></div>
 
   <h3 class="sec" id="trendTitle">Sell-through rate over 3 years</h3>
   <div class="card2"><div class="pchart" id="pchart"><svg id="chart"></svg><div class="tip" id="tip"></div></div><div class="ckey" id="ckey"></div></div>
+  <div class="legend" id="legend" style="margin:8px 0 0;text-align:left"></div>
 
   <h3 class="sec howsec">What these numbers mean</h3>
   <div class="card2 howsec defs">
@@ -538,7 +538,9 @@ function render(){
     + tile("Canceled", pct(t.cp), tp && tp.n ? ptsBadge(t.cp, tp.cp, tag) : "", fmtN(t.c) + " listings were ended early by the seller")
     + tile("Came back within 90 days", pct(rl.rate), rlp && rlp.known ? ptsBadge(rl.rate, rlp.rate, tag) : "",
            rl.known ? fmtN(rl.back) + " of " + fmtN(rl.known) + " expired or canceled listings were listed again" : "Not enough time has passed to tell");
-  $("legend").innerHTML = `<span><b>pts</b> = percentage points, the change from the same stretch ${state.time.startsWith("T") ? "a year earlier" : "of the year before"}</span>`;
+  $("legend").innerHTML = (state.time.startsWith("T") ? `<span><b>YoY</b> = year over year, the change from the same 12 months a year earlier</span>`
+      : `<span><b>vs ${+state.time.slice(2) - 1}</b> = the change from the same months of ${+state.time.slice(2) - 1}</span>`)
+    + `<i> · </i><span><b>pts</b> = percentage points, the difference between two percentages (40% to 43% is +3 pts)</span>`;
 
   // trend
   $("trendTitle").textContent = "Sell-through rate over 3 years · " + tname + " · " + scope;

@@ -310,7 +310,6 @@
 
 <main>
   <div class="sample" id="sample" hidden>SAMPLE DATA — NOT REAL NUMBERS</div>
-  <div class="legend" id="legend"></div>
 
   <h3 class="sec" id="trendTitle">3-year trend</h3>
   <div class="card2 chartcard">
@@ -318,6 +317,7 @@
     <div class="msel"><label for="metricSel">Show</label><select id="metricSel"></select></div>
     <div class="pchart" id="pchart"><svg id="chart"></svg><div class="tip" id="tip"></div></div>
     <div class="ckey" id="ckey"></div>
+  <div class="legend" id="legend" style="margin:8px 0 0;text-align:left"></div>
   </div>
 
   <h3 class="sec howsec">What these numbers mean</h3>
@@ -580,7 +580,9 @@ function render(){
       tile("Sale vs. original price", sgn(s.orig), ok ? ptsBadge(s.orig, sp.orig, tag, true) : "", "Typical sale compared with the price the listing started at")
     + tile("Listings with a price cut", pct(s.cut), ok ? ptsBadge(s.cut, sp.cut, tag) : "", s.nEnd ? fmtN(s.nCut) + " of " + fmtN(s.nEnd) + " listings that closed, expired or were canceled" : "No listings")
     + tile("Typical price cut", s.cutSize == null ? "—" : (s.cutSize * 100).toFixed(1) + "%", ok ? ptsBadge(s.cutSize, sp.cutSize, tag, true) : "", "From the original price to the final list price");
-  $("legend").innerHTML = `<span><b>pts</b> = percentage points, the change from the same stretch ${state.time.startsWith("T") ? "a year earlier" : "of the year before"}</span>`;
+  $("legend").innerHTML = (state.time.startsWith("T") ? `<span><b>YoY</b> = year over year, the change from the same 12 months a year earlier</span>`
+      : `<span><b>vs ${+state.time.slice(2) - 1}</b> = the change from the same months of ${+state.time.slice(2) - 1}</span>`)
+    + `<i> · </i><span><b>pts</b> = percentage points, the difference between two percentages (40% to 43% is +3 pts)</span>`;
 
   // trend
   $("trendTitle").textContent = "3-year trend · " + tname + " · " + scope;
