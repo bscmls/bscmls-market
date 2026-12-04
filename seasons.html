@@ -620,7 +620,7 @@ function drawChart(){
   o += `<line id="hl" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#1B2C4A" stroke-dasharray="3 4" opacity="0"/>`;
   svg.innerHTML = o;
   $("ckey").innerHTML = `<span><i style="background:#1B2C4A"></i>3-year average</span><span><i style="background:#9DB4CC;height:8px;width:8px;border-radius:50%"></i>Individual years</span>`
-    + `<span>${M.lowerBetter ? "Above the line = slower than typical; below = faster" : "Above the line = more than typical"}</span>`;
+    + `<span>${M.lowerBetter ? "Above the line = slower than typical; below = faster" : "Above the line = higher than typical; below = lower"}</span>`;
   const tip = $("tip");
   const move = ev => {
     const r = wrap.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
