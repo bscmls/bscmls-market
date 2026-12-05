@@ -72,8 +72,9 @@ L.control.zoom({ position: "bottomright" }).addTo(map);
 L.control.layers({ "Streets": streets, "Aerial": aerial }, null, { position: "bottomright", collapsed: true }).addTo(map);
 
 let layer, data, marker, selected;
-const style = f => ({ color: MAJ_COL[f.properties.major] || "#1B2C4A", weight: 1.6, opacity: .9, fillColor: MAJ_COL[f.properties.major] || "#1B2C4A", fillOpacity: .12 });
-const selStyle = { weight: 3.5, color: "#E2AE4C", fillColor: "#E2AE4C", fillOpacity: .22, opacity: 1 };
+const PAL = ["#4A7FB5","#E2AE4C","#5E9C6B","#C7683E","#8A6BB0","#3E9AA6","#C25B7A","#9AA346"];
+const style = f => ({ color: "#fff", weight: 1.5, opacity: 1, fillColor: PAL[f.properties.c % PAL.length], fillOpacity: (window.__z || 0) >= 13 ? .28 : .42 });
+const selStyle = { weight: 4, color: "#1B2C4A", fillOpacity: .6, opacity: 1 };
 
 /* point-in-polygon (ray casting) on GeoJSON rings */
 function inRing(x, y, r){ let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const [xi, yi] = r[i], [xj, yj] = r[j];
@@ -140,6 +141,7 @@ fetch("areas.json").then(r => r.json()).then(gj => {
   } }).addTo(map);
   layer.on("click", e => { L.DomEvent.stopPropagation(e); show(e.latlng.lat, e.latlng.lng, ""); });
   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+  map.on("zoomend", () => { const z = map.getZoom(), was = window.__z; window.__z = z; if ((was >= 13) !== (z >= 13)) layer.eachLayer(l => { if (l !== selected) layer.resetStyle(l); }); });
 });
 })();
 </script>
