@@ -420,17 +420,24 @@ const printedLine = () => { const t = new Date(), pad = n => String(n).padStart(
 /* PDF: one letter page, 0.5" margins, logo top right */
 $("pdf").addEventListener("click", async function(){
   const btn = this, label = btn.innerHTML; btn.disabled = true; btn.textContent = "Creating PDF…";
-  const PW = 1100, prevW = document.body.style.width;
-  document.body.style.width = PW + "px"; document.body.classList.add("pdfmode"); render();
+  const prevW = document.body.style.width;
+  document.body.classList.add("pdfmode"); render();
   $("src").insertAdjacentHTML("afterend", `<div id="printedTmp" style="text-align:center;font-size:12px;color:#5F6E84;margin-top:6px">${printedLine()}</div>`);
   const logo = document.createElement("img"); logo.src = LOGO; logo.id = "logoTmp";
   logo.style.cssText = "height:84px;width:auto;align-self:flex-start;margin-left:auto"; document.querySelector(".top").appendChild(logo);
   await new Promise(res => logo.complete ? res() : (logo.onload = res));
   try {
     const rep = $("report");
-    const cv = await html2canvas(rep, { scale: 2, windowWidth: PW, width: PW, backgroundColor: "#EEF2F7" });
     const pdf = new window.jspdf.jsPDF({ unit:"pt", format:"letter", orientation:"portrait", compress:true });
     const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 36, aw = pw - 2*m, ah = ph - 2*m;
+    /* pick the layout width whose height best fills the page (0.5" margins all around) */
+    let PW = 1100;
+    for (let w = 1100; w >= 760; w -= 10){
+      document.body.style.width = w + "px";
+      if (rep.offsetHeight / w <= ah / aw) PW = w; else break;
+    }
+    document.body.style.width = PW + "px";
+    const cv = await html2canvas(rep, { scale: 2, windowWidth: PW, width: PW, backgroundColor: "#EEF2F7" });
     const k = cv.width / PW, sc = aw / PW, pageH = ah / sc, totalH = cv.height / k;
     const fit = Math.min(1, pageH / totalH);          // always one page: shrink to fit if needed
     pdf.addImage(cv.toDataURL("image/jpeg", 0.85), "JPEG", m + aw * (1 - fit) / 2, m, aw * fit, totalH * sc * fit);
