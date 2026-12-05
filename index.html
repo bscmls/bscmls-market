@@ -774,7 +774,7 @@ fetch("rows.json?v=" + Date.now()).then(r => r.json()).then(d => {
 })();
 </script>
 <script>
-/* Shows "Last updated on MM/DD/YYYY" in the top-right corner of the hero, copied from the footer line. */
+/* Shows "Data through MM/DD/YYYY" (the day before the last nightly update) in the top-right corner of the hero. */
 (function () {
   var st = document.createElement("style");
   st.textContent = ".hero-inner{position:relative}.upd-top{position:absolute;top:8px;right:24px;font-size:12px;font-weight:500;color:#fff;opacity:.75;letter-spacing:.02em}" +
@@ -785,7 +785,8 @@ fetch("rows.json?v=" + Date.now()).then(r => r.json()).then(d => {
     var m = src && src.textContent.match(/Last updated on (\d{2}\/\d{2}\/\d{4})/);
     if (m && hi) {
       var el = document.querySelector(".upd-top") || hi.appendChild(document.createElement("div"));
-      el.className = "upd-top"; el.textContent = "Last updated on " + m[1];
+      var p = m[1].split("/"), d = new Date(+p[2], +p[0] - 1, +p[1] - 1), z = function (n) { return String(n).padStart(2, "0"); };
+      el.className = "upd-top"; el.textContent = "Data through " + z(d.getMonth() + 1) + "/" + z(d.getDate()) + "/" + d.getFullYear();
       clearInterval(t);
     } else if (++tries > 100) clearInterval(t);
   }, 100);
