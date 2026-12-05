@@ -685,5 +685,43 @@ Promise.all([fetch("rows.json?v=" + Date.now()).then(r => r.json()), fetch("puls
 }).catch(() => { $("picks").textContent = "Market data is temporarily unavailable."; });
 }
 </script>
+<script>
+/* Tells the bscmls.com page how tall this report is, so its iFrame fits the content on any screen.
+   The listener on bscmls.com (installed by Solid Earth) only accepts this from bscmls.github.io. */
+(function () {
+  if (window.parent === window) return;
+  var last = 0, t = null;
+  function send() {
+    if (document.body.classList.contains("pdfmode")) return;
+    var h = Math.ceil(document.body.getBoundingClientRect().height) + 4;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    window.parent.postMessage({ type: "bscmls-height", height: h }, "*");
+  }
+  function soon() { clearTimeout(t); t = setTimeout(send, 80); }
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(document.body);
+  window.addEventListener("load", send);
+  window.addEventListener("resize", soon);
+  setInterval(send, 2000);
+})();
+</script>
+<script>
+/* Shows "Last updated on MM/DD/YYYY" in the top-right corner of the hero, copied from the footer line. */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = ".hero-inner{position:relative}.upd-top{position:absolute;top:8px;right:24px;font-size:12px;font-weight:500;color:#fff;opacity:.75;letter-spacing:.02em}" +
+    ".pdfmode .upd-top{display:none}@media (max-width:620px){.upd-top{top:3px;right:16px;font-size:11px}}";
+  document.head.appendChild(st);
+  var tries = 0, t = setInterval(function () {
+    var src = document.getElementById("src"), hi = document.querySelector(".hero-inner");
+    var m = src && src.textContent.match(/Last updated on (\d{2}\/\d{2}\/\d{4})/);
+    if (m && hi) {
+      var el = document.querySelector(".upd-top") || hi.appendChild(document.createElement("div"));
+      el.className = "upd-top"; el.textContent = "Last updated on " + m[1];
+      clearInterval(t);
+    } else if (++tries > 100) clearInterval(t);
+  }, 100);
+})();
+</script>
 </body>
 </html>
