@@ -168,7 +168,7 @@
 
   /* ---------- Tour Schedule ---------- */
   :root{ --north:#1B2C4A; --south:#9DB4CC; --west:#E2AE4C; --any:#EEF2F7; --none:#F6DCD8; }
-  @media (min-width:981px){ .hero .filters{max-width:420px;grid-template-columns:repeat(2,minmax(150px,1fr))} }
+  @media (min-width:981px){ .hero .filters{max-width:240px;grid-template-columns:minmax(180px,1fr)} }
   .nexts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px 0 24px}
   main{padding-top:16px !important}
   .nx{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
@@ -202,13 +202,13 @@
   .tr.next{background:#FBF3E2;border-radius:8px;margin:2px -8px;padding:6px 8px;border-top-color:transparent;box-shadow:inset 0 0 0 1.5px #E2AE4C}
   .tr.next .td::after{content:"Next";font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--navy);border-radius:4px;padding:1px 5px;margin-left:6px}
   .mc.empty{opacity:.55}
-  .pasttog{display:none;width:100%;margin:0 0 12px;background:#fff;border:1px dashed #9DB4CC;border-radius:10px;padding:12px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer}
+  .brk{margin:20px 0 0;background:#FBF3E2;color:var(--navy);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.5} .brk b{color:#7A5410}
   .how{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   .how h4{margin:0 0 4px;font-size:14px;color:var(--navy)} .how h4 span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:6px}
   .how p,.how ol{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink)} .how ol{padding-left:18px}
   .notice{font-size:13.5px;color:var(--muted);margin:0 0 6px}
   .pdfmode .how,.pdfmode .howhead,.pdfmode .akey button{cursor:default} .pdfmode .nexts{display:none} .pdfmode .tr.past{opacity:1} .pdfmode .tr.next{background:none;box-shadow:none;margin:0;padding:6px 0} .pdfmode .tr.next .td::after{display:none}
-  .pdfmode #crit{display:none}
+  .pdfmode #crit{display:none} .pdfmode .top{flex-wrap:nowrap} .pdfmode .top>div:first-child{min-width:0}
   .pdfmode .hero-inner{padding-bottom:22px} .pdfmode main{padding-top:14px}
   .pdfmode .loc{margin:16px 0 8px} .pdfmode #bozHead{margin-top:0} .pdfmode .loc h2{font-size:19px}
   .pdfmode .akey{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px} .pdfmode .ak{padding:6px 10px;gap:3px}
@@ -218,7 +218,7 @@
   .pdfmode .chip.nt{font-size:10px;padding:2px 6px} .pdfmode .tr .td small{display:none}
   .pdfmode .how{padding:12px 16px;gap:14px} .pdfmode .how p,.pdfmode .how ol{font-size:12px} .pdfmode .how h4{font-size:13px}
   @media (max-width:980px){ .akey{grid-template-columns:repeat(2,minmax(0,1fr))} .months{grid-template-columns:repeat(2,minmax(0,1fr))} .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media (max-width:620px){ .pasttog:not([hidden]){display:block} body:not(.showpast) .mc.pastm{display:none} .nexts{grid-template-columns:1fr} .nx .nd{font-size:24px} .months{grid-template-columns:1fr} .how{grid-template-columns:1fr} .loc h2{font-size:19px} }
+  @media (max-width:620px){ .nexts{grid-template-columns:1fr} .nx .nd{font-size:24px} .months{grid-template-columns:1fr} .how{grid-template-columns:1fr} .loc h2{font-size:19px} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -230,27 +230,25 @@
     <div class="top">
       <div>
         <div class="kicker">MLS Tours</div>
-        <div class="period" id="title">Tour Schedule</div>
-        <div class="sub">Open to SMR and BSCMLS members only · Dates are subject to change</div>
+        <div class="period">Upcoming Tours</div>
+        <div class="sub"><span id="range"></span> · Open to SMR and BSCMLS members only · Dates are subject to change</div>
       </div>
       <div class="filters">
-        <div class="f"><label for="fYear">Year</label><select id="fYear"></select></div>
         <div class="f"><label for="fArea">Show</label><select id="fArea">
           <option value="all">All tours</option><option value="north">North Bozeman</option><option value="south">South Bozeman</option><option value="west">West Valley</option><option value="bigsky">Big Sky</option></select></div>
       </div>
       <button class="pdf" id="pdf">⤓ PDF</button>
     </div>
+    <div id="brk"></div>
     <div class="nexts" id="nexts"></div>
   </div>
 </header>
 <main>
-  <div class="loc" id="bozHead"><h2>Bozeman, Belgrade, Manhattan &amp; Three Forks</h2><span class="lm"><b>Every Thursday at 8:30 am</b> · SMR &amp; MLS Building, 4020 Valley Commons Drive</span></div>
+  <div class="loc" id="bozHead"><h2>Gallatin Valley <small style="font-size:14px;font-weight:500;color:var(--muted)">Bozeman, Belgrade, Manhattan &amp; Three Forks</small></h2><span class="lm"><b>Every Thursday at 8:30 am</b> · SMR &amp; MLS Building, 4020 Valley Commons Drive</span></div>
   <div class="akey" id="akey"></div>
-  <button type="button" class="pasttog" hidden></button>
   <div class="months" id="boz"></div>
 
   <div class="loc" id="bsHead"><h2>Big Sky</h2><span class="lm"><b>Every other Thursday at 9:00 am</b> · Marketplace Building, 2nd floor, 33 Lone Peak Drive</span></div>
-  <button type="button" class="pasttog" hidden></button>
   <div class="months" id="bs"></div>
 
   <div class="loc howhead"><h2>Hosting a Big Sky tour?</h2><span class="lm">How hosting offices print tour sheets</span></div>
@@ -358,15 +356,14 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC3CAYAAAAM22Qm
 const TOURS = {"2026":{"bozeman":[["2026-01-01","none","Holiday break"],["2026-01-08","any"],["2026-01-15","any"],["2026-01-22","any"],["2026-01-29","any"],["2026-02-05","any"],["2026-02-12","any"],["2026-02-19","any"],["2026-02-26","any"],["2026-03-05","any"],["2026-03-12","any"],["2026-03-19","north"],["2026-03-26","south"],["2026-04-02","west"],["2026-04-09","north"],["2026-04-16","south"],["2026-04-23","west"],["2026-04-30","north"],["2026-05-07","south"],["2026-05-14","none","SMR Foundation event"],["2026-05-21","west"],["2026-05-28","north"],["2026-06-04","south"],["2026-06-11","west"],["2026-06-18","north"],["2026-06-25","south"],["2026-07-02","none","Holiday break"],["2026-07-09","west"],["2026-07-16","north"],["2026-07-23","south"],["2026-07-30","west"],["2026-08-06","north"],["2026-08-13","none","SMR Foundation golf tournament"],["2026-08-20","south"],["2026-08-27","west"],["2026-09-03","north"],["2026-09-10","south"],["2026-09-17","west"],["2026-09-24","north"],["2026-10-01","south"],["2026-10-08","west"],["2026-10-15","north"],["2026-10-22","south"],["2026-10-29","west"],["2026-11-05","north"],["2026-11-12","south"],["2026-11-19","west"],["2026-11-26","none","Holiday break"],["2026-12-03","any"],["2026-12-10","any"],["2026-12-17","none","Holiday break"],["2026-12-24","none","Holiday break"]],"bigsky":[["2026-01-15","ERA Landmark"],["2026-01-29","Christie's Pure West"],["2026-02-12","Engel & Volkers"],["2026-02-26","Big Sky Properties"],["2026-03-12","Big Sky Sotheby's Intl Realty"],["2026-03-26","The Big Sky Real Estate Co"],["2026-04-09","Outlaw Realty"],["2026-04-23","Berkshire Hathaway"],["2026-05-07","Aperture Global Real Estate"],["2026-05-21","ERA Landmark"],["2026-06-04","Christie's Pure West"],["2026-06-18","Engel & Volkers"],["2026-07-02","Big Sky Properties"],["2026-07-16","Big Sky Sotheby's Intl Realty"],["2026-07-30","The Big Sky Real Estate Co"],["2026-08-13","Outlaw Realty"],["2026-08-27","Berkshire Hathaway"],["2026-09-10","Aperture Global Real Estate"],["2026-09-24","ERA Landmark"],["2026-10-08","Christie's Pure West"],["2026-10-22","Engel & Volkers"],["2026-11-05","Big Sky Properties"],["2026-11-19","Big Sky Sotheby's Intl Realty"],["2026-12-03","The Big Sky Real Estate Co"],["2026-12-17","Outlaw Realty"]]},"2027":{"bozeman":[["2027-01-07","any"],["2027-01-14","any"],["2027-01-21","any"],["2027-01-28","any"],["2027-02-04","any"],["2027-02-11","any"],["2027-02-18","any"],["2027-02-25","any"],["2027-03-04","north"],["2027-03-11","south"],["2027-03-18","west"],["2027-03-25","north"],["2027-04-01","south"],["2027-04-08","west"],["2027-04-15","north"],["2027-04-22","south"],["2027-04-29","west"],["2027-05-06","north"],["2027-05-13","south"],["2027-05-20","none","SMR Foundation shooting clay event"],["2027-05-27","west"],["2027-06-03","north"],["2027-06-10","south"],["2027-06-17","west"],["2027-06-24","north"],["2027-07-01","south"],["2027-07-08","west"],["2027-07-15","north"],["2027-07-22","south"],["2027-07-29","west"],["2027-08-05","north"],["2027-08-12","south"],["2027-08-19","none","SMR Foundation golf tournament"],["2027-08-26","west"],["2027-09-02","north"],["2027-09-09","south"],["2027-09-16","west"],["2027-09-23","north"],["2027-09-30","south"],["2027-10-07","west"],["2027-10-14","north"],["2027-10-21","south"],["2027-10-28","west"],["2027-11-04","north"],["2027-11-11","south"],["2027-11-18","west"],["2027-11-25","none","Holiday break"],["2027-12-02","any"],["2027-12-09","any"],["2027-12-16","any"],["2027-12-23","none","Holiday break"],["2027-12-30","none","Holiday break"]],"bigsky":[["2027-01-14","ERA Landmark"],["2027-01-28","Christie's Pure West"],["2027-02-11","Engel & Volkers"],["2027-02-25","Big Sky Sotheby's Intl Realty"],["2027-03-11","The Big Sky Real Estate Co"],["2027-03-25","Outlaw Realty"],["2027-04-08","Berkshire Hathaway"],["2027-04-22","Aperture Global Real Estate"],["2027-05-06","ERA Landmark"],["2027-05-20","Christie's Pure West"],["2027-06-03","Engel & Volkers"],["2027-06-17","Big Sky Sotheby's Intl Realty"],["2027-07-01","The Big Sky Real Estate Co"],["2027-07-15","Outlaw Realty"],["2027-07-29","Berkshire Hathaway"],["2027-08-12","Aperture Global Real Estate"],["2027-08-26","ERA Landmark"],["2027-09-09","Christie's Pure West"],["2027-09-23","Engel & Volkers"],["2027-10-07","Big Sky Sotheby's Intl Realty"],["2027-10-21","The Big Sky Real Estate Co"],["2027-11-04","Outlaw Realty"],["2027-11-18","Berkshire Hathaway"],["2027-12-02","Aperture Global Real Estate"],["2027-12-16","ERA Landmark"]]}};
 const AREAS = { north:["North Bozeman","Areas 1NW, 1NE, 2NW, 2B, 2N, 3S"], south:["South Bozeman","Areas 1SM, 1SK, 2FC, 2SW, 2SE, 2T, 2G, 5CN"],
   west:["West Valley","Areas 3, 4M, 4T · Belgrade, Manhattan & Three Forks"], any:["No Rotation","Any area in North Bozeman, South Bozeman or West Valley"] };
-const SWITCH = "12-18";        // from this date (Mountain time) the next year's schedule shows by default
+const BREAK = "12-18";         // from this date (Mountain time) until the first January tour, a holiday-break notice shows
 const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const $ = id => document.getElementById(id);
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
 const years = Object.keys(TOURS).sort();
 const ty = today.slice(0, 4);
-let year = today.slice(5) >= SWITCH && TOURS[String(+ty + 1)] ? String(+ty + 1) : (TOURS[ty] ? ty : years[years.length - 1]);
-let area = "all", showPast = false;
+let area = "all";
 const dt = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
 const fmtDay = iso => { const d = dt(iso); return `${DOW[d.getDay()]}, ${MN[d.getMonth()].slice(0,3)} ${d.getDate()}`; };
 const daysTo = iso => Math.round((dt(iso) - dt(today)) / 864e5);
@@ -376,13 +373,34 @@ const chip = a => `<span class="chip c-${a}">${AREAS[a][0]}</span>`;
 const allBoz = [].concat(...years.map(y => TOURS[y].bozeman)), allBs = [].concat(...years.map(y => TOURS[y].bigsky));
 const nextBoz = allBoz.find(t => t[0] >= today && t[1] !== "none"), nextBs = allBs.find(t => t[0] >= today);
 
+/* the next 12 months, starting with this month (or next month if this month has no tours left) */
+const ymKey = (y, m) => y + "-" + String(m).padStart(2, "0");
+function monthKeys(){
+  let y = +today.slice(0, 4), m = +today.slice(5, 7);
+  const hasLeft = [...allBoz, ...allBs].some(t => t[0] >= today && t[1] !== "none" && t[0].slice(0, 7) === ymKey(y, m));
+  if (!hasLeft){ m++; if (m > 12){ m = 1; y++; } }
+  const out = [];
+  for (let i = 0; i < 12; i++){ out.push([y, m]); m++; if (m > 12){ m = 1; y++; } }
+  return out;
+}
+const lastData = years[years.length - 1] + "-12-31";
+const KEYS = monthKeys();
+const rangeLabel = () => { const [y1, m1] = KEYS[0], [y2, m2] = KEYS[11]; return `${MN[m1-1].slice(0,3)} ${y1} – ${MN[m2-1].slice(0,3)} ${y2}`; };
+/* holiday notice: from Dec 18 until the first Gallatin Valley tour of the new year */
+function breakNotice(){
+  const md = today.slice(5), firstJan = allBoz.find(t => t[0].slice(0, 7) === today.slice(0, 4) + "-01" && t[1] !== "none");
+  const inJan = md < "02-01" && firstJan && today <= firstJan[0];
+  if (!(md >= BREAK || inJan) || !nextBoz) return "";
+  return `<div class="brk"><b>Holiday break:</b> there are no tour meetings the last two weeks of December or the first week of January. Gallatin Valley tours resume ${fmtDay(nextBoz[0])}` + (nextBs ? `; Big Sky tours resume ${fmtDay(nextBs[0])}.` : ".") + `</div>`;
+}
+
 function render(){
   DD.forEach(d => d.sync && d.sync());
-  const T = TOURS[year];
-  $("title").textContent = year + " Tour Schedule";
   // hero: what's next
   const nx = (label, t, line, sub) => `<div class="nx"><div class="nl">${label}</div>` + (t ? `<div class="nd">${fmtDay(t[0])}<span class="nw">${when(t[0])}</span></div><div class="nm">${line}</div><div class="ns">${sub}</div>` : `<div class="nm">No upcoming tours on the schedule yet.</div>`) + `</div>`;
-  $("nexts").innerHTML = nx("Next Bozeman-area tour", nextBoz, nextBoz ? `8:30 am · ${AREAS[nextBoz[1]][0]}` : "", nextBoz ? `SMR &amp; MLS Building · ${AREAS[nextBoz[1]][1]}` : "")
+  $("brk").innerHTML = breakNotice();
+  $("range").textContent = "Next 12 months: " + rangeLabel();
+  $("nexts").innerHTML = nx("Next Gallatin Valley tour", nextBoz, nextBoz ? `8:30 am · ${AREAS[nextBoz[1]][0]}` : "", nextBoz ? `SMR &amp; MLS Building · ${AREAS[nextBoz[1]][1]}` : "")
     + nx("Next Big Sky tour", nextBs, nextBs ? `9:00 am · Hosted by ${esc(nextBs[1])}` : "", "Marketplace Building, 33 Lone Peak Drive");
   // area key (doubles as a filter)
   $("akey").innerHTML = ["north","south","west","any"].map(a => `<button type="button" class="ak${area === a ? " on" : ""}" data-a="${a}">${chip(a)}<small>${AREAS[a][1]}</small></button>`).join("");
@@ -390,30 +408,22 @@ function render(){
   const showBoz = area !== "bigsky", showBs = area === "all" || area === "bigsky";
   ["bozHead","akey","boz"].forEach(id => $(id).style.display = showBoz ? "" : "none");
   ["bsHead","bs"].forEach(id => $(id).style.display = showBs ? "" : "none");
-  // month cards
-  const months = (list, row) => MN.map((m, i) => {
-    const mm = String(i + 1).padStart(2, "0"), rows = list.filter(t => t[0].slice(5, 7) === mm);
-    const n = rows.filter(t => t[1] !== "none").length;
-    const pastM = rows.length && rows[rows.length - 1][0] < today;
-    return `<div class="mc${rows.length ? "" : " empty"}${pastM ? " pastm" : ""}"><h4>${m}<small>${n} tour${n === 1 ? "" : "s"}</small></h4>${rows.length ? rows.map(row).join("") : '<div class="tr"><span class="host">No tours</span></div>'}</div>`;
+  // month cards: upcoming dates only
+  const months = (list, row) => KEYS.map(([y, m]) => {
+    const k = ymKey(y, m), rows = list.filter(t => t[0] >= today && t[0].slice(0, 7) === k);
+    const soon = k + "-01" > lastData;
+    return `<div class="mc${rows.length ? "" : " empty"}"><h4>${MN[m-1]}<small>${y}</small></h4>${rows.length ? rows.map(row).join("") : `<div class="tr"><span class="host">${soon ? "Schedule coming soon" : "No tours"}</span></div>`}</div>`;
   }).join("");
-  const np = MN.filter((m, i) => { const mm = String(i + 1).padStart(2, "0"), r = T.bozeman.filter(t => t[0].slice(5, 7) === mm); return r.length && r[r.length - 1][0] < today; }).length;
-  document.querySelectorAll(".pasttog").forEach(b => { b.hidden = !np; b.textContent = showPast ? "Hide past months" : `Show ${np} past month${np === 1 ? "" : "s"}`; });
-  document.body.classList.toggle("showpast", showPast);
-  $("boz").innerHTML = months(T.bozeman, t => {
-    const cls = (t[0] < today ? " past" : "") + (nextBoz && t[0] === nextBoz[0] ? " next" : "") + (area !== "all" && t[1] !== area ? " dim" : "");
+  $("boz").innerHTML = months(allBoz, t => {
+    const cls = (nextBoz && t[0] === nextBoz[0] ? " next" : "") + (area !== "all" && t[1] !== area ? " dim" : "");
     return `<div class="tr${cls}"><span class="td"><small>Thu</small>${dt(t[0]).getDate()}</span>${t[1] === "none" ? `<span class="chip c-none nt">No tour: ${esc(t[2])}</span>` : chip(t[1])}</div>`; });
-  $("bs").innerHTML = months(T.bigsky, t => {
-    const cls = (t[0] < today ? " past" : "") + (nextBs && t[0] === nextBs[0] ? " next" : "");
+  $("bs").innerHTML = months(allBs, t => {
+    const cls = nextBs && t[0] === nextBs[0] ? " next" : "";
     return `<div class="tr${cls}"><span class="td"><small>Thu</small>${dt(t[0]).getDate()}</span><span class="host">${esc(t[1])}</span></div>`; });
 }
 
-document.querySelectorAll(".pasttog").forEach(b => b.onclick = () => { showPast = !showPast; render(); });
-$("fYear").innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
-$("fYear").value = year;
-$("fYear").addEventListener("change", e => { year = e.target.value; render(); });
 $("fArea").addEventListener("change", e => { area = e.target.value; render(); });
-makeDD($("fYear")); makeDD($("fArea"));
+makeDD($("fArea"));
 $("src").textContent = "Big Sky Country MLS · Dates are subject to change; this page always shows the latest schedule.";
 
 const printedLine = () => { const t = new Date(), pad = n => String(n).padStart(2, "0"), h = t.getHours() % 12 || 12;
@@ -442,7 +452,7 @@ $("pdf").addEventListener("click", async function(){
     const k = cv.width / PW, sc = aw / PW, pageH = ah / sc, totalH = cv.height / k;
     const fit = Math.min(1, pageH / totalH);          // always one page: shrink to fit if needed
     pdf.addImage(cv.toDataURL("image/jpeg", 0.85), "JPEG", m + aw * (1 - fit) / 2, m, aw * fit, totalH * sc * fit);
-    pdf.save("BSCMLS - Tour Schedule - " + year + ".pdf");
+    pdf.save("BSCMLS - Tour Schedule - " + rangeLabel().replace(" – ", " to ") + ".pdf");
   } catch (e) { btn.textContent = "PDF failed"; }
   ["printedTmp", "logoTmp"].forEach(id => { const e = $(id); if (e) e.remove(); });
   document.body.style.width = prevW; document.body.classList.remove("pdfmode"); render();
