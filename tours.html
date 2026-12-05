@@ -361,6 +361,38 @@ const MN = ["January","February","March","April","May","June","July","August","S
 const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const $ = id => document.getElementById(id);
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+/* ---------- Gallatin Valley dates for years past the published schedules ----------
+   Rules (from BSCMLS): no rotation from the first Thursday in December through the last Thursday in February;
+   March–November rotates North → South → West, picking up where the previous year left off; no tour on
+   Thanksgiving, New Year's Day, the Fourth of July, or from December 18 on; event dates skip a week without
+   advancing the rotation. Add event dates here as they're announced (they also override published years). */
+const EVENTS = {
+  // "2028-05-18": "SMR Foundation event",
+};
+const ROT = ["north", "south", "west"];
+(function extendGallatin(){
+  const pub = Object.keys(TOURS).sort(), lastY = +pub[pub.length - 1];
+  Object.keys(EVENTS).forEach(iso => { const y = iso.slice(0, 4); if (!TOURS[y]) return;
+    const r = TOURS[y].bozeman.find(t => t[0] === iso); if (r){ r[1] = "none"; r[2] = EVENTS[iso]; } });
+  const rotated = [].concat(...pub.map(y => TOURS[y].bozeman)).filter(t => ROT.includes(t[1]));
+  let idx = (ROT.indexOf(rotated[rotated.length - 1][1]) + 1) % 3;
+  const endY = +new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric" }).format(new Date()) + 2;
+  for (let y = lastY + 1; y <= endY; y++){
+    const rows = [], d = new Date(y, 0, 1);
+    while (d.getDay() !== 4) d.setDate(d.getDate() + 1);
+    let novThu = 0;
+    for (; d.getFullYear() === y; d.setDate(d.getDate() + 7)){
+      const m = d.getMonth() + 1, day = d.getDate();
+      const iso = y + "-" + String(m).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      if (m === 11) novThu++;
+      if (EVENTS[iso]) rows.push([iso, "none", EVENTS[iso]]);
+      else if ((m === 1 && day === 1) || (m === 7 && day === 4) || (m === 11 && novThu === 4) || (m === 12 && day >= 18)) rows.push([iso, "none", "Holiday break"]);
+      else if (m === 12 || m <= 2) rows.push([iso, "any"]);
+      else { rows.push([iso, ROT[idx]]); idx = (idx + 1) % 3; }
+    }
+    TOURS[y] = { bozeman: rows, bigsky: [] };
+  }
+})();
 const years = Object.keys(TOURS).sort();
 const ty = today.slice(0, 4);
 let area = "all";
@@ -383,7 +415,7 @@ function monthKeys(){
   for (let i = 0; i < 12; i++){ out.push([y, m]); m++; if (m > 12){ m = 1; y++; } }
   return out;
 }
-const lastData = years[years.length - 1] + "-12-31";
+const lastOf = list => list.length ? list[list.length - 1][0].slice(0, 7) : "0000-00";
 const KEYS = monthKeys();
 const rangeLabel = () => { const [y1, m1] = KEYS[0], [y2, m2] = KEYS[11]; return `${MN[m1-1].slice(0,3)} ${y1} – ${MN[m2-1].slice(0,3)} ${y2}`; };
 /* holiday notice: from Dec 18 until the first Gallatin Valley tour of the new year */
@@ -411,7 +443,7 @@ function render(){
   // month cards: upcoming dates only
   const months = (list, row) => KEYS.map(([y, m]) => {
     const k = ymKey(y, m), rows = list.filter(t => t[0] >= today && t[0].slice(0, 7) === k);
-    const soon = k + "-01" > lastData;
+    const soon = k > lastOf(list);
     return `<div class="mc${rows.length ? "" : " empty"}"><h4>${MN[m-1]}<small>${y}</small></h4>${rows.length ? rows.map(row).join("") : `<div class="tr"><span class="host">${soon ? "Schedule coming soon" : "No tours"}</span></div>`}</div>`;
   }).join("");
   $("boz").innerHTML = months(allBoz, t => {
