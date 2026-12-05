@@ -63,8 +63,8 @@ const MAJ_COL = { "Bozeman City Limits":"#1B2C4A", "Greater Bozeman Area":"#4A6E
   "Greater Three Forks":"#B5652E", "Greater Big Sky":"#6B4C9A", "West Yellowstone":"#3D7A3D", "Park County":"#A3271B",
   "Madison/Beaverhead/Jefferson":"#5E7D2B", "Sweet Grass County":"#B08A1E", "Broadwater County":"#2B6C96", "Butte and Surrounding Areas":"#7A3E65", "Meagher County":"#4F6F52" };
 
-const streets = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-  { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>' });
+const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors' });
 const aerial = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   { maxZoom: 19, attribution: "Imagery &copy; Esri" });
 const map = L.map("map", { layers: [streets], zoomControl: false, tap: true });
