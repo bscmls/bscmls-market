@@ -12,6 +12,7 @@
 <style>
   :root{ --navy:#1B2C4A; --gold:#E2AE4C; --slate:#4A6E96; --line:#DCE3EC; --muted:#5F6E84; }
   *{box-sizing:border-box}
+  .leaflet-container path.leaflet-interactive:focus,.leaflet-container path:focus{outline:none}
   html,body{margin:0;height:100%;font-family:Lexend,system-ui,sans-serif;color:#1F2E4D}
   #wrap{position:relative;height:100vh;min-height:420px}
   #map{position:absolute;inset:0;background:#E9EEF2}
@@ -75,7 +76,7 @@ L.control.layers({ "Streets": streets, "Aerial": aerial }, null, { position: "bo
 let layer, data, marker, selected;
 const PAL = ["#4A7FB5","#E2AE4C","#5E9C6B","#C7683E","#8A6BB0","#3E9AA6","#C25B7A","#9AA346"];
 const style = f => ({ color: "#fff", weight: 1.5, opacity: 1, fillColor: PAL[f.properties.c % PAL.length], fillOpacity: (window.__z || 0) >= 13 ? .28 : .42 });
-const selStyle = { weight: 4, color: "#1B2C4A", fillOpacity: .6, opacity: 1 };
+const selStyle = { weight: 1.5, color: "#1B2C4A", fillOpacity: .6, opacity: 1 };
 
 /* point-in-polygon (ray casting) on GeoJSON rings */
 function inRing(x, y, r){ let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const [xi, yi] = r[i], [xj, yj] = r[j];
