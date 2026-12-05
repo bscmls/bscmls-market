@@ -114,6 +114,16 @@ function census(q){ return new Promise((res) => {
   s.src = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback=" + cb + "&address=" + encodeURIComponent(q);
   document.head.appendChild(s);
 }); }
+/* Montana State Library address-point locator (structure-level, statewide); JSONP */
+function mtLocator(q){ return new Promise((res) => {
+  const cb = "mt" + Date.now(), s = document.createElement("script"), t = setTimeout(() => done([]), 7000);
+  function done(v){ clearTimeout(t); delete window[cb]; s.remove(); res(v); }
+  window[cb] = d => { const c = ((d && d.candidates) || []).filter(x => x.score >= 85 && x.location);
+    done(c.map(x => ({ lat: x.location.y, lng: x.location.x, label: x.address, score: x.score }))); };
+  s.onerror = () => done([]);
+  s.src = "https://gisservice.mt.gov/arcgis/rest/services/msdi_address_locator_geocode_v1/GeocodeServer/findAddressCandidates?outSR=4326&maxLocations=5&f=json&callback=" + cb + "&SingleLine=" + encodeURIComponent(q);
+  document.head.appendChild(s);
+}); }
 async function nominatim(q){
   try {
     const u = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=us&viewbox=-114.6,47.6,-108.8,44.3&bounded=0&q=" + encodeURIComponent(q);
@@ -124,11 +134,15 @@ async function nominatim(q){
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); const q = $("q").value.trim(); if (!q) return;
   $("sugg").classList.remove("on"); msg("Searching…");
-  let r = await census(/\bmt\b|montana/i.test(q) ? q : q + ", MT");
+  const qq = /\bmt\b|montana/i.test(q) ? q : q + ", MT";
+  let r = await mtLocator(qq);
+  if (r.length > 1 && r[0].score >= 97 && r[0].score - r[1].score >= 3) r = [r[0]];
+  if (r.length > 1){ const seen = new Set(); r = r.filter(x => { const k = x.label.toUpperCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
+  if (!r.length) r = await census(qq);
   if (!r.length) r = await nominatim(/\bmt\b|montana/i.test(q) ? q : q + ", Montana");
   if (!r.length){ msg("We couldn't find that address. Try adding the city, or tap the map to check a spot.", true); return; }
   msg("");
-  const go = x => { map.setView([x.lat, x.lng], 15); show(x.lat, x.lng, x.label); $("sugg").classList.remove("on"); };
+  const go = x => { map.setView([x.lat, x.lng], 17); show(x.lat, x.lng, x.label); $("sugg").classList.remove("on"); };
   if (r.length === 1) return go(r[0]);
   $("sugg").innerHTML = r.slice(0, 5).map((x, i) => `<button type="button" data-i="${i}">${esc(x.label)}</button>`).join("");
   $("sugg").classList.add("on");
