@@ -187,7 +187,8 @@
   .ak small{color:var(--muted);font-size:12px}
   .ak b{color:var(--navy)}
   .chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
-  .chip.nt{white-space:normal;text-align:right;border-radius:8px;line-height:1.35;padding:3px 8px}
+  .chip.nt{white-space:normal;text-align:right;border-radius:8px;line-height:1.35;padding:3px 8px;flex:1;min-width:0}
+  .tr .td{flex:none}
   .c-north{background:var(--north);color:#fff} .c-south{background:var(--south);color:var(--navy)} .c-west{background:var(--west);color:var(--navy)} .c-any{background:var(--any);color:var(--navy);border:1px solid #CBD5E1} .c-none{background:var(--none);color:#8A2418}
   .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .mc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}
@@ -214,7 +215,7 @@
   .pdfmode .months{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
   .pdfmode .mc{padding:8px 9px 4px} .pdfmode .mc h4{font-size:13.5px;margin-bottom:2px} .pdfmode .mc h4 small{display:none}
   .pdfmode .tr{padding:3px 0;font-size:12.5px;gap:4px} .pdfmode .chip{font-size:10.5px;padding:1px 7px} .pdfmode .tr .host{font-size:11px;line-height:1.25}
-  .pdfmode .chip.nt{font-size:10px;padding:2px 6px}
+  .pdfmode .chip.nt{font-size:10px;padding:2px 6px} .pdfmode .tr .td small{display:none}
   .pdfmode .how{padding:12px 16px;gap:14px} .pdfmode .how p,.pdfmode .how ol{font-size:12px} .pdfmode .how h4{font-size:13px}
   @media (max-width:980px){ .akey{grid-template-columns:repeat(2,minmax(0,1fr))} .months{grid-template-columns:repeat(2,minmax(0,1fr))} .how{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:620px){ .pasttog:not([hidden]){display:block} body:not(.showpast) .mc.pastm{display:none} .nexts{grid-template-columns:1fr} .nx .nd{font-size:24px} .months{grid-template-columns:1fr} .how{grid-template-columns:1fr} .loc h2{font-size:19px} }
@@ -432,7 +433,7 @@ $("pdf").addEventListener("click", async function(){
     const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 36, aw = pw - 2*m, ah = ph - 2*m;
     /* pick the layout width whose height best fills the page (0.5" margins all around) */
     let PW = 1100;
-    for (let w = 1100; w >= 760; w -= 10){
+    for (let w = 1100; w >= 880; w -= 10){
       document.body.style.width = w + "px";
       if (rep.offsetHeight / w <= ah / aw) PW = w; else break;
     }
