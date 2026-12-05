@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSCMLS Area Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root{ --navy:#1B2C4A; --gold:#E2AE4C; --slate:#4A6E96; --line:#DCE3EC; --muted:#5F6E84; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:Lexend,system-ui,sans-serif;color:#1F2E4D}
+  #wrap{position:relative;height:100vh;min-height:420px}
+  #map{position:absolute;inset:0;background:#E9EEF2}
+  .bar{position:absolute;z-index:1000;top:14px;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 28px));display:flex;flex-direction:column;gap:8px}
+  .search{display:flex;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(14,30,54,.22);overflow:hidden;border:1px solid var(--line)}
+  .search input{flex:1;min-width:0;border:0;font:inherit;font-size:16px;padding:13px 16px;color:var(--navy);outline:none}
+  .search button{border:0;background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:15px;padding:0 20px;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .search button:hover{background:#2C4A70}
+  .msg{background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(14,30,54,.18);padding:10px 14px;font-size:14px;display:none}
+  .msg.on{display:block} .msg.err{color:#A3271B}
+  .sugg{background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(14,30,54,.18);overflow:hidden;display:none}
+  .sugg.on{display:block}
+  .sugg button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #EEF2F7;background:#fff;font:inherit;font-size:14px;padding:10px 14px;cursor:pointer;color:var(--navy)}
+  .sugg button:first-child{border-top:0} .sugg button:hover{background:#F7F9FB}
+  .card{position:absolute;z-index:1000;left:14px;bottom:28px;width:min(360px,calc(100% - 28px));background:#fff;border-radius:14px;box-shadow:0 8px 26px rgba(14,30,54,.25);padding:16px 18px;display:none}
+  .card.on{display:block}
+  .card .k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7A5410}
+  .card .code{font-size:30px;font-weight:700;color:var(--navy);line-height:1.15;margin:2px 0}
+  .card .nm{font-size:15px;line-height:1.45}
+  .card .mj{font-size:13px;color:var(--muted);margin-top:6px}
+  .card .addr{font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid #EEF2F7}
+  .card .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
+  .hint{position:absolute;z-index:999;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(27,44,74,.88);color:#fff;font-size:13px;border-radius:999px;padding:7px 14px;white-space:nowrap;pointer-events:none}
+  .leaflet-tooltip.lbl{background:#fff;border:0;box-shadow:0 2px 8px rgba(14,30,54,.25);font:600 13px Lexend,sans-serif;color:var(--navy);padding:4px 8px}
+  .leaflet-control-layers{font-family:Lexend,sans-serif;border-radius:10px!important}
+  .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--gold);border:3px solid var(--navy);transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  @media (max-width:620px){ .search input{font-size:16px;padding:12px} .search button span{display:none} .search button{padding:0 14px} .card{bottom:20px} .hint{display:none} }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="map" aria-label="Map of BSCMLS areas"></div>
+  <div class="bar">
+    <form class="search" id="f" role="search">
+      <input id="q" type="search" placeholder="Search an address, e.g. 1318 Idaho St, Belgrade" aria-label="Search an address" autocomplete="off">
+      <button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
+    </form>
+    <div class="sugg" id="sugg"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="hint" id="hint">Search an address, or tap the map to see its MLS area</div>
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAJ_COL = { "Bozeman City Limits":"#1B2C4A", "Greater Bozeman Area":"#4A6E96", "Belgrade":"#2E7D6B", "Greater Manhattan":"#8A6D3B",
+  "Greater Three Forks":"#B5652E", "Greater Big Sky":"#6B4C9A", "West Yellowstone":"#3D7A3D", "Park County":"#A3271B",
+  "Madison/Beaverhead/Jefferson":"#5E7D2B", "Sweet Grass County":"#B08A1E", "Broadwater County":"#2B6C96", "Butte and Surrounding Areas":"#7A3E65", "Meagher County":"#4F6F52" };
+
+const streets = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+  { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>' });
+const aerial = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 19, attribution: "Imagery &copy; Esri" });
+const map = L.map("map", { layers: [streets], zoomControl: false, tap: true });
+L.control.zoom({ position: "bottomright" }).addTo(map);
+L.control.layers({ "Streets": streets, "Aerial": aerial }, null, { position: "bottomright", collapsed: true }).addTo(map);
+
+let layer, data, marker, selected;
+const style = f => ({ color: MAJ_COL[f.properties.major] || "#1B2C4A", weight: 1.6, opacity: .9, fillColor: MAJ_COL[f.properties.major] || "#1B2C4A", fillOpacity: .12 });
+const selStyle = { weight: 3.5, color: "#E2AE4C", fillColor: "#E2AE4C", fillOpacity: .22, opacity: 1 };
+
+/* point-in-polygon (ray casting) on GeoJSON rings */
+function inRing(x, y, r){ let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++){ const [xi, yi] = r[i], [xj, yj] = r[j];
+  if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins; } return ins; }
+function inPoly(x, y, p){ return inRing(x, y, p[0]) && !p.slice(1).some(h => inRing(x, y, h)); }
+function findArea(lat, lng){
+  for (const f of data.features){ const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    if (polys.some(p => inPoly(lng, lat, p))) return f; }
+  return null;
+}
+function show(lat, lng, label){
+  const f = findArea(lat, lng);
+  if (selected) layer.resetStyle(selected), selected = null;
+  if (marker) map.removeLayer(marker);
+  marker = L.marker([lat, lng], { icon: L.divIcon({ className: "", html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 22] }) }).addTo(map);
+  $("hint").style.display = "none";
+  const c = $("card");
+  if (f){
+    layer.eachLayer(l => { if (l.feature === f){ selected = l; l.setStyle(selStyle); l.bringToFront(); } });
+    c.innerHTML = `<button class="x" aria-label="Close">×</button><div class="k">MLS area</div><div class="code">${esc(f.properties.code)}</div><div class="nm">${esc(f.properties.name)}</div>`
+      + (f.properties.major ? `<div class="mj">Major Area: <b>${esc(f.properties.major)}</b></div>` : "") + (label ? `<div class="addr">${esc(label)}</div>` : "");
+  } else {
+    c.innerHTML = `<button class="x" aria-label="Close">×</button><div class="k">Outside the service area</div><div class="nm" style="margin-top:4px">This location isn't in a BSCMLS area.</div>` + (label ? `<div class="addr">${esc(label)}</div>` : "");
+  }
+  c.classList.add("on"); c.querySelector(".x").onclick = () => { c.classList.remove("on"); if (marker) map.removeLayer(marker); if (selected) layer.resetStyle(selected), selected = null; };
+}
+function msg(t, err){ const m = $("msg"); m.textContent = t || ""; m.className = "msg" + (t ? " on" : "") + (err ? " err" : ""); }
+
+/* geocoding: U.S. Census geocoder first (no key; JSONP), then OpenStreetMap Nominatim for places it can't find */
+function census(q){ return new Promise((res) => {
+  const cb = "cb" + Date.now(), s = document.createElement("script"), t = setTimeout(() => done([]), 7000);
+  function done(v){ clearTimeout(t); delete window[cb]; s.remove(); res(v); }
+  window[cb] = d => { const m = (d && d.result && d.result.addressMatches) || []; done(m.map(a => ({ lat: a.coordinates.y, lng: a.coordinates.x, label: a.matchedAddress }))); };
+  s.onerror = () => done([]);
+  s.src = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback=" + cb + "&address=" + encodeURIComponent(q);
+  document.head.appendChild(s);
+}); }
+async function nominatim(q){
+  try {
+    const u = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=us&viewbox=-114.6,47.6,-108.8,44.3&bounded=0&q=" + encodeURIComponent(q);
+    const r = await fetch(u, { headers: { "Accept": "application/json" } }); const d = await r.json();
+    return d.map(x => ({ lat: +x.lat, lng: +x.lon, label: x.display_name }));
+  } catch (e) { return []; }
+}
+$("f").addEventListener("submit", async e => {
+  e.preventDefault(); const q = $("q").value.trim(); if (!q) return;
+  $("sugg").classList.remove("on"); msg("Searching…");
+  let r = await census(/\bmt\b|montana/i.test(q) ? q : q + ", MT");
+  if (!r.length) r = await nominatim(/\bmt\b|montana/i.test(q) ? q : q + ", Montana");
+  if (!r.length){ msg("We couldn't find that address. Try adding the city, or tap the map to check a spot.", true); return; }
+  msg("");
+  const go = x => { map.setView([x.lat, x.lng], 15); show(x.lat, x.lng, x.label); $("sugg").classList.remove("on"); };
+  if (r.length === 1) return go(r[0]);
+  $("sugg").innerHTML = r.slice(0, 5).map((x, i) => `<button type="button" data-i="${i}">${esc(x.label)}</button>`).join("");
+  $("sugg").classList.add("on");
+  $("sugg").querySelectorAll("button").forEach(b => b.onclick = () => go(r[+b.dataset.i]));
+});
+map.on("click", e => show(e.latlng.lat, e.latlng.lng, ""));
+
+fetch("areas.json").then(r => r.json()).then(gj => {
+  data = gj;
+  layer = L.geoJSON(gj, { style, onEachFeature: (f, l) => {
+    l.bindTooltip(`${f.properties.code} · ${f.properties.name}`, { sticky: true, className: "lbl", direction: "top", offset: [0, -6] });
+  } }).addTo(map);
+  layer.on("click", e => { L.DomEvent.stopPropagation(e); show(e.latlng.lat, e.latlng.lng, ""); });
+  map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+});
+})();
+</script>
+</body>
+</html>
